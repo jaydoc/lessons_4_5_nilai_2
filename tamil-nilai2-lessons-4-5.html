@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nilai 2 — Lessons 4 &amp; 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#12303a;
+  --slate-2:#0d242c;
+  --slate-3:#1a4150;
+  --chalk:#f6f2e4;
+  --chalk-dim:#b8c7cc;
+  --marigold:#f2a31b;
+  --parrot:#3fae6a;
+  --kumkum:#cf4136;
+  --indigo:#5b7ee0;
+  --line:rgba(246,242,228,.16);
+  --ta:'Noto Sans Tamil','Nirmala UI','Latha','Tamil Sangam MN','Tamil MN',sans-serif;
+  --en:ui-sans-serif,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --scale:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--slate);
+  color:var(--chalk);
+  font-family:var(--en);
+  font-size:calc(16px * var(--scale));
+  line-height:1.5;
+  -webkit-text-size-adjust:100%;
+}
+body.class-mode{--scale:1.35}
+.ta{font-family:var(--ta)}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+img{max-width:100%;display:block}
+
+/* ---------- shell ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 120px}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(var(--slate) 72%,rgba(18,48,58,0));
+  padding:14px 20px 18px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.topbar .spacer{flex:1}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand b{font-weight:700;font-size:1.05em;letter-spacing:.01em}
+.brand span{color:var(--chalk-dim);font-size:.82em}
+.pill{
+  border:1px solid var(--line);border-radius:999px;padding:.42em .95em;
+  background:rgba(246,242,228,.05);font-size:.85em;
+}
+.pill:hover{background:rgba(246,242,228,.12)}
+.pill.on{background:var(--marigold);color:#26170a;border-color:var(--marigold);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{padding:.42em 1em;font-size:.85em;color:var(--chalk-dim)}
+.seg button.on{background:var(--chalk);color:var(--slate);font-weight:600}
+
+/* ---------- home ---------- */
+.hero{padding:8px 0 26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.hero h1{
+  font-family:var(--ta);font-weight:700;
+  font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.12;margin:0 0 .18em;
+  letter-spacing:-.01em;
+}
+.hero h1 .mark{color:var(--marigold)}
+.hero p{margin:0;color:var(--chalk-dim);max-width:60ch;font-size:1.02em}
+
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:34px}
+.lesson h2{
+  display:flex;align-items:center;gap:.5em;margin:0 0 14px;font-size:1.05em;
+  font-weight:600;color:var(--chalk-dim);
+}
+.lesson h2 i{
+  font-style:normal;background:var(--kumkum);color:#fff;font-weight:700;
+  width:1.9em;height:1.9em;display:grid;place-items:center;border-radius:8px;font-size:.9em;
+}
+.lesson h2 em{font-style:normal;font-family:var(--ta);color:var(--chalk);font-size:1.15em}
+.sections{display:flex;flex-direction:column;gap:2px}
+.sec{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:13px 14px;border-radius:10px;border:1px solid transparent;
+}
+.sec:hover{background:rgba(246,242,228,.07);border-color:var(--line)}
+.sec .ico{
+  flex:0 0 auto;width:2.5em;height:2.5em;border-radius:9px;display:grid;place-items:center;
+  font-family:var(--ta);font-size:1.15em;font-weight:700;
+  background:rgba(246,242,228,.08);color:var(--marigold);
+}
+.sec .txt{min-width:0}
+.sec .txt b{display:block;font-family:var(--ta);font-weight:500;font-size:1.16em;line-height:1.35}
+.sec .txt span{color:var(--chalk-dim);font-size:.84em}
+.sec .n{margin-left:auto;color:var(--chalk-dim);font-size:.8em;white-space:nowrap}
+
+.setup{
+  margin-top:38px;border-top:1px solid var(--line);padding-top:26px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;
+}
+.setup h3{margin:0 0 8px;font-size:.95em;font-weight:600}
+.setup p{margin:0 0 12px;color:var(--chalk-dim);font-size:.88em;max-width:52ch}
+.setup code{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;
+  background:rgba(0,0,0,.28);padding:.15em .45em;border-radius:5px
+}
+.field{display:flex;gap:8px;flex-wrap:wrap}
+.field input{
+  flex:1;min-width:150px;background:rgba(0,0,0,.3);border:1px solid var(--line);
+  color:var(--chalk);border-radius:8px;padding:.6em .8em;font-family:inherit;font-size:.92em
+}
+.report{margin-top:12px;font-size:.86em;line-height:1.65}
+.report .ok{color:var(--parrot)}
+.report .bad{color:var(--marigold)}
+.report ul{margin:.4em 0 0;padding-left:1.2em}
+
+/* ---------- screen ---------- */
+.screen{display:none}
+.screen.on{display:block}
+.shead{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--line)
+}
+.shead h2{margin:0;font-family:var(--ta);font-weight:700;font-size:1.5em;line-height:1.25}
+.shead .sub{color:var(--chalk-dim);font-size:.85em}
+.count{margin-left:auto;color:var(--chalk-dim);font-size:.85em;white-space:nowrap}
+
+.stage{min-height:52vh;display:flex;flex-direction:column;justify-content:center}
+
+/* card: picture word */
+.pcard{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;justify-items:center;text-align:center}
+.frame{
+  background:#fff;border-radius:14px;padding:12px;width:min(430px,80vw);
+  box-shadow:0 18px 44px rgba(0,0,0,.34)
+}
+.frame img{width:100%;height:min(320px,42vh);object-fit:contain;border-radius:6px}
+.frame .miss{
+  height:min(320px,42vh);display:grid;place-items:center;color:#8a9198;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;text-align:center;padding:1em;word-break:break-all
+}
+.word{font-family:var(--ta);font-size:clamp(2rem,6vw,3.4rem);font-weight:700;line-height:1.25;margin:0}
+.word .hi{color:var(--marigold)}
+.gloss{color:var(--chalk-dim);font-size:1.05em;margin:.35em 0 0}
+
+/* letter builder */
+.build{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);flex-wrap:wrap}
+.glyph{
+  font-family:var(--ta);font-weight:700;line-height:1;
+  background:rgba(246,242,228,.07);border:1px solid var(--line);border-radius:16px;
+  padding:.28em .34em;min-width:1.5em;text-align:center;
+}
+.glyph.a{font-size:clamp(2.6rem,9vw,5rem)}
+.glyph.b{font-size:clamp(2.6rem,9vw,5rem);color:var(--indigo)}
+.glyph.r{font-size:clamp(3.2rem,12vw,6.6rem);color:var(--marigold);background:rgba(242,163,27,.1);border-color:rgba(242,163,27,.42)}
+.op{font-size:clamp(1.6rem,5vw,2.8rem);color:var(--chalk-dim)}
+
+/* chart */
+.chart{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chart b{
+  font-family:var(--ta);font-weight:500;font-size:clamp(1.5rem,4.6vw,2.6rem);
+  background:rgba(246,242,228,.07);border:1px solid var(--line);border-radius:10px;
+  padding:.2em .34em;min-width:1.55em;text-align:center;line-height:1.3
+}
+.chart b.key{background:var(--marigold);color:#26170a;border-color:var(--marigold);font-weight:700}
+.chart.small b{font-size:clamp(1.1rem,3.2vw,1.7rem)}
+.chartlabel{text-align:center;color:var(--chalk-dim);font-size:.9em;margin:0 0 14px}
+
+/* number */
+.num{text-align:center}
+.num .fig{
+  font-size:clamp(5rem,20vw,11rem);font-weight:700;line-height:.95;color:var(--marigold);
+  font-variant-numeric:tabular-nums
+}
+.num .name{font-family:var(--ta);font-size:clamp(1.6rem,5vw,2.8rem);margin-top:.15em}
+
+/* sentence */
+.sentence{text-align:center}
+.sentence .s{font-family:var(--ta);font-size:clamp(1.8rem,5.4vw,3.2rem);font-weight:500;line-height:1.5;margin:0}
+.sentence .en{color:var(--chalk-dim);margin-top:.7em;font-size:1.05em}
+
+/* poem */
+.poem{max-width:44ch;margin:0 auto}
+.poem .stanza{
+  font-family:var(--ta);font-size:clamp(1.25rem,3.4vw,1.85rem);line-height:1.75;
+  margin:0 0 1.15em;border-left:3px solid transparent;padding-left:.8em
+}
+.poem .stanza.on{border-color:var(--marigold);color:#fff}
+.poem .by{color:var(--chalk-dim);text-align:right;font-family:var(--ta);margin-top:.4em}
+.player{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;margin:0 auto 26px;max-width:44ch
+}
+.play{
+  width:3.1em;height:3.1em;border-radius:50%;background:var(--marigold);color:#26170a;
+  display:grid;place-items:center;font-size:1em;flex:0 0 auto
+}
+.play svg{width:1.4em;height:1.4em;fill:currentColor}
+.player .meta{min-width:0;flex:1}
+.player .meta b{display:block;font-size:.95em}
+.player .meta span{color:var(--chalk-dim);font-size:.82em}
+.rate{display:flex;gap:6px}
+.rate button{
+  border:1px solid var(--line);border-radius:8px;padding:.25em .6em;font-size:.8em;color:var(--chalk-dim)
+}
+.rate button.on{background:var(--chalk);color:var(--slate);border-color:var(--chalk);font-weight:600}
+
+/* kural */
+.kural{max-width:46ch;margin:0 auto;text-align:center}
+.kural .lines{
+  font-family:var(--ta);font-size:clamp(1.4rem,4.2vw,2.2rem);line-height:1.7;font-weight:500;
+  padding:1.1em 0;border-top:2px solid var(--marigold);border-bottom:2px solid var(--marigold)
+}
+.kural .n{color:var(--marigold);font-size:.85em;letter-spacing:.08em;margin-bottom:.6em}
+.kural .mean{font-family:var(--ta);color:var(--chalk-dim);margin-top:1.2em;line-height:1.75;text-align:left}
+.kural .tr{color:var(--chalk-dim);margin-top:.9em;font-style:italic;text-align:left}
+
+/* write list */
+.writelist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:60ch;margin:0 auto}
+.writelist b{
+  font-family:var(--ta);font-weight:500;font-size:clamp(1.2rem,3.4vw,1.9rem);
+  border:1px dashed var(--line);border-radius:10px;padding:.32em .7em;background:rgba(246,242,228,.04)
+}
+
+/* ---------- practice ---------- */
+.q{text-align:center;margin-bottom:26px}
+.q .prompt{color:var(--chalk-dim);font-size:.95em;margin-bottom:16px}
+.q .big{font-family:var(--ta);font-size:clamp(2.2rem,8vw,4.4rem);font-weight:700;line-height:1.2}
+.q .big.num{font-family:var(--en);color:var(--marigold)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;max-width:760px;margin:0 auto}
+.opt{
+  display:flex;align-items:center;gap:12px;text-align:left;
+  border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(246,242,228,.05)
+}
+.opt:hover{background:rgba(246,242,228,.11)}
+.opt .k{
+  flex:0 0 auto;width:1.9em;height:1.9em;border-radius:7px;display:grid;place-items:center;
+  background:rgba(246,242,228,.1);font-size:.85em;font-weight:700;color:var(--chalk-dim)
+}
+.opt .v{font-family:var(--ta);font-size:1.35em;font-weight:500;line-height:1.35}
+.opt .v.en{font-family:var(--en);font-size:1.05em}
+.opt.right{background:rgba(63,174,106,.2);border-color:var(--parrot)}
+.opt.right .k{background:var(--parrot);color:#08240f}
+.opt.wrong{background:rgba(207,65,54,.16);border-color:var(--kumkum)}
+.opt[disabled]{cursor:default}
+.verdict{text-align:center;margin-top:20px;min-height:2.4em;font-size:1.05em}
+.verdict .ta{font-size:1.3em}
+.stars{display:flex;align-items:center;gap:6px;font-size:.9em;color:var(--chalk-dim)}
+
+/* ---------- deck ---------- */
+.deck{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:var(--slate-2);border-top:1px solid var(--line);
+  padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+  display:none;gap:10px;align-items:center;flex-wrap:wrap
+}
+.deck.on{display:flex}
+.deck .spacer{flex:1}
+.btn{
+  border:1px solid var(--line);border-radius:10px;padding:.6em 1.1em;background:rgba(246,242,228,.06);
+  font-size:.92em;white-space:nowrap
+}
+.btn:hover{background:rgba(246,242,228,.14)}
+.btn:disabled{opacity:.32;cursor:default}
+.btn:disabled:hover{background:rgba(246,242,228,.06)}
+.btn.primary{background:var(--marigold);color:#26170a;border-color:var(--marigold);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;color:var(--chalk-dim)}
+.btn.ghost:hover{color:var(--chalk)}
+.hint{color:var(--chalk-dim);font-size:.78em}
+@media (max-width:640px){
+  .hint{display:none}
+  .wrap{padding:16px 15px 130px}
+  .topbar{padding:12px 15px 14px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .stage>*{animation:pop .22s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <b>Nilai 2</b><span>Lessons 4 &amp; 5</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="seg" role="group" aria-label="Display mode">
+    <button id="m-home" class="on" onclick="setMode('home')">Home</button>
+    <button id="m-class" onclick="setMode('class')">Class</button>
+  </div>
+  <button class="pill" id="btn-menu" onclick="goHome()" style="display:none">All sections</button>
+</div>
+
+<div class="wrap">
+
+<!-- ================= HOME ================= -->
+<div class="screen on" id="scr-home">
+  <div class="hero">
+    <h1 class="ta">மணி அடிக்குது —<br><span class="mark">வாருங்கள் படிக்கலாம்</span></h1>
+    <p>Everything from lessons 4 and 5: the two poems, the இ and ஈ letter families, the picture words, numbers 21–30, and the kural. Pick a section to show on the board, or open a practice round.</p>
+  </div>
+
+  <div class="lessons" id="lesson-list"></div>
+
+  <div class="setup">
+    <div>
+      <h3>Pictures</h3>
+      <p>Keep this file in the same place as the <code>images</code> folder. Change the name below if your folder is called something else.</p>
+      <div class="field">
+        <input id="folder" value="images" aria-label="Image folder name" spellcheck="false">
+        <button class="btn" onclick="checkImages()">Check pictures</button>
+      </div>
+      <div class="report" id="img-report"></div>
+    </div>
+    <div>
+      <h3>Poem recordings</h3>
+      <p>Put <code>poem_1.mp3</code> and <code>poem_2.mp3</code> beside this file, or inside the images folder — either works.</p>
+      <div class="field"><button class="btn" onclick="checkAudio()">Check recordings</button></div>
+      <div class="report" id="aud-report"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SECTION ================= -->
+<div class="screen" id="scr-sec">
+  <div class="shead">
+    <div>
+      <h2 class="ta" id="sec-title"></h2>
+      <div class="sub" id="sec-sub"></div>
+    </div>
+    <div class="count" id="sec-count"></div>
+  </div>
+  <div class="stage" id="sec-stage"></div>
+</div>
+
+<!-- ================= PRACTICE ================= -->
+<div class="screen" id="scr-quiz">
+  <div class="shead">
+    <div>
+      <h2 class="ta" id="quiz-title">பயிற்சி</h2>
+      <div class="sub" id="quiz-sub"></div>
+    </div>
+    <div class="count stars" id="quiz-score"></div>
+  </div>
+  <div class="stage" id="quiz-stage"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<div class="deck" id="deck">
+  <button class="btn ghost" onclick="goHome()">← Sections</button>
+  <button class="btn" id="d-prev" onclick="step(-1)">Back</button>
+  <button class="btn primary" id="d-next" onclick="step(1)">Next</button>
+  <span class="spacer"></span>
+  <span class="hint" id="d-hint"></span>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   1. CONTENT  —  lessons 4 and 5
+   ========================================================= */
+
+var CONSONANTS = ["க","ங","ச","ஞ","ட","ண","த","ந","ப","ம","ய","ர","ல","வ","ழ","ள","ற","ன"];
+var ROW_I  = ["கி","ஙி","சி","ஞி","டி","ணி","தி","நி","பி","மி","யி","ரி","லி","வி","ழி","ளி","றி","னி"];
+var ROW_II = ["கீ","ஙீ","சீ","ஞீ","டீ","ணீ","தீ","நீ","பீ","மீ","யீ","ரீ","லீ","வீ","ழீ","ளீ","றீ","னீ"];
+
+/* the sixteen taught in the book's formation table (ஙி and ஞி appear in the
+   chart but not the table, matching the printed page) */
+var FORM_I = ["க","ச","ட","ண","த","ந","ப","ம","ய","ர","ல","வ","ழ","ள","ற","ன"];
+
+var VOCAB_I = [
+  {f:"kili.jpeg",      ta:"கிளி",        en:"Parrot",       key:"கி"},
+  {f:"bike.jpeg",      ta:"மிதிவண்டி",    en:"Bicycle",      key:"மி"},
+  {f:"visiri.jpeg",    ta:"மின் விசிறி",  en:"Fan",          key:"சி"},
+  {f:"bell.jpeg",      ta:"மணி",         en:"Bell",         key:"ணி"},
+  {f:"tiger.jpeg",     ta:"புலி",         en:"Tiger",        key:"லி"},
+  {f:"kannaadi.jpeg",  ta:"கண்ணாடி",     en:"Mirror",       key:"டி"},
+  {f:"mayil.jpeg",     ta:"மயில்",        en:"Peacock",      key:"யி"},
+  {f:"kuzhi.jpeg",     ta:"குழி",         en:"Pit",          key:"ழி"},
+  {f:"nilaa.jpeg",     ta:"நிலா",         en:"Moon",         key:"நி"},
+  {f:"pani.jpeg",      ta:"பனி",          en:"Snow",         key:"னி"}
+];
+
+var VOCAB_II = [
+  {f:"keeri.jpeg",       ta:"கீரி",          en:"Mongoose",      key:"கீ"},
+  {f:"peerkangaai.jpeg", ta:"பீர்க்கங்காய்",  en:"Chinese okra",  key:"பீ"},
+  {f:"thee.jpeg",        ta:"தீ",            en:"Fire",          key:"தீ"},
+  {f:"cheeni.jpeg",      ta:"சீனி",          en:"Sugar",         key:"சீ"},
+  {f:"kanneer.jpeg",     ta:"கண்ணீர்",       en:"Tear",          key:"ணீ"},
+  {f:"neecchal.jpeg",    ta:"நீச்சல்",        en:"Swimming",      key:"நீ"},
+  {f:"veedu.jpeg",       ta:"வீடு",          en:"House",         key:"வீ"},
+  {f:"meen.jpeg",        ta:"மீன்",          en:"Fish",          key:"மீ"},
+  {f:"theni.jpeg",       ta:"தேனீ",          en:"Honey bee",     key:"னீ"}
+];
+
+var SCHOOL = [
+  {f:"mesai.jpeg",        ta:"மேசை",       en:"Desk"},
+  {f:"tholpai.jpeg",      ta:"தோள் பை",    en:"Backpack"},
+  {f:"naarkaali.jpeg",    ta:"நாற்காலி",    en:"Chair"},
+  {f:"thaal.jpeg",        ta:"தாள்",        en:"Paper"},
+  {f:"putthagam.jpeg",    ta:"புத்தகம்",    en:"Book"},
+  {f:"karumpalagai.jpeg", ta:"கரும்பலகை",  en:"Blackboard"},
+  {f:"kanini.jpeg",       ta:"கணினி",      en:"Computer"},
+  {f:"kadikaaram.jpeg",   ta:"கடிகாரம்",    en:"Clock"},
+  {f:"vagupparai.jpeg",   ta:"வகுப்பறை",   en:"Classroom"},
+  {f:"noolagam.jpeg",     ta:"நூலகம்",     en:"Library"}
+];
+
+var HOUSE = [
+  {f:"vaasalpadi.jpeg",   ta:"வாசல்படி",      en:"Doorstep"},
+  {f:"kuzhiyal_arai.jpeg",ta:"குளியல் அறை",   en:"Bathroom"},
+  {f:"thottam.jpeg",      ta:"தோட்டம்",       en:"Garden"},
+  {f:"padikkum_arai.jpeg",ta:"படிக்கும் அறை", en:"Reading room"},
+  {f:"samaiyal_arai.jpeg",ta:"சமையல் அறை",   en:"Kitchen"},
+  {f:"padukkai_arai.jpeg",ta:"படுக்கை அறை",  en:"Bedroom"},
+  {f:"saapidum_arai.jpeg",ta:"சாப்பிடும் அறை",en:"Dining room"},
+  {f:"mottai_maadi.jpeg", ta:"மொட்டை மாடி",  en:"Open terrace"}
+];
+
+var NUMBERS = [
+  {n:21,ta:"இருபத்து ஒன்று"},   {n:22,ta:"இருபத்து இரண்டு"},
+  {n:23,ta:"இருபத்து மூன்று"},  {n:24,ta:"இருபத்து நான்கு"},
+  {n:25,ta:"இருபத்து ஐந்து"},   {n:26,ta:"இருபத்து ஆறு"},
+  {n:27,ta:"இருபத்து ஏழு"},     {n:28,ta:"இருபத்து எட்டு"},
+  {n:29,ta:"இருபத்து ஒன்பது"},  {n:30,ta:"முப்பது"}
+];
+
+var SENT_4 = [
+  {ta:"இவர் என் ஆசிரியர்.",      en:"This is my teacher."},
+  {ta:"இந்தப் பள்ளி என் பள்ளி.",  en:"This school is my school."},
+  {ta:"இவன் என் தம்பி.",         en:"This is my younger brother."},
+  {ta:"காய்கறி பார்.",           en:"Look at the vegetables."},
+  {ta:"தமிழ்ப் பாடம் படி.",       en:"Read the Tamil lesson."},
+  {ta:"சிறிய வண்டி.",            en:"A small vehicle."}
+];
+
+var SENT_5 = [
+  {ta:"தாத்தாவின் மகன்.",   en:"Grandfather's son."},
+  {ta:"என் நாய்.",          en:"My dog."},
+  {ta:"இவர் என் அக்கா.",    en:"This is my elder sister."},
+  {ta:"பழங்கள் பார்.",       en:"Look at the fruits."},
+  {ta:"இவன் என் நண்பன்.",   en:"This is my friend."},
+  {ta:"அவர் என் அப்பா.",     en:"That is my father."}
+];
+
+var WRITE_4 = ["ஆசிரியர்","பள்ளி","மாணவி","பாட்டி","காய்கறி",
+               "சிங்கம்","இட்லி","மணி","கத்தரிக்காய்","மடி",
+               "கிளி","மிதிவண்டி","விசிறி","பனி","நிலா"];
+var WRITE_5 = ["கீரி","கண்ணீர்","தீ","நீச்சல்","மீன்","நாற்காலி","தாடி","தாள்"];
+
+/* page 25 — fill the missing letter. Files use the spellings from the folder. */
+var MISSING = [
+  {f:"keeri_letter.jpeg",      before:"",        after:"ரி",     ans:"கீ", word:"கீரி",      en:"Mongoose"},
+  {f:"kanneer_letters.jpeg",   before:"கண்",     after:"ர்",     ans:"ணீ", word:"கண்ணீர்",   en:"Tear"},
+  {f:"neechal_letters.jpeg",   before:"",        after:"ச்சல்",   ans:"நீ", word:"நீச்சல்",    en:"Swimming"},
+  {f:"meen_letters.jpeg",      before:"",        after:"ன்",     ans:"மீ", word:"மீன்",       en:"Fish"},
+  {f:"naarkaali_letters.jpeg", before:"நாற்கா",  after:"",       ans:"லி", word:"நாற்காலி",  en:"Chair"},
+  {f:"kadikaaram_letters.jpeg",before:"க",       after:"காரம்",   ans:"டி", word:"கடிகாரம்",  en:"Clock"}
+];
+
+var POEM_1 = {
+  title:"மணி அடிக்கிறது", by:"அழ. வள்ளியப்பா", audio:"poem_1.mp3",
+  stanzas:[
+    ["டாண் டாண், டாண் டாண்","மணி அடிக்குது."],
+    ["நம்மையெல்லாம் வருகவருக","என்று அழைக்குது."],
+    ["சிறுவரோடு சிறுமியரைச்","சேர்த்து அழைக்குது."],
+    ["அவரவர்கள் இடத்தில் வந்தே","அமரச் சொல்லுது."],
+    ["ஆசிரியர் வந்ததுமே","நிற்கச் சொல்லுது."],
+    ["அக்கறையாய்ப் பாடமெல்லாம்","கற்கச் சொல்லுது."],
+    ["படித்தபடி வாழ்க்கையிலே","நடக்கச் சொல்லுது."],
+    ["பலரும்போற்ற நல்லபெயர்","எடுக்கச் சொல்லுது!"]
+  ]
+};
+
+var POEM_2 = {
+  title:"வீடு எங்கே?", by:"அழ. வள்ளியப்பா", audio:"poem_2.mp3",
+  stanzas:[
+    ["வண்ணக் கிளியே வீடெங்கே?","மரத்துப் பொந்தே என்வீடு"],
+    ["தூக்கணாங் குருவி வீடெங்கே?","தொங்குது மரத்தில் என்வீடு"],
+    ["கருப்புக் காகமே வீடெங்கே?","கட்டுவேன் மரத்தில் என்வீடு"],
+    ["பொல்லாப் பாம்பே வீடெங்கே?","புற்றும் புதருமே என்வீடு"],
+    ["கடுகடு சிங்கமே வீடெங்கே?","காட்டுக் குகையே என்வீடு"],
+    ["நகரும் நத்தையே வீடெங்கே?","நகருதே என்னுடன் என்வீடு"]
+  ]
+};
+
+var KURAL = {
+  n:100,
+  lines:["இனிய உளவாக இன்னாத கூறல்","கனியிருப்பக் காய் கவர்ந்தற்று."],
+  mean:"இனிய சொற்கள் இருக்கும்போது அவற்றை விட்டுக் கடுமையான சொற்களைக் கூறுதல் கனிகள் இருக்கும்போது அவற்றை விட்டு காய்களைப் பறித்துத் தின்பதைப் போன்றது.",
+  tr:"To say disagreeable things when agreeable are at hand is like eating unripe fruit when there is ripe."
+};
+
+/* =========================================================
+   2. SECTIONS
+   ========================================================= */
+
+var SECTIONS = [
+  /* ---- lesson 4 ---- */
+  {id:"p1", lesson:4, ico:"♪", title:"மணி அடிக்கிறது", sub:"Poem — listen and read along", kind:"poem", data:POEM_1},
+  {id:"f1", lesson:4, ico:"கி", title:"இ வரிசை — எழுத்து உருவாக்கம்", sub:"How each letter is built", kind:"form", vowel:"இ", sign:"ி", base:FORM_I},
+  {id:"c1", lesson:4, ico:"ா", title:"இ வரிசை நிரல்", sub:"The whole row on one screen", kind:"chart", row:ROW_I, label:"இ வரிசை உயிர்மெய் எழுத்துகள் — ி"},
+  {id:"v1", lesson:4, ico:"◧", title:"படம் பார்த்துப் பெயர் சொல்", sub:"Picture words with ி", kind:"cards", data:VOCAB_I, mark:true},
+  {id:"s1", lesson:4, ico:"⌂", title:"பள்ளியும் அதைச் சுற்றியும்", sub:"School and around it", kind:"cards", data:SCHOOL},
+  {id:"n1", lesson:4, ico:"21", title:"எண்கள் 21–30", sub:"Numbers", kind:"numbers", data:NUMBERS},
+  {id:"t1", lesson:4, ico:"¶", title:"படித்துப் பழகுக", sub:"Sentences to read aloud", kind:"sent", data:SENT_4},
+  {id:"w1", lesson:4, ico:"✎", title:"எழுதிப் பழகுக", sub:"Words for writing practice", kind:"write", data:WRITE_4},
+
+  /* ---- lesson 5 ---- */
+  {id:"p2", lesson:5, ico:"♪", title:"வீடு எங்கே?", sub:"Poem — listen and read along", kind:"poem", data:POEM_2},
+  {id:"f2", lesson:5, ico:"கீ", title:"ஈ வரிசை — எழுத்து உருவாக்கம்", sub:"How each letter is built", kind:"form", vowel:"ஈ", sign:"ீ", base:FORM_I},
+  {id:"c2", lesson:5, ico:"ீ", title:"ஈ வரிசை நிரல்", sub:"The whole row on one screen", kind:"chart", row:ROW_II, label:"ஈ வரிசை உயிர்மெய் எழுத்துகள் — ீ"},
+  {id:"v2", lesson:5, ico:"◧", title:"படம் பார்த்துப் பெயர் சொல்", sub:"Picture words with ீ", kind:"cards", data:VOCAB_II, mark:true},
+  {id:"h2", lesson:5, ico:"⌂", title:"வீடும் அதைச் சுற்றியும்", sub:"The house and around it", kind:"cards", data:HOUSE},
+  {id:"t2", lesson:5, ico:"¶", title:"படித்துப் பழகுக", sub:"Sentences to read aloud", kind:"sent", data:SENT_5},
+  {id:"m2", lesson:5, ico:"__", title:"விடுபட்ட எழுத்துகள்", sub:"Fill the missing letter", kind:"missing", data:MISSING},
+  {id:"k2", lesson:5, ico:"௧", title:"திருக்குறள்", sub:"Kural 100, with meaning", kind:"kural", data:KURAL},
+  {id:"w2", lesson:5, ico:"✎", title:"எழுதிப் பழகுக", sub:"Words for writing practice", kind:"write", data:WRITE_5}
+];
+
+var QUIZZES = [
+  {id:"q4", lesson:4, ico:"★", title:"பயிற்சி — பாடம் 4", sub:"Mixed practice round", kind:"quiz", pool:4},
+  {id:"q5", lesson:5, ico:"★", title:"பயிற்சி — பாடம் 5", sub:"Mixed practice round", kind:"quiz", pool:5},
+  {id:"qA", lesson:5, ico:"★", title:"பயிற்சி — 4 &amp; 5 சேர்ந்து", sub:"Everything together", kind:"quiz", pool:0}
+];
+
+/* =========================================================
+   3. STATE + HELPERS
+   ========================================================= */
+
+var S = {mode:"home", folder:"images", sec:null, i:0, revealed:false,
+         quiz:null, qi:0, score:0, answered:false, audio:null, audioBase:""};
+
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
+function src(file){return S.folder.replace(/\/+$/,"") + "/" + file;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function sample(arr,n,not){
+  var pool=arr.filter(function(x){return x!==not;});
+  return shuffle(pool).slice(0,n);
+}
+
+function picture(file,alt){
+  var box=el("div","frame");
+  var img=el("img");
+  img.alt=alt||"";
+  img.src=src(file);
+  img.onerror=function(){
+    box.innerHTML="";
+    var m=el("div","miss");
+    m.textContent="missing: "+S.folder+"/"+file;
+    box.appendChild(m);
+  };
+  box.appendChild(img);
+  return box;
+}
+
+/* mark the taught letter inside a word, when it is actually present */
+function markWord(ta,key){
+  var h=el("h2","word ta");
+  var idx = key ? ta.indexOf(key) : -1;
+  if(idx<0){h.textContent=ta; return h;}
+  h.appendChild(document.createTextNode(ta.slice(0,idx)));
+  var s=el("span","hi",key); h.appendChild(s);
+  h.appendChild(document.createTextNode(ta.slice(idx+key.length)));
+  return h;
+}
+
+/* =========================================================
+   4. HOME
+   ========================================================= */
+
+function buildHome(){
+  var host=$("lesson-list"); host.innerHTML="";
+  [4,5].forEach(function(L){
+    var wrapEl=el("div","lesson");
+    var h=el("h2");
+    h.innerHTML='<i>'+L+'</i><em class="ta">'+(L===4?"மணி அடிக்கிறது":"வீடு எங்கே?")+'</em>';
+    wrapEl.appendChild(h);
+    var list=el("div","sections");
+    SECTIONS.concat(QUIZZES).filter(function(s){return s.lesson===L;}).forEach(function(s){
+      var b=el("button","sec");
+      b.type="button";
+      var ico=el("div","ico"); ico.className="ico ta"; ico.textContent=s.ico;
+      var txt=el("div","txt");
+      var t=el("b"); t.className="ta"; t.innerHTML=s.title;
+      var sb=el("span",null,s.sub);
+      txt.appendChild(t); txt.appendChild(sb);
+      b.appendChild(ico); b.appendChild(txt);
+      var n=countOf(s);
+      if(n){b.appendChild(el("span","n",n));}
+      b.onclick=function(){openSection(s);};
+      list.appendChild(b);
+    });
+    wrapEl.appendChild(list);
+    host.appendChild(wrapEl);
+  });
+}
+
+function countOf(s){
+  if(s.kind==="cards"||s.kind==="numbers"||s.kind==="sent"||s.kind==="missing") return s.data.length+" cards";
+  if(s.kind==="form") return s.base.length+" letters";
+  if(s.kind==="chart") return s.row.length+" letters";
+  if(s.kind==="write") return s.data.length+" words";
+  if(s.kind==="poem") return s.data.stanzas.length+" stanzas";
+  if(s.kind==="quiz") return "12 questions";
+  return "";
+}
+
+function goHome(){
+  stopAudio();
+  S.sec=null; S.quiz=null;
+  showScreen("scr-home");
+  $("deck").classList.remove("on");
+  $("btn-menu").style.display="none";
+  window.scrollTo(0,0);
+}
+
+function showScreen(id){
+  ["scr-home","scr-sec","scr-quiz"].forEach(function(s){
+    $(s).classList.toggle("on", s===id);
+  });
+}
+
+function setMode(m){
+  S.mode=m;
+  document.body.classList.toggle("class-mode", m==="class");
+  $("m-home").classList.toggle("on", m==="home");
+  $("m-class").classList.toggle("on", m==="class");
+  if(S.quiz) renderQuiz(); else if(S.sec) render();
+}
+
+/* =========================================================
+   5. OPEN A SECTION
+   ========================================================= */
+
+function openSection(s){
+  stopAudio();
+  if(s.kind==="quiz"){ startQuiz(s); return; }
+  S.quiz=null; S.sec=s; S.i=0; S.revealed=false;
+  $("sec-title").innerHTML=s.title;
+  $("sec-sub").textContent=s.sub;
+  showScreen("scr-sec");
+  $("deck").classList.add("on");
+  $("btn-menu").style.display="";
+  render();
+  window.scrollTo(0,0);
+}
+
+function total(){
+  var s=S.sec; if(!s) return 1;
+  if(s.kind==="chart"||s.kind==="write"||s.kind==="kural"||s.kind==="poem") return 1;
+  if(s.kind==="form") return s.base.length;
+  return s.data.length;
+}
+
+function step(d){
+  if(S.quiz){ quizStep(d); return; }
+  var s=S.sec; if(!s) return;
+  var t=total();
+  /* two-stage cards: first the picture, then the word */
+  if(d>0 && needsReveal() && !S.revealed){ S.revealed=true; render(); return; }
+  if(d<0 && needsReveal() && S.revealed){ S.revealed=false; render(); return; }
+  var n=S.i+d;
+  if(n<0) n=0;
+  if(n>=t) n=t-1;
+  if(n===S.i && d>0){ return; }
+  S.i=n; S.revealed=(d<0 && needsReveal());
+  render();
+}
+
+function needsReveal(){
+  var s=S.sec;
+  return s && (s.kind==="cards"||s.kind==="missing"||s.kind==="numbers");
+}
+
+function render(){
+  var s=S.sec; if(!s) return;
+  var stage=$("sec-stage"); stage.innerHTML="";
+  var t=total();
+  $("sec-count").textContent = t>1 ? (S.i+1)+" / "+t : "";
+  $("d-prev").disabled = (S.i===0 && !S.revealed);
+  $("d-next").textContent = needsReveal() && !S.revealed ? "Show the word" : "Next";
+  $("d-next").disabled = (S.i>=t-1 && (!needsReveal() || S.revealed));
+  $("d-hint").textContent = "← → to move · Esc for the section list";
+
+  var fn = {poem:vPoem, form:vForm, chart:vChart, cards:vCards, numbers:vNumbers,
+            sent:vSent, write:vWrite, missing:vMissing, kural:vKural}[s.kind];
+  if(fn) fn(stage,s);
+}
+
+/* ---------- views ---------- */
+
+function vPoem(stage,s){
+  var p=s.data;
+  var player=el("div","player");
+  var btn=el("button","play"); btn.type="button";
+  btn.setAttribute("aria-label","Play the poem");
+  btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  var meta=el("div","meta");
+  var mb=el("b",null,"Listen"); var ms=el("span",null,"Checking for "+p.audio+"…");
+  meta.appendChild(mb); meta.appendChild(ms);
+  var rate=el("div","rate");
+  [["Slow",.75],["Normal",1]].forEach(function(r,idx){
+    var rb=el("button",idx===1?"on":null,r[0]); rb.type="button";
+    rb.onclick=function(){
+      Array.prototype.forEach.call(rate.querySelectorAll("button"),function(x){x.classList.remove("on");});
+      rb.classList.add("on");
+      if(S.audio) S.audio.playbackRate=r[1];
+    };
+    rate.appendChild(rb);
+  });
+  player.appendChild(btn); player.appendChild(meta); player.appendChild(rate);
+  stage.appendChild(player);
+
+  var box=el("div","poem");
+  p.stanzas.forEach(function(st){
+    var d=el("div","stanza ta");
+    d.innerHTML=st.join("<br>");
+    box.appendChild(d);
+  });
+  var by=el("div","by ta","— "+p.by);
+  box.appendChild(by);
+  stage.appendChild(box);
+
+  /* audio: try beside the file first, then inside the images folder */
+  findAudio(p.audio, function(url){
+    if(!url){
+      ms.textContent="Recording not found — the poem still reads fine.";
+      btn.disabled=true; btn.style.opacity=".35"; btn.style.cursor="default";
+      return;
+    }
+    var a=new Audio(url);
+    S.audio=a;
+    ms.textContent="Tap play, or press P";
+    a.onended=function(){ setIcon(false); };
+    btn.onclick=function(){ toggleAudio(); };
+    function setIcon(playing){
+      btn.innerHTML = playing
+        ? '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    }
+    a.onplay=function(){setIcon(true);};
+    a.onpause=function(){setIcon(false);};
+  });
+}
+
+function toggleAudio(){
+  if(!S.audio) return;
+  if(S.audio.paused) S.audio.play().catch(function(){});
+  else S.audio.pause();
+}
+function stopAudio(){
+  if(S.audio){ try{S.audio.pause();}catch(e){} S.audio=null; }
+}
+function findAudio(name, cb){
+  var tries=[name, src(name)];
+  var i=0;
+  (function next(){
+    if(i>=tries.length){ cb(null); return; }
+    var url=tries[i++];
+    var probe=new Audio();
+    var done=false;
+    probe.preload="metadata";
+    probe.oncanplaythrough=probe.onloadedmetadata=function(){ if(!done){done=true; cb(url);} };
+    probe.onerror=function(){ if(!done){done=true; next();} };
+    probe.src=url;
+    setTimeout(function(){ if(!done){done=true; next();} }, 2500);
+  })();
+}
+
+function vForm(stage,s){
+  var c=s.base[S.i];
+  var row=el("div","build");
+  row.appendChild(el("div","glyph a ta", c+"்"));
+  row.appendChild(el("div","op","+"));
+  row.appendChild(el("div","glyph b ta", s.vowel));
+  row.appendChild(el("div","op","="));
+  row.appendChild(el("div","glyph r ta", c+s.sign));
+  stage.appendChild(row);
+
+  var strip=el("div","chart small");
+  s.base.forEach(function(x,idx){
+    var b=el("b"); b.className="ta"+(idx===S.i?" key":"");
+    b.textContent=x+s.sign;
+    b.onclick=function(){S.i=idx;render();};
+    strip.appendChild(b);
+  });
+  var sp=el("div"); sp.style.marginTop="34px"; sp.appendChild(strip);
+  stage.appendChild(sp);
+}
+
+function vChart(stage,s){
+  stage.appendChild(el("p","chartlabel ta",s.label));
+  var c=el("div","chart");
+  s.row.forEach(function(x){ var b=el("b"); b.className="ta"; b.textContent=x; c.appendChild(b); });
+  stage.appendChild(c);
+  var lbl=el("p","chartlabel ta","அகர வரிசை உயிர்மெய் எழுத்துகள்");
+  lbl.style.marginTop="34px";
+  stage.appendChild(lbl);
+  var c2=el("div","chart small");
+  CONSONANTS.forEach(function(x){ var b=el("b"); b.className="ta"; b.textContent=x; c2.appendChild(b); });
+  stage.appendChild(c2);
+}
+
+function vCards(stage,s){
+  var d=s.data[S.i];
+  var box=el("div","pcard");
+  box.appendChild(picture(d.f,d.en));
+  if(S.revealed){
+    box.appendChild(s.mark ? markWord(d.ta,d.key) : markWord(d.ta,null));
+    box.appendChild(el("p","gloss",d.en));
+  }
+  stage.appendChild(box);
+}
+
+function vNumbers(stage,s){
+  var d=s.data[S.i];
+  var box=el("div","num");
+  box.appendChild(el("div","fig",String(d.n)));
+  if(S.revealed) box.appendChild(el("div","name ta",d.ta));
+  stage.appendChild(box);
+}
+
+function vSent(stage,s){
+  var d=s.data[S.i];
+  var box=el("div","sentence");
+  box.appendChild(el("p","s ta",d.ta));
+  box.appendChild(el("div","en",d.en));
+  stage.appendChild(box);
+}
+
+function vWrite(stage,s){
+  var box=el("div","writelist");
+  s.data.forEach(function(w){ var b=el("b"); b.className="ta"; b.textContent=w; box.appendChild(b); });
+  stage.appendChild(box);
+}
+
+function vMissing(stage,s){
+  var d=s.data[S.i];
+  var box=el("div","pcard");
+  box.appendChild(picture(d.f,d.en));
+  var h=el("h2","word ta");
+  if(S.revealed){
+    h.appendChild(document.createTextNode(d.before));
+    var hi=el("span","hi",d.ans); h.appendChild(hi);
+    h.appendChild(document.createTextNode(d.after));
+  }else{
+    h.appendChild(document.createTextNode(d.before));
+    var blank=el("span","hi","___"); h.appendChild(blank);
+    h.appendChild(document.createTextNode(d.after));
+  }
+  box.appendChild(h);
+  if(S.revealed) box.appendChild(el("p","gloss",d.en));
+  stage.appendChild(box);
+}
+
+function vKural(stage,s){
+  var d=s.data;
+  var box=el("div","kural");
+  box.appendChild(el("div","n","திருக்குறள் "+d.n));
+  var l=el("div","lines ta"); l.innerHTML=d.lines.join("<br>");
+  box.appendChild(l);
+  box.appendChild(el("div","mean ta",d.mean));
+  box.appendChild(el("div","tr",d.tr));
+  stage.appendChild(box);
+}
+
+/* =========================================================
+   6. PRACTICE
+   ========================================================= */
+
+function poolFor(lesson){
+  var v = lesson===4 ? VOCAB_I.concat(SCHOOL)
+        : lesson===5 ? VOCAB_II.concat(HOUSE)
+        : VOCAB_I.concat(SCHOOL, VOCAB_II, HOUSE);
+  var letters = lesson===4 ? {sign:"ி",vowel:"இ",row:ROW_I}
+              : lesson===5 ? {sign:"ீ",vowel:"ஈ",row:ROW_II}
+              : null;
+  return {vocab:v, letters:letters, lesson:lesson};
+}
+
+function makeQuestions(lesson,n){
+  var P=poolFor(lesson);
+  var qs=[];
+  var kinds=["pic2word","word2en","letter","missing","number"];
+  var guard=0;
+  while(qs.length<n && guard++<400){
+    var k=kinds[Math.floor(Math.random()*kinds.length)];
+    var q=null;
+    if(k==="pic2word"){
+      var d=P.vocab[Math.floor(Math.random()*P.vocab.length)];
+      var others=sample(P.vocab,3,d);
+      if(others.length<3) continue;
+      q={type:"pic", file:d.f, prompt:"இது என்ன?  ·  Which word is this?",
+         opts:shuffle([d.ta].concat(others.map(function(x){return x.ta;}))),
+         ans:d.ta, lang:"ta", after:d.en};
+    }
+    if(k==="word2en"){
+      var d2=P.vocab[Math.floor(Math.random()*P.vocab.length)];
+      var o2=sample(P.vocab,3,d2);
+      if(o2.length<3) continue;
+      q={type:"text", big:d2.ta, prompt:"What does this word mean?",
+         opts:shuffle([d2.en].concat(o2.map(function(x){return x.en;}))),
+         ans:d2.en, lang:"en", after:d2.ta};
+    }
+    if(k==="letter"){
+      var Lset = P.letters ? [P.letters] : [{sign:"ி",vowel:"இ",row:ROW_I},{sign:"ீ",vowel:"ஈ",row:ROW_II}];
+      var L = Lset[Math.floor(Math.random()*Lset.length)];
+      var c = FORM_I[Math.floor(Math.random()*FORM_I.length)];
+      var right = c+L.sign;
+      var wrongPool = FORM_I.filter(function(x){return x!==c;}).map(function(x){return x+L.sign;});
+      var other = L.sign==="ி" ? c+"ீ" : c+"ி";
+      var w = shuffle(wrongPool).slice(0,2).concat([other]);
+      q={type:"text", big:c+"்  +  "+L.vowel, prompt:"Which letter do these make?",
+         opts:shuffle([right].concat(w)), ans:right, lang:"ta", after:""};
+    }
+    if(k==="missing" && (lesson===5||lesson===0)){
+      var m=MISSING[Math.floor(Math.random()*MISSING.length)];
+      var wrongL=shuffle(ROW_II.concat(ROW_I).filter(function(x){return x!==m.ans;})).slice(0,3);
+      q={type:"pic", file:m.f, prompt:"விடுபட்ட எழுத்து எது?  ·  Which letter is missing?",
+         sub:m.before+"___"+m.after,
+         opts:shuffle([m.ans].concat(wrongL)), ans:m.ans, lang:"ta", after:m.word+" — "+m.en};
+    }
+    if(k==="number" && (lesson===4||lesson===0)){
+      var num=NUMBERS[Math.floor(Math.random()*NUMBERS.length)];
+      var on=sample(NUMBERS,3,num);
+      q={type:"text", big:String(num.n), bigNum:true, prompt:"Read the number",
+         opts:shuffle([num.ta].concat(on.map(function(x){return x.ta;}))),
+         ans:num.ta, lang:"ta", after:""};
+    }
+    if(!q) continue;
+    /* no immediate repeats */
+    var sig=(q.big||q.file||"")+"|"+q.ans;
+    if(qs.some(function(x){return (x.big||x.file||"")+"|"+x.ans===sig;})) continue;
+    qs.push(q);
+  }
+  return qs;
+}
+
+function startQuiz(s){
+  S.sec=null;
+  S.quiz={def:s, qs:makeQuestions(s.pool,12)};
+  S.qi=0; S.score=0; S.answered=false;
+  $("quiz-title").innerHTML=s.title;
+  $("quiz-sub").textContent = S.mode==="class"
+    ? "Read the question aloud, then reveal the answer"
+    : "Tap the answer you think is right";
+  showScreen("scr-quiz");
+  $("deck").classList.add("on");
+  $("btn-menu").style.display="";
+  renderQuiz();
+  window.scrollTo(0,0);
+}
+
+function quizStep(d){
+  var Q=S.quiz; if(!Q) return;
+  if(d>0 && !S.answered){ revealAnswer(); return; }
+  var n=S.qi+d;
+  if(n<0) n=0;
+  if(n>=Q.qs.length){ finishQuiz(); return; }
+  S.qi=n; S.answered=false;
+  renderQuiz();
+}
+
+function renderQuiz(){
+  var Q=S.quiz; if(!Q) return;
+  var stage=$("quiz-stage"); stage.innerHTML="";
+  var q=Q.qs[S.qi];
+  if(!q){ finishQuiz(); return; }
+
+  $("quiz-score").textContent = "★ "+S.score+" / "+Q.qs.length;
+  $("sec-count").textContent="";
+  $("d-prev").disabled = S.qi===0;
+  $("d-next").textContent = S.answered ? (S.qi>=Q.qs.length-1 ? "Finish" : "Next") : "Show answer";
+  $("d-next").disabled=false;
+  $("d-hint").textContent = "1–4 to answer · → to move on";
+
+  var head=el("div","q");
+  head.appendChild(el("div","prompt",q.prompt));
+  if(q.type==="pic"){
+    var holder=el("div","pcard");
+    holder.appendChild(picture(q.file,""));
+    head.appendChild(holder);
+    if(q.sub){
+      var sb=el("div","big ta"); sb.textContent=q.sub; sb.style.marginTop="16px";
+      head.appendChild(sb);
+    }
+  }else{
+    var big=el("div","big"+(q.bigNum?" num":"")+(q.bigNum?"":" ta"));
+    big.textContent=q.big;
+    head.appendChild(big);
+  }
+  stage.appendChild(head);
+
+  var opts=el("div","opts");
+  q.opts.forEach(function(o,idx){
+    var b=el("button","opt"); b.type="button";
+    var k=el("div","k",String(idx+1));
+    var v=el("div","v"+(q.lang==="en"?" en":" ta"),o);
+    b.appendChild(k); b.appendChild(v);
+    b.onclick=function(){ answer(idx); };
+    b.dataset.val=o;
+    opts.appendChild(b);
+  });
+  stage.appendChild(opts);
+  stage.appendChild(el("div","verdict"));
+}
+
+function answer(idx){
+  var Q=S.quiz; if(!Q||S.answered) return;
+  var q=Q.qs[S.qi];
+  var btns=$("quiz-stage").querySelectorAll(".opt");
+  var chosen=btns[idx];
+  var right = chosen.dataset.val===q.ans;
+  if(right) S.score++;
+  S.answered=true;
+  markOptions(right ? null : chosen);
+  var v=$("quiz-stage").querySelector(".verdict");
+  v.innerHTML = right
+    ? '<span class="ta" style="color:var(--parrot)">சரி!</span> ' + (q.after?('<span style="color:var(--chalk-dim)">'+q.after+'</span>'):'')
+    : '<span class="ta" style="color:var(--marigold)">'+q.ans+'</span> <span style="color:var(--chalk-dim)">is the one</span>';
+  $("quiz-score").textContent="★ "+S.score+" / "+Q.qs.length;
+  $("d-next").textContent = S.qi>=Q.qs.length-1 ? "Finish" : "Next";
+}
+
+function revealAnswer(){
+  var Q=S.quiz; if(!Q) return;
+  var q=Q.qs[S.qi];
+  S.answered=true;
+  markOptions(null);
+  var v=$("quiz-stage").querySelector(".verdict");
+  v.innerHTML='<span class="ta" style="color:var(--parrot)">'+q.ans+'</span>'+
+              (q.after?(' <span style="color:var(--chalk-dim)">'+q.after+'</span>'):'');
+  $("d-next").textContent = S.qi>=Q.qs.length-1 ? "Finish" : "Next";
+}
+
+function markOptions(wrongBtn){
+  var Q=S.quiz, q=Q.qs[S.qi];
+  var btns=$("quiz-stage").querySelectorAll(".opt");
+  Array.prototype.forEach.call(btns,function(b){
+    b.disabled=true;
+    if(b.dataset.val===q.ans) b.classList.add("right");
+  });
+  if(wrongBtn) wrongBtn.classList.add("wrong");
+}
+
+function finishQuiz(){
+  var Q=S.quiz;
+  var stage=$("quiz-stage"); stage.innerHTML="";
+  var n=Q.qs.length;
+  var box=el("div","num");
+  box.appendChild(el("div","fig",S.score+"/"+n));
+  var msg = S.score===n ? "எல்லாம் சரி! Every one right."
+          : S.score>=n*0.7 ? "நன்று! Well done."
+          : "பரவாயில்லை — மீண்டும் முயற்சி செய்.";
+  box.appendChild(el("div","name ta",msg));
+  stage.appendChild(box);
+  var row=el("div"); row.style.cssText="display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap";
+  var again=el("button","btn primary","Play again"); again.onclick=function(){startQuiz(Q.def);};
+  var back=el("button","btn","Back to sections"); back.onclick=goHome;
+  row.appendChild(again); row.appendChild(back);
+  stage.appendChild(row);
+  $("d-next").disabled=true;
+  $("d-prev").disabled=true;
+  $("quiz-score").textContent="★ "+S.score+" / "+n;
+}
+
+/* =========================================================
+   7. CHECKS
+   ========================================================= */
+
+function allFiles(){
+  var f=[];
+  [VOCAB_I,VOCAB_II,SCHOOL,HOUSE,MISSING].forEach(function(g){
+    g.forEach(function(x){ if(f.indexOf(x.f)<0) f.push(x.f); });
+  });
+  return f;
+}
+
+function checkImages(){
+  S.folder=$("folder").value.trim()||"images";
+  var files=allFiles(), missing=[], done=0;
+  var out=$("img-report");
+  out.innerHTML="Looking for "+files.length+" pictures…";
+  files.forEach(function(f){
+    var im=new Image();
+    im.onload=function(){tick();};
+    im.onerror=function(){missing.push(f); tick();};
+    im.src=src(f);
+  });
+  function tick(){
+    done++;
+    if(done<files.length) return;
+    if(!missing.length){
+      out.innerHTML='<span class="ok">All '+files.length+' pictures found in '+S.folder+'/</span>';
+    }else{
+      var ul=missing.map(function(m){return "<li>"+m+"</li>";}).join("");
+      out.innerHTML='<span class="bad">'+missing.length+' of '+files.length+
+        ' not found in '+S.folder+'/</span><ul>'+ul+'</ul>'+
+        '<div style="color:var(--chalk-dim);margin-top:.5em">Cards for these show the filename instead of a picture. Check the spelling matches exactly.</div>';
+    }
+  }
+}
+
+function checkAudio(){
+  S.folder=$("folder").value.trim()||"images";
+  var out=$("aud-report");
+  out.textContent="Looking for the recordings…";
+  var found=[], done=0;
+  ["poem_1.mp3","poem_2.mp3"].forEach(function(name){
+    findAudio(name,function(url){
+      if(url) found.push(name+" → "+url);
+      if(++done===2){
+        if(found.length===2) out.innerHTML='<span class="ok">Both recordings found.</span><ul><li>'+found.join("</li><li>")+'</li></ul>';
+        else if(found.length===1) out.innerHTML='<span class="bad">Only one recording found.</span><ul><li>'+found.join("</li><li>")+'</li></ul>';
+        else out.innerHTML='<span class="bad">No recordings found.</span><div style="color:var(--chalk-dim);margin-top:.4em">Put poem_1.mp3 and poem_2.mp3 beside this file. The poems still display without them.</div>';
+      }
+    });
+  });
+}
+
+/* =========================================================
+   8. KEYS + BOOT
+   ========================================================= */
+
+document.addEventListener("keydown",function(e){
+  if(e.target.tagName==="INPUT") return;
+  var k=e.key;
+  if(k==="Escape"){ goHome(); return; }
+  if($("scr-home").classList.contains("on")) return;
+  if(k==="ArrowRight"||k===" "||k==="Enter"){ e.preventDefault(); step(1); }
+  else if(k==="ArrowLeft"){ e.preventDefault(); step(-1); }
+  else if(k==="p"||k==="P"){ toggleAudio(); }
+  else if(S.quiz && !S.answered && /^[1-4]$/.test(k)){
+    var btns=$("quiz-stage").querySelectorAll(".opt");
+    if(btns[+k-1]) answer(+k-1);
+  }
+});
+
+$("folder").addEventListener("change",function(){
+  S.folder=$("folder").value.trim()||"images";
+});
+
+buildHome();
+</script>
+</body>
+</html>
