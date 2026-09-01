@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nilai 2 — Lessons 4 &amp; 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#12303a;
+  --slate-2:#0d242c;
+  --slate-3:#1a4150;
+  --chalk:#f6f2e4;
+  --chalk-dim:#b8c7cc;
+  --marigold:#f2a31b;
+  --parrot:#3fae6a;
+  --kumkum:#cf4136;
+  --indigo:#5b7ee0;
+  --line:rgba(246,242,228,.16);
+  --ta:'Noto Sans Tamil','Nirmala UI','Latha','Tamil Sangam MN','Tamil MN',sans-serif;
+  --en:ui-sans-serif,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --scale:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--slate);
+  color:var(--chalk);
+  font-family:var(--en);
+  font-size:calc(16px * var(--scale));
+  line-height:1.5;
+  -webkit-text-size-adjust:100%;
+}
+body.class-mode{--scale:1.35}
+.ta{font-family:var(--ta)}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+img{max-width:100%;display:block}
+
+/* ---------- shell ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 120px}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(var(--slate) 72%,rgba(18,48,58,0));
+  padding:14px 20px 18px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.topbar .spacer{flex:1}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand b{font-weight:700;font-size:1.05em;letter-spacing:.01em}
+.brand span{color:var(--chalk-dim);font-size:.82em}
+.pill{
+  border:1px solid var(--line);border-radius:999px;padding:.42em .95em;
+  background:rgba(246,242,228,.05);font-size:.85em;
+}
+.pill:hover{background:rgba(246,242,228,.12)}
+.pill.on{background:var(--marigold);color:#26170a;border-color:var(--marigold);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{padding:.42em 1em;font-size:.85em;color:var(--chalk-dim)}
+.seg button.on{background:var(--chalk);color:var(--slate);font-weight:600}
+
+/* ---------- home ---------- */
+.hero{padding:8px 0 26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.hero h1{
+  font-family:var(--ta);font-weight:700;
+  font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.12;margin:0 0 .18em;
+  letter-spacing:-.01em;
+}
+.hero h1 .mark{color:var(--marigold)}
+.hero p{margin:0;color:var(--chalk-dim);max-width:60ch;font-size:1.02em}
+
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:34px}
+.lesson h2{
+  display:flex;align-items:center;gap:.5em;margin:0 0 14px;font-size:1.05em;
+  font-weight:600;color:var(--chalk-dim);
+}
+.lesson h2 i{
+  font-style:normal;background:var(--kumkum);color:#fff;font-weight:700;
+  width:1.9em;height:1.9em;display:grid;place-items:center;border-radius:8px;font-size:.9em;
+}
+.lesson h2 em{font-style:normal;font-family:var(--ta);color:var(--chalk);font-size:1.15em}
+.sections{display:flex;flex-direction:column;gap:2px}
+.sec{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:13px 14px;border-radius:10px;border:1px solid transparent;
+}
+.sec:hover{background:rgba(246,242,228,.07);border-color:var(--line)}
+.sec .ico{
+  flex:0 0 auto;width:2.5em;height:2.5em;border-radius:9px;display:grid;place-items:center;
+  font-family:var(--ta);font-size:1.15em;font-weight:700;
+  background:rgba(246,242,228,.08);color:var(--marigold);
+}
+.sec .txt{min-width:0}
+.sec .txt b{display:block;font-family:var(--ta);font-weight:500;font-size:1.16em;line-height:1.35}
+.sec .txt span{color:var(--chalk-dim);font-size:.84em}
+.sec .n{margin-left:auto;color:var(--chalk-dim);font-size:.8em;white-space:nowrap}
+
+.setup{
+  margin-top:38px;border-top:1px solid var(--line);padding-top:26px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;
+}
+.setup h3{margin:0 0 8px;font-size:.95em;font-weight:600}
+.setup p{margin:0 0 12px;color:var(--chalk-dim);font-size:.88em;max-width:52ch}
+.setup code{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;
+  background:rgba(0,0,0,.28);padding:.15em .45em;border-radius:5px
+}
+.field{display:flex;gap:8px;flex-wrap:wrap}
+.field input{
+  flex:1;min-width:150px;background:rgba(0,0,0,.3);border:1px solid var(--line);
+  color:var(--chalk);border-radius:8px;padding:.6em .8em;font-family:inherit;font-size:.92em
+}
+.report{margin-top:12px;font-size:.86em;line-height:1.65}
+.report .ok{color:var(--parrot)}
+.report .bad{color:var(--marigold)}
+.report ul{margin:.4em 0 0;padding-left:1.2em}
+
+/* ---------- screen ---------- */
+.screen{display:none}
+.screen.on{display:block}
+.shead{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--line)
+}
+.shead h2{margin:0;font-family:var(--ta);font-weight:700;font-size:1.5em;line-height:1.25}
+.shead .sub{color:var(--chalk-dim);font-size:.85em}
+.count{margin-left:auto;color:var(--chalk-dim);font-size:.85em;white-space:nowrap}
+
+.stage{min-height:52vh;display:flex;flex-direction:column;justify-content:center}
+
+/* card: picture word */
+.pcard{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;justify-items:center;text-align:center}
+.frame{
+  background:#fff;border-radius:14px;padding:12px;width:min(430px,80vw);
+  box-shadow:0 18px 44px rgba(0,0,0,.34)
+}
+.frame img{width:100%;height:min(320px,42vh);object-fit:contain;border-radius:6px}
+.frame .miss{
+  height:min(320px,42vh);display:grid;place-items:center;color:#8a9198;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;text-align:center;padding:1em;word-break:break-all
+}
+.word{font-family:var(--ta);font-size:clamp(2rem,6vw,3.4rem);font-weight:700;line-height:1.25;margin:0}
+.word .hi{color:var(--marigold)}
+.gloss{color:var(--chalk-dim);font-size:1.05em;margin:.35em 0 0}
+
+/* letter builder */
+.build{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);flex-wrap:wrap}
+.glyph{
+  font-family:var(--ta);font-weight:700;line-height:1;
+  background:rgba(246,242,228,.07);border:1px solid var(--line);border-radius:16px;
+  padding:.28em .34em;min-width:1.5em;text-align:center;
+}
+.glyph.a{font-size:clamp(2.6rem,9vw,5rem)}
+.glyph.b{font-size:clamp(2.6rem,9vw,5rem);color:var(--indigo)}
+.glyph.r{font-size:clamp(3.2rem,12vw,6.6rem);color:var(--marigold);background:rgba(242,163,27,.1);border-color:rgba(242,163,27,.42)}
+.op{font-size:clamp(1.6rem,5vw,2.8rem);color:var(--chalk-dim)}
+
+/* chart */
+.chart{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chart b{
+  font-family:var(--ta);font-weight:500;font-size:clamp(1.5rem,4.6vw,2.6rem);
+  background:rgba(246,242,228,.07);border:1px solid var(--line);border-radius:10px;
+  padding:.2em .34em;min-width:1.55em;text-align:center;line-height:1.3
+}
+.chart b.key{background:var(--marigold);color:#26170a;border-color:var(--marigold);font-weight:700}
+.chart.small b{font-size:clamp(1.1rem,3.2vw,1.7rem)}
+.chartlabel{text-align:center;color:var(--chalk-dim);font-size:.9em;margin:0 0 14px}
+
+/* number */
+.num{text-align:center}
+.num .fig{
+  font-size:clamp(5rem,20vw,11rem);font-weight:700;line-height:.95;color:var(--marigold);
+  font-variant-numeric:tabular-nums
+}
+.num .name{font-family:var(--ta);font-size:clamp(1.6rem,5vw,2.8rem);margin-top:.15em}
+
+/* sentence */
+.sentence{text-align:center}
+.sentence .s{font-family:var(--ta);font-size:clamp(1.8rem,5.4vw,3.2rem);font-weight:500;line-height:1.5;margin:0}
+.sentence .en{color:var(--chalk-dim);margin-top:.7em;font-size:1.05em}
+
+/* poem */
+.poem{max-width:44ch;margin:0 auto}
+.poem .stanza{
+  font-family:var(--ta);font-size:clamp(1.25rem,3.4vw,1.85rem);line-height:1.75;
+  margin:0 0 1.15em;border-left:3px solid transparent;padding-left:.8em
+}
+.poem .stanza.on{border-color:var(--marigold);color:#fff}
+.poem .by{color:var(--chalk-dim);text-align:right;font-family:var(--ta);margin-top:.4em}
+.player{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;margin:0 auto 26px;max-width:44ch
+}
+.play{
+  width:3.1em;height:3.1em;border-radius:50%;background:var(--marigold);color:#26170a;
+  display:grid;place-items:center;font-size:1em;flex:0 0 auto
+}
+.play svg{width:1.4em;height:1.4em;fill:currentColor}
+.player .meta{min-width:0;flex:1}
+.player .meta b{display:block;font-size:.95em}
+.player .meta span{color:var(--chalk-dim);font-size:.82em}
+.rate{display:flex;gap:6px}
+.rate button{
+  border:1px solid var(--line);border-radius:8px;padding:.25em .6em;font-size:.8em;color:var(--chalk-dim)
+}
+.rate button.on{background:var(--chalk);color:var(--slate);border-color:var(--chalk);font-weight:600}
+
+/* kural */
+.kural{max-width:46ch;margin:0 auto;text-align:center}
+.kural .lines{
+  font-family:var(--ta);font-size:clamp(1.4rem,4.2vw,2.2rem);line-height:1.7;font-weight:500;
+  padding:1.1em 0;border-top:2px solid var(--marigold);border-bottom:2px solid var(--marigold)
+}
+.kural .n{color:var(--marigold);font-size:.85em;letter-spacing:.08em;margin-bottom:.6em}
+.kural .mean{font-family:var(--ta);color:var(--chalk-dim);margin-top:1.2em;line-height:1.75;text-align:left}
+.kural .tr{color:var(--chalk-dim);margin-top:.9em;font-style:italic;text-align:left}
+
+/* write list */
+.writelist{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:60ch;margin:0 auto}
+.writelist b{
+  font-family:var(--ta);font-weight:500;font-size:clamp(1.2rem,3.4vw,1.9rem);
+  border:1px dashed var(--line);border-radius:10px;padding:.32em .7em;background:rgba(246,242,228,.04)
+}
+
+/* ---------- practice ---------- */
+.q{text-align:center;margin-bottom:26px}
+.q .prompt{color:var(--chalk-dim);font-size:.95em;margin-bottom:16px}
+.q .big{font-family:var(--ta);font-size:clamp(2.2rem,8vw,4.4rem);font-weight:700;line-height:1.2}
+.q .big.num{font-family:var(--en);color:var(--marigold)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;max-width:760px;margin:0 auto}
+.opt{
+  display:flex;align-items:center;gap:12px;text-align:left;
+  border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(246,242,228,.05)
+}
+.opt:hover{background:rgba(246,242,228,.11)}
+.opt .k{
+  flex:0 0 auto;width:1.9em;height:1.9em;border-radius:7px;display:grid;place-items:center;
+  background:rgba(246,242,228,.1);font-size:.85em;font-weight:700;color:var(--chalk-dim)
+}
+.opt .v{font-family:var(--ta);font-size:1.35em;font-weight:500;line-height:1.35}
+.opt .v.en{font-family:var(--en);font-size:1.05em}
+.opt.right{background:rgba(63,174,106,.2);border-color:var(--parrot)}
+.opt.right .k{background:var(--parrot);color:#08240f}
+.opt.wrong{background:rgba(207,65,54,.16);border-color:var(--kumkum)}
+.opt[disabled]{cursor:default}
+.verdict{text-align:center;margin-top:20px;min-height:2.4em;font-size:1.05em}
+.verdict .ta{font-size:1.3em}
+.stars{display:flex;align-items:center;gap:6px;font-size:.9em;color:var(--chalk-dim)}
+
+/* ---------- writing ---------- */
+.wpanel{border:1px solid var(--line);border-radius:16px;margin-bottom:16px;background:rgba(0,0,0,.16);overflow:hidden}
+.wtitle{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.wtitle .num{width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;
+  background:var(--marigold);color:#26170a;font-weight:700;font-size:.82em;flex:0 0 auto}
+.wtitle b{font-size:.96em;font-weight:600}
+.wtitle span{color:var(--chalk-dim);font-size:.82em}
+.wtitle .sp{flex:1}
+.wbody{padding:13px 14px 15px}
+.sheet{position:relative;width:100%;background:#fbf8ef;border-radius:12px;touch-action:none}
+.sheet svg,.sheet canvas{display:block;width:100%;height:auto}
+.sheet canvas{position:absolute;inset:0;width:100%;height:100%}
+.sel{background:rgba(0,0,0,.32);color:var(--chalk);border:1px solid var(--line);
+  border-radius:8px;padding:.32em .5em;font-size:.84em;font-family:inherit}
+.wrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:11px}
+.wrow .sp{flex:1}
+.wrow label{display:flex;align-items:center;gap:6px;font-size:.84em;color:var(--chalk-dim)}
+.lstrip{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.lt{font-family:var(--ta);font-size:1.45rem;line-height:1;min-width:2em;padding:.3em .1em;
+  border:1px solid var(--line);border-radius:10px;background:rgba(246,242,228,.05);position:relative}
+.lt:hover{background:rgba(246,242,228,.13)}
+.lt.on{background:var(--marigold);color:#26170a;border-color:var(--marigold);font-weight:700}
+.lt.done::after{content:"";position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--parrot)}
+.lt.on.done::after{background:#1c5b32}
+.teach{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-top:18px}
+.teach h3{margin:0 0 5px;font-size:.9em}
+.teach p{margin:0 0 9px;color:var(--chalk-dim);font-size:.83em}
+.teach .body{display:none}
+.teach.open .body{display:block}
+dialog{border:0;border-radius:16px;background:var(--slate-2);color:var(--chalk);max-width:560px;width:92vw;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .dh{padding:14px 17px;border-bottom:1px solid var(--line);font-weight:600}
+dialog .db{padding:15px 17px}
+dialog .df{padding:12px 17px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+#proof{width:100%;border-radius:10px;background:#fbf8ef}
+
+/* ---------- deck ---------- */
+.deck{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:var(--slate-2);border-top:1px solid var(--line);
+  padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+  display:none;gap:10px;align-items:center;flex-wrap:wrap
+}
+.deck.on{display:flex}
+.deck .spacer{flex:1}
+.btn{
+  border:1px solid var(--line);border-radius:10px;padding:.6em 1.1em;background:rgba(246,242,228,.06);
+  font-size:.92em;white-space:nowrap
+}
+.btn:hover{background:rgba(246,242,228,.14)}
+a.btn{text-decoration:none;display:inline-block}
+.btn:disabled{opacity:.32;cursor:default}
+.btn:disabled:hover{background:rgba(246,242,228,.06)}
+.btn.primary{background:var(--marigold);color:#26170a;border-color:var(--marigold);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;color:var(--chalk-dim)}
+.btn.ghost:hover{color:var(--chalk)}
+.hint{color:var(--chalk-dim);font-size:.78em}
+@media (max-width:640px){
+  .hint{display:none}
+  .wrap{padding:16px 15px 130px}
+  .topbar{padding:12px 15px 14px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .stage>*{animation:pop .22s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <b>Nilai 2</b><span>Lessons 4 &amp; 5</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="seg" role="group" aria-label="Display mode">
+    <button id="m-home" class="on" onclick="setMode('home')">Home</button>
+    <button id="m-class" onclick="setMode('class')">Class</button>
+  </div>
+  <button class="pill" id="btn-menu" onclick="goHome()" style="display:none">All sections</button>
+</div>
+
+<div class="wrap">
+
+<!-- ================= HOME ================= -->
+<div class="screen on" id="scr-home">
+  <div class="hero">
+    <h1 class="ta">மணி அடிக்குது —<br><span class="mark">வாருங்கள் படிக்கலாம்</span></h1>
+    <p>Everything from lessons 4 and 5: the two poems, the இ and ஈ letter families, the picture words, numbers 21–30, and the kural. Pick a section to show on the board, or open a practice round.</p>
+  </div>
+
+  <div class="lessons" id="lesson-list"></div>
+
+  <div class="setup">
+    <div>
+      <h3>Pictures</h3>
+      <p>Keep this file in the same place as the <code>images</code> folder. Change the name below if your folder is called something else.</p>
+      <div class="field">
+        <input id="folder" value="images" aria-label="Image folder name" spellcheck="false">
+        <button class="btn" onclick="checkImages()">Check pictures</button>
+      </div>
+      <div class="report" id="img-report"></div>
+    </div>
+    <div>
+      <h3>Writing practice</h3>
+      <p>Letter-by-letter handwriting practice for home: watch the strokes, trace them, then write it unaided.</p>
+      <div class="field"><a class="btn" href="tamil-writing-practice.html">Open writing practice</a></div>
+    </div>
+    <div>
+      <h3>Poem recordings</h3>
+      <p>Put <code>poem_1.mp3</code> and <code>poem_2.mp3</code> beside this file, or inside the images folder — either works.</p>
+      <div class="field"><button class="btn" onclick="checkAudio()">Check recordings</button></div>
+      <div class="report" id="aud-report"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SECTION ================= -->
+<div class="screen" id="scr-sec">
+  <div class="shead">
+    <div>
+      <h2 class="ta" id="sec-title"></h2>
+      <div class="sub" id="sec-sub"></div>
+    </div>
+    <div class="count" id="sec-count"></div>
+  </div>
+  <div class="stage" id="sec-stage"></div>
+</div>
+
+<!-- ================= PRACTICE ================= -->
+<div class="screen" id="scr-quiz">
+  <div class="shead">
+    <div>
+      <h2 class="ta" id="quiz-title">பயிற்சி</h2>
+      <div class="sub" id="quiz-sub"></div>
+    </div>
+    <div class="count stars" id="quiz-score"></div>
+  </div>
+  <div class="stage" id="quiz-stage"></div>
+</div>
+
+<!-- ================= WRITING ================= -->
+<div class="screen" id="scr-write">
+  <div class="shead">
+    <div>
+      <h2 class="ta" id="w-title"></h2>
+      <div class="sub" id="w-sub"></div>
+    </div>
+    <div class="count" id="w-count"></div>
+  </div>
+
+  <div class="lstrip" id="w-strip"></div>
+
+  <div class="wpanel">
+    <div class="wtitle">
+      <div class="num">1</div><b>Watch</b><span>See how the letter is written</span>
+      <div class="sp"></div>
+      <button class="btn small" id="w-prev-stroke" title="Previous stroke">&#9664;</button>
+      <button class="btn small" id="w-next-stroke">Stroke &#9654;</button>
+      <button class="btn small" id="w-replay">Play all</button>
+      <select class="sel" id="w-speed" aria-label="Speed"></select>
+    </div>
+    <div class="wbody">
+      <div class="sheet"><svg id="w-demo" viewBox="0 0 1000 660" aria-label="Stroke animation"></svg></div>
+      <p class="note" id="w-stroke-label" style="color:var(--chalk-dim);font-size:.82em;margin:9px 0 0"></p>
+    </div>
+  </div>
+
+  <div class="wpanel">
+    <div class="wtitle">
+      <div class="num">2</div><b>Write it on your own</b><span>Then show a grown-up</span>
+    </div>
+    <div class="wbody">
+      <div class="sheet" id="w-free-sheet">
+        <svg id="w-lines" viewBox="0 0 1000 660" aria-hidden="true"></svg>
+        <canvas id="w-free-cv"></canvas>
+      </div>
+      <div class="wrow">
+        <button class="btn" id="w-clear">Clear</button>
+        <label>Pen <select class="sel" id="w-pen" aria-label="Pen thickness"></select></label>
+        <div class="sp"></div>
+        <button class="btn primary" id="w-proof">Show my parent</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="teach" id="w-teach">
+    <h3>Teacher settings</h3>
+    <p>Redraw the stroke order for this letter, or save your corrections to share.</p>
+    <button class="btn small" id="w-teach-open">Open</button>
+    <div class="body">
+      <div class="wrow">
+        <button class="btn small" id="w-record">Redraw this letter</button>
+        <button class="btn small" id="w-reset">Undo my version</button>
+        <button class="btn small" id="w-export">Save strokes.js</button>
+      </div>
+      <p class="note" id="w-teach-status" style="color:var(--chalk-dim);font-size:.82em;margin:9px 0 0"></p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<dialog id="w-rec">
+  <div class="dh">Draw <span class="ta" id="w-rec-letter"></span> the way you teach it</div>
+  <div class="db">
+    <p style="color:var(--chalk-dim);font-size:.83em;margin-top:0">Draw each stroke in order, lifting between strokes.</p>
+    <div class="sheet" id="w-rec-sheet">
+      <svg id="w-rec-ghost" viewBox="0 0 1000 660" aria-hidden="true"></svg>
+      <canvas id="w-rec-cv"></canvas>
+    </div>
+    <p style="color:var(--chalk-dim);font-size:.83em" id="w-rec-count">No strokes yet</p>
+  </div>
+  <div class="df">
+    <button class="btn" id="w-rec-clear">Start over</button>
+    <button class="btn" id="w-rec-cancel">Cancel</button>
+    <button class="btn primary" id="w-rec-save">Save this order</button>
+  </div>
+</dialog>
+
+<dialog id="w-proofdlg">
+  <div class="dh" id="w-proof-head">Look what I wrote</div>
+  <div class="db"><canvas id="proof"></canvas><p style="color:var(--chalk-dim);font-size:.83em" id="w-proof-note"></p></div>
+  <div class="df">
+    <button class="btn" id="w-proof-close">Close</button>
+    <a class="btn primary" id="w-proof-save" download="my-letter.png">Save the picture</a>
+  </div>
+</dialog>
+
+<div class="deck" id="deck">
+  <button class="btn ghost" onclick="goHome()">← Sections</button>
+  <button class="btn" id="d-prev" onclick="step(-1)">Back</button>
+  <button class="btn primary" id="d-next" onclick="step(1)">Next</button>
+  <span class="spacer"></span>
+  <span class="hint" id="d-hint"></span>
+</div>
+
+<script src="strokes.js" onerror="window.__noStrokes=true"></script>
+<script>
+"use strict";
+
+/* =========================================================
+   1. CONTENT  —  lessons 4 and 5
+   ========================================================= */
+
+var CONSONANTS = ["க","ங","ச","ஞ","ட","ண","த","ந","ப","ம","ய","ர","ல","வ","ழ","ள","ற","ன"];
+var ROW_I  = ["கி","ஙி","சி","ஞி","டி","ணி","தி","நி","பி","மி","யி","ரி","லி","வி","ழி","ளி","றி","னி"];
+var ROW_II = ["கீ","ஙீ","சீ","ஞீ","டீ","ணீ","தீ","நீ","பீ","மீ","யீ","ரீ","லீ","வீ","ழீ","ளீ","றீ","னீ"];
+
+/* the sixteen taught in the book's formation table (ஙி and ஞி appear in the
+   chart but not the table, matching the printed page) */
+var FORM_I = ["க","ச","ட","ண","த","ந","ப","ம","ய","ர","ல","வ","ழ","ள","ற","ன"];
+
+var VOCAB_I = [
+  {f:"kili.jpeg",      ta:"கிளி",        en:"Parrot",       key:"கி"},
+  {f:"bike.jpeg",      ta:"மிதிவண்டி",    en:"Bicycle",      key:"மி"},
+  {f:"visiri.jpeg",    ta:"மின் விசிறி",  en:"Fan",          key:"சி"},
+  {f:"bell.jpeg",      ta:"மணி",         en:"Bell",         key:"ணி"},
+  {f:"tiger.jpeg",     ta:"புலி",         en:"Tiger",        key:"லி"},
+  {f:"kannaadi.jpeg",  ta:"கண்ணாடி",     en:"Mirror",       key:"டி"},
+  {f:"mayil.jpeg",     ta:"மயில்",        en:"Peacock",      key:"யி"},
+  {f:"kuzhi.jpeg",     ta:"குழி",         en:"Pit",          key:"ழி"},
+  {f:"nilaa.jpeg",     ta:"நிலா",         en:"Moon",         key:"நி"},
+  {f:"pani.jpeg",      ta:"பனி",          en:"Snow",         key:"னி"}
+];
+
+var VOCAB_II = [
+  {f:"keeri.jpeg",       ta:"கீரி",          en:"Mongoose",      key:"கீ"},
+  {f:"peerkangaai.jpeg", ta:"பீர்க்கங்காய்",  en:"Chinese okra",  key:"பீ"},
+  {f:"thee.jpeg",        ta:"தீ",            en:"Fire",          key:"தீ"},
+  {f:"cheeni.jpeg",      ta:"சீனி",          en:"Sugar",         key:"சீ"},
+  {f:"kanneer.jpeg",     ta:"கண்ணீர்",       en:"Tear",          key:"ணீ"},
+  {f:"neecchal.jpeg",    ta:"நீச்சல்",        en:"Swimming",      key:"நீ"},
+  {f:"veedu.jpeg",       ta:"வீடு",          en:"House",         key:"வீ"},
+  {f:"meen.jpeg",        ta:"மீன்",          en:"Fish",          key:"மீ"},
+  {f:"theni.jpeg",       ta:"தேனீ",          en:"Honey bee",     key:"னீ"}
+];
+
+var SCHOOL = [
+  {f:"mesai.jpeg",        ta:"மேசை",       en:"Desk"},
+  {f:"tholpai.jpeg",      ta:"தோள் பை",    en:"Backpack"},
+  {f:"naarkaali.jpeg",    ta:"நாற்காலி",    en:"Chair"},
+  {f:"thaal.jpeg",        ta:"தாள்",        en:"Paper"},
+  {f:"putthagam.jpeg",    ta:"புத்தகம்",    en:"Book"},
+  {f:"karumpalagai.jpeg", ta:"கரும்பலகை",  en:"Blackboard"},
+  {f:"kanini.jpeg",       ta:"கணினி",      en:"Computer"},
+  {f:"kadikaaram.jpeg",   ta:"கடிகாரம்",    en:"Clock"},
+  {f:"vagupparai.jpeg",   ta:"வகுப்பறை",   en:"Classroom"},
+  {f:"noolagam.jpeg",     ta:"நூலகம்",     en:"Library"}
+];
+
+var HOUSE = [
+  {f:"vaasalpadi.jpeg",   ta:"வாசல்படி",      en:"Doorstep"},
+  {f:"kuzhiyal_arai.jpeg",ta:"குளியல் அறை",   en:"Bathroom"},
+  {f:"thottam.jpeg",      ta:"தோட்டம்",       en:"Garden"},
+  {f:"padikkum_arai.jpeg",ta:"படிக்கும் அறை", en:"Reading room"},
+  {f:"samaiyal_arai.jpeg",ta:"சமையல் அறை",   en:"Kitchen"},
+  {f:"padukkai_arai.jpeg",ta:"படுக்கை அறை",  en:"Bedroom"},
+  {f:"saapidum_arai.jpeg",ta:"சாப்பிடும் அறை",en:"Dining room"},
+  {f:"mottai_maadi.jpeg", ta:"மொட்டை மாடி",  en:"Open terrace"}
+];
+
+var NUMBERS = [
+  {n:21,ta:"இருபத்து ஒன்று"},   {n:22,ta:"இருபத்து இரண்டு"},
+  {n:23,ta:"இருபத்து மூன்று"},  {n:24,ta:"இருபத்து நான்கு"},
+  {n:25,ta:"இருபத்து ஐந்து"},   {n:26,ta:"இருபத்து ஆறு"},
+  {n:27,ta:"இருபத்து ஏழு"},     {n:28,ta:"இருபத்து எட்டு"},
+  {n:29,ta:"இருபத்து ஒன்பது"},  {n:30,ta:"முப்பது"}
+];
+
+var SENT_4 = [
+  {ta:"இவர் என் ஆசிரியர்.",      en:"This is my teacher."},
+  {ta:"இந்தப் பள்ளி என் பள்ளி.",  en:"This school is my school."},
+  {ta:"இவன் என் தம்பி.",         en:"This is my younger brother."},
+  {ta:"காய்கறி பார்.",           en:"Look at the vegetables."},
+  {ta:"தமிழ்ப் பாடம் படி.",       en:"Read the Tamil lesson."},
+  {ta:"சிறிய வண்டி.",            en:"A small vehicle."}
+];
+
+var SENT_5 = [
+  {ta:"தாத்தாவின் மகன்.",   en:"Grandfather's son."},
+  {ta:"என் நாய்.",          en:"My dog."},
+  {ta:"இவர் என் அக்கா.",    en:"This is my elder sister."},
+  {ta:"பழங்கள் பார்.",       en:"Look at the fruits."},
+  {ta:"இவன் என் நண்பன்.",   en:"This is my friend."},
+  {ta:"அவர் என் அப்பா.",     en:"That is my father."}
+];
+
+var WRITE_4 = ["ஆசிரியர்","பள்ளி","மாணவி","பாட்டி","காய்கறி",
+               "சிங்கம்","இட்லி","மணி","கத்தரிக்காய்","மடி",
+               "கிளி","மிதிவண்டி","விசிறி","பனி","நிலா"];
+var WRITE_5 = ["கீரி","கண்ணீர்","தீ","நீச்சல்","மீன்","நாற்காலி","தாடி","தாள்"];
+
+/* page 25 — fill the missing letter. Files use the spellings from the folder. */
+var MISSING = [
+  {f:"keeri_letter.jpeg",      before:"",        after:"ரி",     ans:"கீ", word:"கீரி",      en:"Mongoose"},
+  {f:"kanneer_letters.jpeg",   before:"கண்",     after:"ர்",     ans:"ணீ", word:"கண்ணீர்",   en:"Tear"},
+  {f:"neechal_letters.jpeg",   before:"",        after:"ச்சல்",   ans:"நீ", word:"நீச்சல்",    en:"Swimming"},
+  {f:"meen_letters.jpeg",      before:"",        after:"ன்",     ans:"மீ", word:"மீன்",       en:"Fish"},
+  {f:"naarkaali_letters.jpeg", before:"நாற்கா",  after:"",       ans:"லி", word:"நாற்காலி",  en:"Chair"},
+  {f:"kadikaaram_letters.jpeg",before:"க",       after:"காரம்",   ans:"டி", word:"கடிகாரம்",  en:"Clock"}
+];
+
+var POEM_1 = {
+  title:"மணி அடிக்கிறது", by:"அழ. வள்ளியப்பா", audio:"poem_1.mp3",
+  stanzas:[
+    ["டாண் டாண், டாண் டாண்","மணி அடிக்குது."],
+    ["நம்மையெல்லாம் வருகவருக","என்று அழைக்குது."],
+    ["சிறுவரோடு சிறுமியரைச்","சேர்த்து அழைக்குது."],
+    ["அவரவர்கள் இடத்தில் வந்தே","அமரச் சொல்லுது."],
+    ["ஆசிரியர் வந்ததுமே","நிற்கச் சொல்லுது."],
+    ["அக்கறையாய்ப் பாடமெல்லாம்","கற்கச் சொல்லுது."],
+    ["படித்தபடி வாழ்க்கையிலே","நடக்கச் சொல்லுது."],
+    ["பலரும்போற்ற நல்லபெயர்","எடுக்கச் சொல்லுது!"]
+  ]
+};
+
+var POEM_2 = {
+  title:"வீடு எங்கே?", by:"அழ. வள்ளியப்பா", audio:"poem_2.mp3",
+  stanzas:[
+    ["வண்ணக் கிளியே வீடெங்கே?","மரத்துப் பொந்தே என்வீடு"],
+    ["தூக்கணாங் குருவி வீடெங்கே?","தொங்குது மரத்தில் என்வீடு"],
+    ["கருப்புக் காகமே வீடெங்கே?","கட்டுவேன் மரத்தில் என்வீடு"],
+    ["பொல்லாப் பாம்பே வீடெங்கே?","புற்றும் புதருமே என்வீடு"],
+    ["கடுகடு சிங்கமே வீடெங்கே?","காட்டுக் குகையே என்வீடு"],
+    ["நகரும் நத்தையே வீடெங்கே?","நகருதே என்னுடன் என்வீடு"]
+  ]
+};
+
+var KURAL = {
+  n:100,
+  lines:["இனிய உளவாக இன்னாத கூறல்","கனியிருப்பக் காய் கவர்ந்தற்று."],
+  mean:"இனிய சொற்கள் இருக்கும்போது அவற்றை விட்டுக் கடுமையான சொற்களைக் கூறுதல் கனிகள் இருக்கும்போது அவற்றை விட்டு காய்களைப் பறித்துத் தின்பதைப் போன்றது.",
+  tr:"To say disagreeable things when agreeable are at hand is like eating unripe fruit when there is ripe."
+};
+
+/* =========================================================
+   2. SECTIONS
+   ========================================================= */
+
+var SECTIONS = [
+  /* ---- lesson 4 ---- */
+  {id:"p1", lesson:4, ico:"♪", title:"மணி அடிக்கிறது", sub:"Poem — listen and read along", kind:"poem", data:POEM_1},
+  {id:"f1", lesson:4, ico:"கி", title:"இ வரிசை — எழுத்து உருவாக்கம்", sub:"How each letter is built", kind:"form", vowel:"இ", sign:"ி", base:FORM_I},
+  {id:"c1", lesson:4, ico:"ா", title:"இ வரிசை நிரல்", sub:"The whole row on one screen", kind:"chart", row:ROW_I, label:"இ வரிசை உயிர்மெய் எழுத்துகள் — ி"},
+  {id:"v1", lesson:4, ico:"◧", title:"படம் பார்த்துப் பெயர் சொல்", sub:"Picture words with ி", kind:"cards", data:VOCAB_I, mark:true},
+  {id:"s1", lesson:4, ico:"⌂", title:"பள்ளியும் அதைச் சுற்றியும்", sub:"School and around it", kind:"cards", data:SCHOOL},
+  {id:"n1", lesson:4, ico:"21", title:"எண்கள் 21–30", sub:"Numbers", kind:"numbers", data:NUMBERS},
+  {id:"t1", lesson:4, ico:"¶", title:"படித்துப் பழகுக", sub:"Sentences to read aloud", kind:"sent", data:SENT_4},
+  {id:"w1", lesson:4, ico:"✎", title:"எழுதிப் பழகுக", sub:"Words for writing practice", kind:"write", data:WRITE_4},
+  {id:"hw1",lesson:4, ico:"✍", title:"கையெழுத்துப் பயிற்சி", sub:"Write the ி letters — home only", kind:"hand", sign:"ி", home:true},
+
+  /* ---- lesson 5 ---- */
+  {id:"p2", lesson:5, ico:"♪", title:"வீடு எங்கே?", sub:"Poem — listen and read along", kind:"poem", data:POEM_2},
+  {id:"f2", lesson:5, ico:"கீ", title:"ஈ வரிசை — எழுத்து உருவாக்கம்", sub:"How each letter is built", kind:"form", vowel:"ஈ", sign:"ீ", base:FORM_I},
+  {id:"c2", lesson:5, ico:"ீ", title:"ஈ வரிசை நிரல்", sub:"The whole row on one screen", kind:"chart", row:ROW_II, label:"ஈ வரிசை உயிர்மெய் எழுத்துகள் — ீ"},
+  {id:"v2", lesson:5, ico:"◧", title:"படம் பார்த்துப் பெயர் சொல்", sub:"Picture words with ீ", kind:"cards", data:VOCAB_II, mark:true},
+  {id:"h2", lesson:5, ico:"⌂", title:"வீடும் அதைச் சுற்றியும்", sub:"The house and around it", kind:"cards", data:HOUSE},
+  {id:"t2", lesson:5, ico:"¶", title:"படித்துப் பழகுக", sub:"Sentences to read aloud", kind:"sent", data:SENT_5},
+  {id:"m2", lesson:5, ico:"__", title:"விடுபட்ட எழுத்துகள்", sub:"Fill the missing letter", kind:"missing", data:MISSING},
+  {id:"k2", lesson:5, ico:"௧", title:"திருக்குறள்", sub:"Kural 100, with meaning", kind:"kural", data:KURAL},
+  {id:"w2", lesson:5, ico:"✎", title:"எழுதிப் பழகுக", sub:"Words for writing practice", kind:"write", data:WRITE_5},
+  {id:"hw2",lesson:5, ico:"✍", title:"கையெழுத்துப் பயிற்சி", sub:"Write the ீ letters — home only", kind:"hand", sign:"ீ", home:true}
+];
+
+var QUIZZES = [
+  {id:"q4", lesson:4, ico:"★", title:"பயிற்சி — பாடம் 4", sub:"Mixed practice round", kind:"quiz", pool:4},
+  {id:"q5", lesson:5, ico:"★", title:"பயிற்சி — பாடம் 5", sub:"Mixed practice round", kind:"quiz", pool:5},
+  {id:"qA", lesson:5, ico:"★", title:"பயிற்சி — 4 &amp; 5 சேர்ந்து", sub:"Everything together", kind:"quiz", pool:0}
+];
+
+/* =========================================================
+   3. STATE + HELPERS
+   ========================================================= */
+
+var S = {mode:"home", folder:"images", sec:null, i:0, revealed:false,
+         quiz:null, qi:0, score:0, answered:false, audio:null, audioBase:""};
+
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
+function src(file){return S.folder.replace(/\/+$/,"") + "/" + file;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function sample(arr,n,not){
+  var pool=arr.filter(function(x){return x!==not;});
+  return shuffle(pool).slice(0,n);
+}
+
+function picture(file,alt){
+  var box=el("div","frame");
+  var img=el("img");
+  img.alt=alt||"";
+  img.src=src(file);
+  img.onerror=function(){
+    box.innerHTML="";
+    var m=el("div","miss");
+    m.textContent="missing: "+S.folder+"/"+file;
+    box.appendChild(m);
+  };
+  box.appendChild(img);
+  return box;
+}
+
+/* mark the taught letter inside a word, when it is actually present */
+function markWord(ta,key){
+  var h=el("h2","word ta");
+  var idx = key ? ta.indexOf(key) : -1;
+  if(idx<0){h.textContent=ta; return h;}
+  h.appendChild(document.createTextNode(ta.slice(0,idx)));
+  var s=el("span","hi",key); h.appendChild(s);
+  h.appendChild(document.createTextNode(ta.slice(idx+key.length)));
+  return h;
+}
+
+/* =========================================================
+   4. HOME
+   ========================================================= */
+
+function buildHome(){
+  var host=$("lesson-list"); host.innerHTML="";
+  [4,5].forEach(function(L){
+    var wrapEl=el("div","lesson");
+    var h=el("h2");
+    h.innerHTML='<i>'+L+'</i><em class="ta">'+(L===4?"மணி அடிக்கிறது":"வீடு எங்கே?")+'</em>';
+    wrapEl.appendChild(h);
+    var list=el("div","sections");
+    SECTIONS.concat(QUIZZES).filter(function(s){
+      return s.lesson===L && !(s.home && S.mode==="class");
+    }).forEach(function(s){
+      var b=el("button","sec");
+      b.type="button";
+      var ico=el("div","ico"); ico.className="ico ta"; ico.textContent=s.ico;
+      var txt=el("div","txt");
+      var t=el("b"); t.className="ta"; t.innerHTML=s.title;
+      var sb=el("span",null,s.sub);
+      txt.appendChild(t); txt.appendChild(sb);
+      b.appendChild(ico); b.appendChild(txt);
+      var n=countOf(s);
+      if(n){b.appendChild(el("span","n",n));}
+      b.onclick=function(){openSection(s);};
+      list.appendChild(b);
+    });
+    wrapEl.appendChild(list);
+    host.appendChild(wrapEl);
+  });
+}
+
+function countOf(s){
+  if(s.kind==="hand") return "18 letters";
+  if(s.kind==="cards"||s.kind==="numbers"||s.kind==="sent"||s.kind==="missing") return s.data.length+" cards";
+  if(s.kind==="form") return s.base.length+" letters";
+  if(s.kind==="chart") return s.row.length+" letters";
+  if(s.kind==="write") return s.data.length+" words";
+  if(s.kind==="poem") return s.data.stanzas.length+" stanzas";
+  if(s.kind==="quiz") return "12 questions";
+  return "";
+}
+
+function goHome(){
+  stopAudio(); stopDemo();
+  S.sec=null; S.quiz=null;
+  showScreen("scr-home");
+  $("deck").classList.remove("on");
+  $("btn-menu").style.display="none";
+  window.scrollTo(0,0);
+}
+
+function showScreen(id){
+  ["scr-home","scr-sec","scr-quiz","scr-write"].forEach(function(s){
+    $(s).classList.toggle("on", s===id);
+  });
+}
+
+function setMode(m){
+  S.mode=m;
+  document.body.classList.toggle("class-mode", m==="class");
+  $("m-home").classList.toggle("on", m==="home");
+  $("m-class").classList.toggle("on", m==="class");
+  buildHome();
+  if(S.quiz) renderQuiz(); else if(S.sec) render();
+}
+
+/* =========================================================
+   5. OPEN A SECTION
+   ========================================================= */
+
+function openSection(s){
+  stopAudio();
+  if(s.kind==="quiz"){ startQuiz(s); return; }
+  if(s.kind==="hand"){ openWriting(s); return; }
+  S.quiz=null; S.sec=s; S.i=0; S.revealed=false;
+  $("sec-title").innerHTML=s.title;
+  $("sec-sub").textContent=s.sub;
+  showScreen("scr-sec");
+  $("deck").classList.add("on");
+  $("btn-menu").style.display="";
+  render();
+  window.scrollTo(0,0);
+}
+
+function total(){
+  var s=S.sec; if(!s) return 1;
+  if(s.kind==="chart"||s.kind==="write"||s.kind==="kural"||s.kind==="poem") return 1;
+  if(s.kind==="form") return s.base.length;
+  return s.data.length;
+}
+
+function step(d){
+  if(S.quiz){ quizStep(d); return; }
+  var s=S.sec; if(!s) return;
+  var t=total();
+  /* two-stage cards: first the picture, then the word */
+  if(d>0 && needsReveal() && !S.revealed){ S.revealed=true; render(); return; }
+  if(d<0 && needsReveal() && S.revealed){ S.revealed=false; render(); return; }
+  var n=S.i+d;
+  if(n<0) n=0;
+  if(n>=t) n=t-1;
+  if(n===S.i && d>0){ return; }
+  S.i=n; S.revealed=(d<0 && needsReveal());
+  render();
+}
+
+function needsReveal(){
+  var s=S.sec;
+  return s && (s.kind==="cards"||s.kind==="missing"||s.kind==="numbers");
+}
+
+function render(){
+  var s=S.sec; if(!s) return;
+  var stage=$("sec-stage"); stage.innerHTML="";
+  var t=total();
+  $("sec-count").textContent = t>1 ? (S.i+1)+" / "+t : "";
+  $("d-prev").disabled = (S.i===0 && !S.revealed);
+  $("d-next").textContent = needsReveal() && !S.revealed ? "Show the word" : "Next";
+  $("d-next").disabled = (S.i>=t-1 && (!needsReveal() || S.revealed));
+  $("d-hint").textContent = "← → to move · Esc for the section list";
+
+  var fn = {poem:vPoem, form:vForm, chart:vChart, cards:vCards, numbers:vNumbers,
+            sent:vSent, write:vWrite, missing:vMissing, kural:vKural}[s.kind];
+  if(fn) fn(stage,s);
+}
+
+/* ---------- views ---------- */
+
+function vPoem(stage,s){
+  var p=s.data;
+  var player=el("div","player");
+  var btn=el("button","play"); btn.type="button";
+  btn.setAttribute("aria-label","Play the poem");
+  btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  var meta=el("div","meta");
+  var mb=el("b",null,"Listen"); var ms=el("span",null,"Checking for "+p.audio+"…");
+  meta.appendChild(mb); meta.appendChild(ms);
+  var rate=el("div","rate");
+  [["Slow",.75],["Normal",1]].forEach(function(r,idx){
+    var rb=el("button",idx===1?"on":null,r[0]); rb.type="button";
+    rb.onclick=function(){
+      Array.prototype.forEach.call(rate.querySelectorAll("button"),function(x){x.classList.remove("on");});
+      rb.classList.add("on");
+      if(S.audio) S.audio.playbackRate=r[1];
+    };
+    rate.appendChild(rb);
+  });
+  player.appendChild(btn); player.appendChild(meta); player.appendChild(rate);
+  stage.appendChild(player);
+
+  var box=el("div","poem");
+  p.stanzas.forEach(function(st){
+    var d=el("div","stanza ta");
+    d.innerHTML=st.join("<br>");
+    box.appendChild(d);
+  });
+  var by=el("div","by ta","— "+p.by);
+  box.appendChild(by);
+  stage.appendChild(box);
+
+  /* audio: try beside the file first, then inside the images folder */
+  findAudio(p.audio, function(url){
+    if(!url){
+      ms.textContent="Recording not found — the poem still reads fine.";
+      btn.disabled=true; btn.style.opacity=".35"; btn.style.cursor="default";
+      return;
+    }
+    var a=new Audio(url);
+    S.audio=a;
+    ms.textContent="Tap play, or press P";
+    a.onended=function(){ setIcon(false); };
+    btn.onclick=function(){ toggleAudio(); };
+    function setIcon(playing){
+      btn.innerHTML = playing
+        ? '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    }
+    a.onplay=function(){setIcon(true);};
+    a.onpause=function(){setIcon(false);};
+  });
+}
+
+function toggleAudio(){
+  if(!S.audio) return;
+  if(S.audio.paused) S.audio.play().catch(function(){});
+  else S.audio.pause();
+}
+function stopAudio(){
+  if(S.audio){ try{S.audio.pause();}catch(e){} S.audio=null; }
+}
+function findAudio(name, cb){
+  var tries=[name, src(name)];
+  var i=0;
+  (function next(){
+    if(i>=tries.length){ cb(null); return; }
+    var url=tries[i++];
+    var probe=new Audio();
+    var done=false;
+    probe.preload="metadata";
+    probe.oncanplaythrough=probe.onloadedmetadata=function(){ if(!done){done=true; cb(url);} };
+    probe.onerror=function(){ if(!done){done=true; next();} };
+    probe.src=url;
+    setTimeout(function(){ if(!done){done=true; next();} }, 2500);
+  })();
+}
+
+function vForm(stage,s){
+  var c=s.base[S.i];
+  var row=el("div","build");
+  row.appendChild(el("div","glyph a ta", c+"்"));
+  row.appendChild(el("div","op","+"));
+  row.appendChild(el("div","glyph b ta", s.vowel));
+  row.appendChild(el("div","op","="));
+  row.appendChild(el("div","glyph r ta", c+s.sign));
+  stage.appendChild(row);
+
+  var strip=el("div","chart small");
+  s.base.forEach(function(x,idx){
+    var b=el("b"); b.className="ta"+(idx===S.i?" key":"");
+    b.textContent=x+s.sign;
+    b.onclick=function(){S.i=idx;render();};
+    strip.appendChild(b);
+  });
+  var sp=el("div"); sp.style.marginTop="34px"; sp.appendChild(strip);
+  stage.appendChild(sp);
+}
+
+function vChart(stage,s){
+  stage.appendChild(el("p","chartlabel ta",s.label));
+  var c=el("div","chart");
+  s.row.forEach(function(x){ var b=el("b"); b.className="ta"; b.textContent=x; c.appendChild(b); });
+  stage.appendChild(c);
+  var lbl=el("p","chartlabel ta","அகர வரிசை உயிர்மெய் எழுத்துகள்");
+  lbl.style.marginTop="34px";
+  stage.appendChild(lbl);
+  var c2=el("div","chart small");
+  CONSONANTS.forEach(function(x){ var b=el("b"); b.className="ta"; b.textContent=x; c2.appendChild(b); });
+  stage.appendChild(c2);
+}
+
+function vCards(stage,s){
+  var d=s.data[S.i];
+  var box=el("div","pcard");
+  box.appendChild(picture(d.f,d.en));
+  if(S.revealed){
+    box.appendChild(s.mark ? markWord(d.ta,d.key) : markWord(d.ta,null));
+    box.appendChild(el("p","gloss",d.en));
+  }
+  stage.appendChild(box);
+}
+
+function vNumbers(stage,s){
+  var d=s.data[S.i];
+  var box=el("div","num");
+  box.appendChild(el("div","fig",String(d.n)));
+  if(S.revealed) box.appendChild(el("div","name ta",d.ta));
+  stage.appendChild(box);
+}
+
+function vSent(stage,s){
+  var d=s.data[S.i];
+  var box=el("div","sentence");
+  box.appendChild(el("p","s ta",d.ta));
+  box.appendChild(el("div","en",d.en));
+  stage.appendChild(box);
+}
+
+function vWrite(stage,s){
+  var box=el("div","writelist");
+  s.data.forEach(function(w){ var b=el("b"); b.className="ta"; b.textContent=w; box.appendChild(b); });
+  stage.appendChild(box);
+}
+
+function vMissing(stage,s){
+  var d=s.data[S.i];
+  var box=el("div","pcard");
+  box.appendChild(picture(d.f,d.en));
+  var h=el("h2","word ta");
+  if(S.revealed){
+    h.appendChild(document.createTextNode(d.before));
+    var hi=el("span","hi",d.ans); h.appendChild(hi);
+    h.appendChild(document.createTextNode(d.after));
+  }else{
+    h.appendChild(document.createTextNode(d.before));
+    var blank=el("span","hi","___"); h.appendChild(blank);
+    h.appendChild(document.createTextNode(d.after));
+  }
+  box.appendChild(h);
+  if(S.revealed) box.appendChild(el("p","gloss",d.en));
+  stage.appendChild(box);
+}
+
+function vKural(stage,s){
+  var d=s.data;
+  var box=el("div","kural");
+  box.appendChild(el("div","n","திருக்குறள் "+d.n));
+  var l=el("div","lines ta"); l.innerHTML=d.lines.join("<br>");
+  box.appendChild(l);
+  box.appendChild(el("div","mean ta",d.mean));
+  box.appendChild(el("div","tr",d.tr));
+  stage.appendChild(box);
+}
+
+/* =========================================================
+   6. PRACTICE
+   ========================================================= */
+
+function poolFor(lesson){
+  var v = lesson===4 ? VOCAB_I.concat(SCHOOL)
+        : lesson===5 ? VOCAB_II.concat(HOUSE)
+        : VOCAB_I.concat(SCHOOL, VOCAB_II, HOUSE);
+  var letters = lesson===4 ? {sign:"ி",vowel:"இ",row:ROW_I}
+              : lesson===5 ? {sign:"ீ",vowel:"ஈ",row:ROW_II}
+              : null;
+  return {vocab:v, letters:letters, lesson:lesson};
+}
+
+function makeQuestions(lesson,n){
+  var P=poolFor(lesson);
+  var qs=[];
+  var kinds=["pic2word","word2en","letter","missing","number"];
+  var guard=0;
+  while(qs.length<n && guard++<400){
+    var k=kinds[Math.floor(Math.random()*kinds.length)];
+    var q=null;
+    if(k==="pic2word"){
+      var d=P.vocab[Math.floor(Math.random()*P.vocab.length)];
+      var others=sample(P.vocab,3,d);
+      if(others.length<3) continue;
+      q={type:"pic", file:d.f, prompt:"இது என்ன?  ·  Which word is this?",
+         opts:shuffle([d.ta].concat(others.map(function(x){return x.ta;}))),
+         ans:d.ta, lang:"ta", after:d.en};
+    }
+    if(k==="word2en"){
+      var d2=P.vocab[Math.floor(Math.random()*P.vocab.length)];
+      var o2=sample(P.vocab,3,d2);
+      if(o2.length<3) continue;
+      q={type:"text", big:d2.ta, prompt:"What does this word mean?",
+         opts:shuffle([d2.en].concat(o2.map(function(x){return x.en;}))),
+         ans:d2.en, lang:"en", after:d2.ta};
+    }
+    if(k==="letter"){
+      var Lset = P.letters ? [P.letters] : [{sign:"ி",vowel:"இ",row:ROW_I},{sign:"ீ",vowel:"ஈ",row:ROW_II}];
+      var L = Lset[Math.floor(Math.random()*Lset.length)];
+      var c = FORM_I[Math.floor(Math.random()*FORM_I.length)];
+      var right = c+L.sign;
+      var wrongPool = FORM_I.filter(function(x){return x!==c;}).map(function(x){return x+L.sign;});
+      var other = L.sign==="ி" ? c+"ீ" : c+"ி";
+      var w = shuffle(wrongPool).slice(0,2).concat([other]);
+      q={type:"text", big:c+"்  +  "+L.vowel, prompt:"Which letter do these make?",
+         opts:shuffle([right].concat(w)), ans:right, lang:"ta", after:""};
+    }
+    if(k==="missing" && (lesson===5||lesson===0)){
+      var m=MISSING[Math.floor(Math.random()*MISSING.length)];
+      var wrongL=shuffle(ROW_II.concat(ROW_I).filter(function(x){return x!==m.ans;})).slice(0,3);
+      q={type:"pic", file:m.f, prompt:"விடுபட்ட எழுத்து எது?  ·  Which letter is missing?",
+         sub:m.before+"___"+m.after,
+         opts:shuffle([m.ans].concat(wrongL)), ans:m.ans, lang:"ta", after:m.word+" — "+m.en};
+    }
+    if(k==="number" && (lesson===4||lesson===0)){
+      var num=NUMBERS[Math.floor(Math.random()*NUMBERS.length)];
+      var on=sample(NUMBERS,3,num);
+      q={type:"text", big:String(num.n), bigNum:true, prompt:"Read the number",
+         opts:shuffle([num.ta].concat(on.map(function(x){return x.ta;}))),
+         ans:num.ta, lang:"ta", after:""};
+    }
+    if(!q) continue;
+    /* no immediate repeats */
+    var sig=(q.big||q.file||"")+"|"+q.ans;
+    if(qs.some(function(x){return (x.big||x.file||"")+"|"+x.ans===sig;})) continue;
+    qs.push(q);
+  }
+  return qs;
+}
+
+function startQuiz(s){
+  S.sec=null;
+  S.quiz={def:s, qs:makeQuestions(s.pool,12)};
+  S.qi=0; S.score=0; S.answered=false;
+  $("quiz-title").innerHTML=s.title;
+  $("quiz-sub").textContent = S.mode==="class"
+    ? "Read the question aloud, then reveal the answer"
+    : "Tap the answer you think is right";
+  showScreen("scr-quiz");
+  $("deck").classList.add("on");
+  $("btn-menu").style.display="";
+  renderQuiz();
+  window.scrollTo(0,0);
+}
+
+function quizStep(d){
+  var Q=S.quiz; if(!Q) return;
+  if(d>0 && !S.answered){ revealAnswer(); return; }
+  var n=S.qi+d;
+  if(n<0) n=0;
+  if(n>=Q.qs.length){ finishQuiz(); return; }
+  S.qi=n; S.answered=false;
+  renderQuiz();
+}
+
+function renderQuiz(){
+  var Q=S.quiz; if(!Q) return;
+  var stage=$("quiz-stage"); stage.innerHTML="";
+  var q=Q.qs[S.qi];
+  if(!q){ finishQuiz(); return; }
+
+  $("quiz-score").textContent = "★ "+S.score+" / "+Q.qs.length;
+  $("sec-count").textContent="";
+  $("d-prev").disabled = S.qi===0;
+  $("d-next").textContent = S.answered ? (S.qi>=Q.qs.length-1 ? "Finish" : "Next") : "Show answer";
+  $("d-next").disabled=false;
+  $("d-hint").textContent = "1–4 to answer · → to move on";
+
+  var head=el("div","q");
+  head.appendChild(el("div","prompt",q.prompt));
+  if(q.type==="pic"){
+    var holder=el("div","pcard");
+    holder.appendChild(picture(q.file,""));
+    head.appendChild(holder);
+    if(q.sub){
+      var sb=el("div","big ta"); sb.textContent=q.sub; sb.style.marginTop="16px";
+      head.appendChild(sb);
+    }
+  }else{
+    var big=el("div","big"+(q.bigNum?" num":"")+(q.bigNum?"":" ta"));
+    big.textContent=q.big;
+    head.appendChild(big);
+  }
+  stage.appendChild(head);
+
+  var opts=el("div","opts");
+  q.opts.forEach(function(o,idx){
+    var b=el("button","opt"); b.type="button";
+    var k=el("div","k",String(idx+1));
+    var v=el("div","v"+(q.lang==="en"?" en":" ta"),o);
+    b.appendChild(k); b.appendChild(v);
+    b.onclick=function(){ answer(idx); };
+    b.dataset.val=o;
+    opts.appendChild(b);
+  });
+  stage.appendChild(opts);
+  stage.appendChild(el("div","verdict"));
+}
+
+function answer(idx){
+  var Q=S.quiz; if(!Q||S.answered) return;
+  var q=Q.qs[S.qi];
+  var btns=$("quiz-stage").querySelectorAll(".opt");
+  var chosen=btns[idx];
+  var right = chosen.dataset.val===q.ans;
+  if(right) S.score++;
+  S.answered=true;
+  markOptions(right ? null : chosen);
+  var v=$("quiz-stage").querySelector(".verdict");
+  v.innerHTML = right
+    ? '<span class="ta" style="color:var(--parrot)">சரி!</span> ' + (q.after?('<span style="color:var(--chalk-dim)">'+q.after+'</span>'):'')
+    : '<span class="ta" style="color:var(--marigold)">'+q.ans+'</span> <span style="color:var(--chalk-dim)">is the one</span>';
+  $("quiz-score").textContent="★ "+S.score+" / "+Q.qs.length;
+  $("d-next").textContent = S.qi>=Q.qs.length-1 ? "Finish" : "Next";
+}
+
+function revealAnswer(){
+  var Q=S.quiz; if(!Q) return;
+  var q=Q.qs[S.qi];
+  S.answered=true;
+  markOptions(null);
+  var v=$("quiz-stage").querySelector(".verdict");
+  v.innerHTML='<span class="ta" style="color:var(--parrot)">'+q.ans+'</span>'+
+              (q.after?(' <span style="color:var(--chalk-dim)">'+q.after+'</span>'):'');
+  $("d-next").textContent = S.qi>=Q.qs.length-1 ? "Finish" : "Next";
+}
+
+function markOptions(wrongBtn){
+  var Q=S.quiz, q=Q.qs[S.qi];
+  var btns=$("quiz-stage").querySelectorAll(".opt");
+  Array.prototype.forEach.call(btns,function(b){
+    b.disabled=true;
+    if(b.dataset.val===q.ans) b.classList.add("right");
+  });
+  if(wrongBtn) wrongBtn.classList.add("wrong");
+}
+
+function finishQuiz(){
+  var Q=S.quiz;
+  var stage=$("quiz-stage"); stage.innerHTML="";
+  var n=Q.qs.length;
+  var box=el("div","num");
+  box.appendChild(el("div","fig",S.score+"/"+n));
+  var msg = S.score===n ? "எல்லாம் சரி! Every one right."
+          : S.score>=n*0.7 ? "நன்று! Well done."
+          : "பரவாயில்லை — மீண்டும் முயற்சி செய்.";
+  box.appendChild(el("div","name ta",msg));
+  stage.appendChild(box);
+  var row=el("div"); row.style.cssText="display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap";
+  var again=el("button","btn primary","Play again"); again.onclick=function(){startQuiz(Q.def);};
+  var back=el("button","btn","Back to sections"); back.onclick=goHome;
+  row.appendChild(again); row.appendChild(back);
+  stage.appendChild(row);
+  $("d-next").disabled=true;
+  $("d-prev").disabled=true;
+  $("quiz-score").textContent="★ "+S.score+" / "+n;
+}
+
+/* =========================================================
+   7. CHECKS
+   ========================================================= */
+
+function allFiles(){
+  var f=[];
+  [VOCAB_I,VOCAB_II,SCHOOL,HOUSE,MISSING].forEach(function(g){
+    g.forEach(function(x){ if(f.indexOf(x.f)<0) f.push(x.f); });
+  });
+  return f;
+}
+
+function checkImages(){
+  S.folder=$("folder").value.trim()||"images";
+  var files=allFiles(), missing=[], done=0;
+  var out=$("img-report");
+  out.innerHTML="Looking for "+files.length+" pictures…";
+  files.forEach(function(f){
+    var im=new Image();
+    im.onload=function(){tick();};
+    im.onerror=function(){missing.push(f); tick();};
+    im.src=src(f);
+  });
+  function tick(){
+    done++;
+    if(done<files.length) return;
+    if(!missing.length){
+      out.innerHTML='<span class="ok">All '+files.length+' pictures found in '+S.folder+'/</span>';
+    }else{
+      var ul=missing.map(function(m){return "<li>"+m+"</li>";}).join("");
+      out.innerHTML='<span class="bad">'+missing.length+' of '+files.length+
+        ' not found in '+S.folder+'/</span><ul>'+ul+'</ul>'+
+        '<div style="color:var(--chalk-dim);margin-top:.5em">Cards for these show the filename instead of a picture. Check the spelling matches exactly.</div>';
+    }
+  }
+}
+
+function checkAudio(){
+  S.folder=$("folder").value.trim()||"images";
+  var out=$("aud-report");
+  out.textContent="Looking for the recordings…";
+  var found=[], done=0;
+  ["poem_1.mp3","poem_2.mp3"].forEach(function(name){
+    findAudio(name,function(url){
+      if(url) found.push(name+" → "+url);
+      if(++done===2){
+        if(found.length===2) out.innerHTML='<span class="ok">Both recordings found.</span><ul><li>'+found.join("</li><li>")+'</li></ul>';
+        else if(found.length===1) out.innerHTML='<span class="bad">Only one recording found.</span><ul><li>'+found.join("</li><li>")+'</li></ul>';
+        else out.innerHTML='<span class="bad">No recordings found.</span><div style="color:var(--chalk-dim);margin-top:.4em">Put poem_1.mp3 and poem_2.mp3 beside this file. The poems still display without them.</div>';
+      }
+    });
+  });
+}
+
+/* =========================================================
+   8. KEYS + BOOT
+   ========================================================= */
+
+
+/* =========================================================
+   9. HANDWRITING
+   ========================================================= */
+
+var WDATA = {"meta":{"w":1000,"h":660,"baseline":454,"top":54.3,"bottom":605.7},"letters":{"கி":{"o":"M392 458L351 457L317 446L303 437L289 423L281 410L277 398L276 371L278 358L286 341L303 323L328 309L328 191L443 190L440 173L440 149L446 120L453 107L469 88L485 76L503 67L544 57L587 55L627 62L658 76L687 102L700 120L710 142L718 170L723 215L723 452L683 452L683 221L676 174L666 144L659 132L644 114L619 99L595 92L559 91L540 93L519 100L503 109L492 120L482 144L481 174L485 190L574 190L575 224L488 225L487 297L534 299L556 303L576 310L593 320L610 341L618 362L620 392L614 413L605 429L594 440L570 452L549 456L522 456L492 450L490 448L500 419L522 423L543 423L563 416L572 406L576 398L579 388L579 371L576 360L568 349L551 337L528 332L488 331L484 387L479 404L467 425L454 438L435 449L418 454L392 458ZM372 300L446 297L446 225L365 225L365 300L372 300ZM387 423L409 420L421 415L433 404L439 396L442 387L446 366L446 331L385 331L363 333L334 344L322 356L316 372L316 387L322 401L333 412L346 419L360 423L387 423Z","s":[[[345,213],[342,226],[341,240],[340,254],[340,269],[341,285],[341,300],[342,313],[342,323]],[[342,219],[356,216],[370,214],[383,212],[397,211],[412,210],[426,209],[439,208],[452,208],[466,208],[481,208],[496,208],[509,208],[524,207],[538,206],[552,205],[563,205],[569,204]],[[469,218],[468,231],[468,246],[468,261],[469,275],[469,289],[469,304],[470,319],[470,333],[469,348],[467,365],[465,381],[461,394],[453,406],[443,418],[434,429],[424,437],[411,444],[398,447],[385,448],[371,448],[356,446],[342,444],[329,438],[316,428],[306,417],[299,406],[295,394],[297,380],[302,366],[308,354],[317,344],[328,337],[340,332],[353,328],[367,323],[380,318],[393,315],[408,313],[423,312],[438,311],[452,311],[466,311],[480,313],[493,316],[508,319],[523,322],[537,324],[551,324],[565,325],[577,328],[587,334],[593,344],[596,357],[597,370],[597,384],[592,397],[584,410],[577,421],[568,431],[557,439],[544,444],[532,446],[519,447],[505,444]],[[469,200],[465,186],[462,171],[462,156],[462,141],[462,127],[464,115],[470,103],[479,94],[491,88],[503,84],[516,80],[530,77],[546,74],[562,72],[578,73],[593,75],[607,78],[620,82],[632,85],[645,90],[656,97],[665,106],[671,119],[677,133],[682,145],[687,157],[691,170],[694,185],[697,201],[699,217],[701,233],[701,250],[701,266],[701,282],[701,297],[700,312],[698,328],[697,342],[696,357],[695,373],[695,389],[695,405],[695,420],[694,434],[693,448]]]},"ஙி":{"o":"M766 453L726 452L726 208L723 181L717 152L704 127L686 109L668 99L636 91L611 91L581 99L566 108L557 118L549 131L544 150L545 181L554 204L569 221L585 230L597 234L601 233L602 192L642 192L641 453L354 453L354 419L472 419L483 398L487 387L490 372L490 353L486 337L473 323L456 316L431 318L404 330L394 337L393 385L354 385L353 226L273 227L273 452L233 453L232 192L476 192L476 226L394 227L394 299L422 286L439 282L469 282L489 288L500 293L520 313L528 332L530 346L530 368L528 384L521 404L513 418L601 419L601 269L580 264L557 255L538 242L521 224L511 206L504 183L503 148L505 132L511 116L524 95L543 78L568 64L598 57L639 55L665 59L689 67L717 84L738 104L751 125L763 163L767 199L766 453Z","s":[[[253,218],[252,232],[251,247],[250,264],[249,280],[248,298],[247,314],[248,328],[249,342],[250,358],[250,373],[249,388],[248,402],[247,416],[245,430],[241,444],[239,453]],[[248,218],[261,213],[275,211],[289,211],[304,212],[319,212],[334,211],[349,210],[365,210],[379,209],[394,208],[408,208],[422,207],[436,206],[449,205],[461,204],[469,204]],[[375,219],[376,233],[377,248],[378,262],[378,276],[378,292],[378,309],[377,324],[376,337],[375,351],[374,365],[377,349],[386,337],[398,329],[410,322],[422,315],[433,308],[445,302],[459,298],[472,299],[483,305],[492,315],[500,328],[507,341],[510,356],[511,371],[509,385],[501,395],[490,403],[477,410],[466,415],[455,421],[444,427],[431,432],[417,436],[403,439],[389,442],[404,449],[419,449],[434,449],[448,449],[461,449],[474,448],[487,447],[502,445],[517,444],[531,442],[545,440],[560,439],[575,439],[589,440],[602,441],[616,440],[628,433],[634,420],[635,406],[634,393],[632,378],[630,363],[628,348],[627,334],[626,319],[625,302],[624,286],[624,272],[623,260],[623,247],[623,233],[622,221],[617,210]],[[620,265],[607,259],[595,255],[584,250],[572,241],[561,230],[550,221],[538,214],[527,207],[519,196],[516,180],[514,164],[514,149],[515,135],[518,121],[523,108],[531,98],[542,90],[554,85],[567,82],[583,81],[599,80],[613,78],[627,77],[642,78],[657,82],[670,85],[682,90],[692,98],[701,109],[709,122],[717,134],[725,145],[733,156],[740,170],[744,184],[747,200],[749,218],[749,235],[749,250],[749,264],[750,279],[750,296],[751,311],[751,325],[751,340],[750,357],[750,374],[749,389],[749,404],[749,420],[749,434],[749,447]]]},"சி":{"o":"M416 458L375 457L341 446L326 437L312 423L305 410L301 398L299 371L302 358L310 341L326 323L352 309L352 191L468 190L463 163L463 140L469 116L482 93L501 75L518 66L551 57L589 55L612 59L644 72L661 85L677 106L689 131L696 158L700 198L700 452L659 452L659 204L655 165L649 140L635 116L619 101L608 96L593 92L561 91L547 93L531 100L512 119L504 142L504 162L509 188L511 190L598 190L599 224L511 225L511 297L598 298L599 330L511 331L508 387L503 404L491 425L477 438L459 449L442 454L416 458ZM395 300L470 297L469 225L389 225L389 300L395 300ZM411 423L437 419L448 412L460 400L469 375L469 331L409 331L387 333L358 344L345 356L340 372L340 387L345 401L356 412L370 419L384 423L411 423Z","s":[[[373,201],[368,218],[366,234],[366,251],[366,266],[366,281],[367,296],[367,312],[367,321],[366,321]],[[379,205],[394,205],[407,206],[421,206],[434,205],[447,205],[461,205],[476,204],[491,203],[505,203],[518,203],[534,204],[550,203],[566,201],[577,201],[584,200]],[[496,219],[496,235],[496,250],[495,265],[495,282],[496,300],[496,317],[494,334],[493,350],[492,366],[490,380],[486,392],[478,403],[469,415],[459,426],[448,436],[435,444],[421,449],[406,451],[391,450],[376,447],[363,442],[352,434],[341,425],[331,416],[323,405],[317,393],[316,379],[319,365],[326,352],[337,342],[352,335],[367,331],[382,327],[399,325],[414,322],[430,318],[446,315],[464,312],[481,310],[496,308],[511,305],[526,302],[541,301],[555,303],[569,303],[583,302],[594,300],[599,299]],[[496,205],[485,200],[477,190],[473,177],[471,164],[473,150],[476,136],[481,124],[488,111],[497,99],[509,91],[522,86],[535,82],[548,79],[562,76],[577,77],[592,80],[607,83],[621,86],[634,90],[646,96],[655,104],[661,115],[665,128],[669,142],[673,159],[676,180],[678,201],[680,220],[682,241],[684,261],[685,278],[686,294],[688,312],[689,329],[689,347],[689,364],[688,379],[686,394],[683,409],[680,424],[679,434],[677,433]]]},"ஞி":{"o":"M482 605L403 604L344 593L305 579L278 565L257 549L232 522L215 496L203 469L194 438L188 401L188 356L192 326L200 295L215 255L234 216L251 192L284 212L253 270L238 309L230 347L229 398L233 427L244 461L261 492L286 520L312 538L340 551L376 562L410 567L496 567L530 562L567 551L609 529L633 506L644 492L654 471L662 440L662 389L657 370L652 359L635 343L620 337L603 337L586 343L566 355L566 454L526 454L526 227L461 226L428 230L404 236L383 248L368 262L356 278L349 293L343 311L344 315L362 305L374 301L389 298L418 299L435 305L448 312L461 326L469 339L476 364L476 388L469 414L461 429L449 442L437 450L420 457L406 460L383 460L365 456L339 441L321 421L308 391L303 358L303 325L309 290L321 263L332 248L362 219L387 206L412 198L444 193L530 192L527 173L527 149L534 120L540 107L549 95L572 76L607 62L643 55L688 57L726 66L751 80L774 102L787 120L795 136L805 170L811 215L811 452L770 452L770 221L763 174L750 139L738 121L725 109L706 99L694 95L672 91L646 91L628 93L607 100L591 109L580 120L572 135L568 152L568 174L570 188L572 192L646 192L647 225L566 227L566 317L599 305L633 303L649 307L662 314L682 332L696 356L704 387L706 431L700 465L693 489L683 507L669 528L647 550L624 567L595 582L561 593L530 600L482 605ZM404 427L418 423L429 412L434 401L437 389L437 371L434 359L429 349L419 339L410 333L400 331L385 331L373 333L361 339L341 354L343 384L354 408L365 419L377 425L387 428L404 427Z","s":[[[328,342],[337,333],[348,326],[360,319],[373,313],[386,308],[399,307],[413,309],[426,313],[436,320],[446,330],[453,342],[457,356],[459,370],[462,384],[461,397],[457,410],[451,421],[444,432],[434,442],[421,447],[407,450],[392,451],[377,449],[362,444],[349,434],[339,421],[331,407],[326,393],[322,376],[320,361],[318,347],[318,330],[320,313],[323,297],[329,284],[337,273],[347,264],[358,256],[369,247],[383,237],[398,229],[412,224],[428,221],[446,218],[464,215],[479,214],[494,213],[510,212],[527,210],[543,210],[559,211],[575,210],[589,210],[603,210],[618,210],[633,210],[647,208],[659,206]],[[547,223],[545,241],[542,258],[540,275],[538,294],[537,312],[537,328],[537,348],[537,368],[538,387],[537,402],[537,417],[538,431],[538,408],[541,392],[546,375],[551,358],[558,344],[569,335],[584,330],[600,329],[616,329],[632,331],[647,335],[657,345],[663,360],[665,374],[668,388],[670,403],[673,422],[674,439],[673,455],[671,473],[667,490],[662,504],[654,517],[643,530],[631,545],[616,559],[600,569],[583,575],[566,580],[548,583],[531,584],[514,586],[497,586],[479,585],[461,584],[442,583],[425,581],[410,579],[395,577],[380,574],[364,570],[347,564],[332,556],[319,545],[307,534],[294,525],[280,519],[267,513],[257,503],[249,488],[244,473],[239,458],[236,441],[233,425],[229,408],[225,391],[221,374],[219,354],[217,335],[217,318],[218,302],[222,285],[227,271],[235,258],[243,243],[250,230],[259,220],[271,214]],[[552,222],[545,209],[540,195],[536,182],[534,168],[531,153],[529,134],[529,117],[534,102],[544,90],[557,80],[572,69],[590,55],[608,46],[624,42],[640,39],[656,37],[673,37],[687,41],[698,46],[711,54],[724,63],[737,75],[748,88],[755,102],[761,118],[766,134],[770,151],[773,167],[776,181],[779,196],[782,215],[785,233],[788,250],[791,264],[793,278],[794,292],[795,306],[796,320],[797,334],[798,348],[799,364],[799,384],[800,403],[799,420],[798,436],[797,451],[794,460],[789,461]]]},"டி":{"o":"M530 587L494 577L528 453L336 452L337 192L377 192L377 419L488 418L469 389L457 366L450 345L448 326L448 301L454 275L466 255L480 243L494 235L507 231L545 231L559 235L572 243L584 255L592 269L599 295L599 321L593 358L578 418L662 419L663 452L567 454L530 587ZM538 417L555 349L558 297L555 286L545 270L536 265L522 264L509 268L495 282L488 299L487 329L490 345L503 376L524 405L536 417L538 417Z","s":[[[364,210],[362,226],[362,243],[362,260],[362,277],[361,294],[360,310],[359,326],[359,342],[360,358],[361,375],[362,391],[363,404],[364,417],[367,429],[376,435],[389,437],[402,436],[415,436],[429,437],[444,438],[458,437],[472,437],[485,437],[500,436],[514,436],[529,438],[544,439],[557,440],[570,442],[584,443],[598,444],[612,443],[625,443],[638,443],[652,442],[662,439],[665,431]],[[541,440],[525,433],[514,425],[504,415],[494,406],[483,396],[472,383],[466,369],[463,354],[462,337],[462,317],[462,296],[465,279],[471,266],[479,254],[490,244],[501,237],[516,235],[531,238],[543,245],[551,256],[559,267],[565,281],[568,298],[570,312],[571,325],[571,338],[570,354],[569,370],[567,385],[566,400],[563,417],[560,433],[558,447],[554,462],[549,478],[545,493],[539,506],[532,518],[526,531],[521,544],[517,557],[513,570],[508,583]]]},"ணி":{"o":"M576 458L545 457L530 452L519 445L502 426L491 401L487 379L487 349L494 311L511 271L536 238L518 228L488 221L456 219L413 227L391 238L419 270L437 305L445 337L446 379L439 414L427 434L409 449L393 456L380 458L350 457L334 452L324 445L306 426L294 396L291 379L291 349L298 309L306 287L316 266L335 239L312 228L283 222L255 219L213 222L191 228L167 242L146 262L135 278L126 299L123 315L140 306L161 299L199 299L223 309L234 318L243 328L251 342L256 364L256 387L251 410L239 431L229 441L212 452L195 457L164 458L145 454L119 440L101 419L89 393L83 355L83 324L91 283L100 262L109 248L120 234L136 219L158 205L179 196L219 186L266 185L297 189L330 198L363 215L401 196L423 189L450 185L481 185L514 190L536 198L564 215L589 204L623 194L660 190L696 190L697 186L692 165L692 140L694 124L704 102L721 80L744 66L774 57L809 55L843 63L867 76L886 94L902 120L911 150L916 195L916 452L876 452L876 203L873 174L866 144L856 121L834 100L813 92L786 91L773 93L758 100L744 112L736 127L733 142L733 163L738 188L740 190L825 190L826 224L746 225L746 452L705 452L705 225L658 225L622 228L603 234L592 240L617 270L633 304L641 337L642 379L634 414L622 434L605 449L589 456L576 458ZM571 426L581 423L591 413L596 402L601 379L601 353L597 326L588 299L574 272L561 260L546 279L534 307L526 349L526 379L530 400L537 413L552 425L571 426ZM376 426L385 423L395 413L400 402L406 379L406 353L403 333L395 307L383 284L370 267L363 261L351 278L337 311L331 349L331 379L335 400L341 413L354 424L362 427L376 426ZM184 426L198 421L210 409L217 389L215 363L209 349L198 337L181 331L157 332L136 341L121 353L123 383L131 402L146 419L167 427L184 426Z","s":[[[118,336],[133,330],[148,326],[163,324],[176,323],[189,322],[202,325],[215,329],[227,336],[236,348],[240,365],[243,381],[244,397],[243,412],[240,426],[234,438],[223,446],[208,452],[192,455],[177,456],[164,456],[151,454],[138,450],[127,442],[119,431],[113,418],[107,405],[101,393],[95,380],[92,365],[92,349],[92,334],[93,319],[96,304],[101,290],[109,277],[119,264],[130,250],[141,238],[153,227],[168,219],[183,214],[198,209],[214,206],[230,204],[245,202],[261,201],[277,201],[291,201],[305,204],[319,208],[333,211],[345,216],[355,225],[364,237],[371,250],[378,263],[386,275],[394,288],[399,302],[405,315],[410,327],[415,340],[419,354],[420,368],[421,381],[421,394],[420,407],[417,421],[411,435],[402,447],[390,454],[376,457],[362,458],[349,456],[336,452],[325,442],[318,430],[313,417],[308,403],[305,389],[304,374],[303,359],[302,344],[302,329],[304,316],[307,302],[311,289],[319,277],[328,268],[338,259],[349,247],[361,235],[374,225],[386,218],[400,212],[414,209],[428,207],[442,205],[457,203],[472,201],[488,199],[503,198],[516,198],[529,200],[542,202],[553,205],[564,211],[573,220],[580,231],[587,243],[593,254],[600,265],[608,277],[614,291],[619,306],[623,321],[625,335],[626,348],[626,364],[625,379],[622,394],[617,410],[611,424],[604,436],[594,444],[582,449],[568,451],[553,450],[539,445],[528,437],[519,427],[512,416],[506,402],[502,387],[500,373],[500,359],[500,346],[501,332],[503,317],[505,299],[510,282],[516,269],[525,257],[533,246],[543,236],[556,228],[569,222],[584,218],[600,215],[615,213],[629,211],[642,210],[656,210],[671,209],[686,209],[702,209],[718,209],[733,209],[749,209],[764,209],[778,208],[789,207],[794,208]],[[719,211],[717,228],[716,245],[716,263],[716,281],[714,299],[714,315],[714,329],[715,344],[716,361],[717,378],[719,394],[721,408],[721,421],[722,434],[722,445],[723,452]],[[734,201],[723,193],[714,182],[708,172],[704,160],[703,145],[703,129],[705,114],[711,101],[722,92],[735,86],[749,82],[765,78],[781,76],[795,75],[809,76],[823,78],[837,83],[851,87],[864,95],[872,106],[878,118],[882,130],[885,144],[889,160],[891,178],[892,195],[893,215],[894,234],[894,251],[894,270],[894,289],[894,305],[894,322],[894,339],[894,356],[894,371],[894,385],[894,400],[895,414],[895,427],[896,440],[896,452],[897,461]]]},"தி":{"o":"M302 604L280 604L278 602L275 581L275 556L279 539L290 521L302 508L315 500L337 494L470 491L502 487L530 479L547 470L564 455L574 437L580 414L580 392L574 372L568 362L557 351L529 337L512 333L488 332L486 379L481 401L475 416L464 430L445 445L425 453L407 457L358 458L330 452L305 438L290 423L282 410L276 391L276 371L280 354L295 330L312 316L329 309L329 191L444 190L440 173L440 149L447 120L454 107L470 88L486 76L504 67L545 57L588 55L628 62L659 76L687 102L700 120L711 142L719 170L724 215L724 452L683 452L683 221L677 174L664 139L652 121L638 109L620 99L608 95L586 91L559 91L526 97L504 109L493 120L485 135L481 152L481 174L484 188L486 190L575 190L576 224L488 225L488 297L528 301L554 307L576 318L598 335L611 355L619 381L620 419L612 452L602 471L582 492L565 504L533 517L500 524L466 526L365 526L339 533L322 547L318 555L316 566L317 602L302 604ZM370 300L386 298L446 298L447 225L366 225L366 300L370 300ZM393 423L418 417L424 414L439 396L443 387L447 366L446 331L386 331L364 333L337 343L322 356L317 372L317 387L322 401L330 410L343 417L360 423L393 423Z","s":[[[349,210],[347,228],[346,245],[346,262],[347,277],[346,291],[346,305],[345,319],[346,331]],[[358,213],[374,211],[390,210],[406,209],[423,207],[439,206],[455,205],[470,205],[485,205],[499,205],[513,206],[527,207],[542,207],[556,207],[569,208],[578,208]],[[472,215],[470,234],[469,252],[469,270],[467,288],[466,306],[466,321],[465,334],[463,348],[461,363],[460,377],[456,390],[450,403],[444,415],[436,427],[427,438],[414,445],[399,449],[383,451],[368,452],[353,452],[339,451],[326,447],[316,438],[308,426],[300,412],[295,398],[294,383],[297,370],[302,358],[309,348],[318,339],[331,333],[346,328],[362,325],[378,322],[394,320],[409,318],[423,316],[437,313],[451,311],[466,310],[480,309],[494,308],[509,309],[523,312],[537,315],[550,319],[562,325],[574,333],[582,344],[587,357],[592,369],[595,382],[597,395],[595,410],[593,426],[588,439],[581,449],[572,458],[562,467],[553,476],[543,486],[532,495],[521,503],[508,508],[493,511],[477,513],[460,515],[442,517],[423,518],[406,518],[390,518],[373,518],[357,518],[341,521],[326,527],[315,536],[307,548],[299,561],[293,573],[290,587],[290,600],[291,608]],[[477,210],[465,207],[455,199],[449,187],[447,173],[449,160],[454,146],[461,131],[469,116],[479,103],[491,95],[507,90],[523,85],[538,81],[552,77],[566,74],[581,74],[597,76],[613,79],[628,83],[642,88],[654,95],[662,106],[667,121],[672,138],[677,156],[682,176],[686,194],[689,213],[691,234],[692,256],[693,276],[694,295],[695,313],[695,329],[695,346],[695,363],[694,380],[694,396],[694,411],[694,424],[695,437],[696,448],[697,453]]]},"நி":{"o":"M311 604L287 604L284 581L284 556L288 539L298 521L311 508L324 500L346 494L442 492L481 490L513 483L532 474L553 456L565 435L571 405L571 377L565 349L554 332L545 324L530 318L506 316L477 327L466 335L466 452L426 453L425 225L345 225L344 452L304 453L303 191L435 190L432 173L432 149L436 128L445 107L454 95L469 81L496 67L511 62L548 55L593 57L631 66L651 76L679 102L692 120L702 142L710 170L715 215L715 452L675 452L675 221L668 174L655 139L643 121L630 109L611 99L599 95L577 91L551 91L518 97L496 109L484 120L477 135L473 152L473 174L475 188L477 190L548 190L549 224L467 225L466 297L502 284L538 282L556 288L569 294L589 313L605 342L612 375L610 419L603 451L591 472L572 492L557 503L523 517L490 524L456 526L374 526L345 534L331 547L327 555L324 566L326 602L311 604Z","s":[[[319,215],[321,230],[322,247],[323,264],[323,280],[323,299],[324,316],[324,330],[324,346],[324,363],[324,381],[324,397],[323,413],[322,429],[322,443],[322,453]],[[313,219],[331,216],[348,215],[365,217],[380,218],[396,216],[411,214],[425,213],[439,213],[453,213],[469,213],[484,213],[500,214],[514,214],[529,212],[545,210],[560,209]],[[447,228],[445,243],[444,260],[444,275],[443,292],[442,309],[440,326],[439,341],[439,359],[439,375],[439,391],[439,407],[440,422],[440,437],[439,421],[438,409],[438,396],[439,382],[440,367],[442,352],[447,338],[455,326],[466,315],[476,306],[487,299],[499,295],[514,293],[528,295],[540,301],[550,311],[559,321],[567,332],[574,345],[578,358],[582,371],[585,386],[586,400],[584,414],[580,427],[575,439],[567,452],[554,461],[540,468],[527,476],[515,484],[503,491],[490,497],[475,501],[461,504],[447,506],[433,507],[418,508],[403,509],[388,509],[373,511],[360,513],[346,515],[333,519],[321,527],[311,538],[304,549],[298,563],[293,578],[291,592],[291,604],[291,610]],[[466,205],[454,194],[447,179],[443,163],[442,147],[442,132],[446,119],[453,107],[463,97],[475,91],[487,88],[500,84],[515,79],[530,76],[544,74],[558,72],[573,73],[586,76],[598,79],[611,82],[624,85],[637,90],[649,97],[657,107],[663,120],[670,132],[676,145],[681,160],[684,177],[685,192],[685,208],[686,225],[686,244],[686,260],[686,276],[685,292],[684,308],[684,324],[683,342],[684,359],[684,375],[686,391],[687,407],[689,421],[689,435],[688,447],[687,456]]]},"பி":{"o":"M703 453L663 452L663 208L660 181L655 156L646 135L641 127L615 104L598 96L573 91L548 91L524 96L509 104L494 118L486 131L481 150L482 181L491 204L506 221L522 230L540 234L540 192L580 192L580 453L296 453L295 192L336 192L337 419L539 419L540 269L517 264L494 255L475 242L458 224L448 206L441 183L440 148L444 127L457 100L473 83L493 70L517 60L545 55L576 55L611 62L639 74L662 91L679 110L693 139L700 163L704 199L703 453Z","s":[[[321,205],[321,222],[321,241],[321,259],[321,275],[321,292],[320,310],[320,327],[319,342],[319,357],[319,371],[320,384],[321,398],[322,412],[322,425],[325,438],[335,445],[349,446],[363,446],[379,447],[395,447],[410,447],[424,445],[439,444],[453,443],[468,442],[481,440],[495,438],[508,436],[523,435],[538,436],[550,435],[558,429],[560,417],[559,403],[557,386],[556,368],[556,351],[556,333],[556,314],[555,296],[554,280],[554,267],[555,253],[556,239],[556,223],[555,212],[553,206]],[[561,261],[550,255],[537,250],[521,246],[507,241],[496,234],[485,224],[473,212],[462,195],[457,177],[455,160],[455,144],[456,127],[461,113],[467,101],[476,93],[489,86],[502,81],[515,78],[529,76],[544,75],[560,75],[574,75],[588,76],[604,78],[619,81],[632,84],[644,89],[654,98],[662,111],[667,125],[672,138],[676,151],[679,167],[681,183],[682,199],[683,215],[684,232],[685,250],[686,271],[686,293],[686,311],[686,328],[686,347],[686,366],[686,382],[686,397],[686,412],[687,427],[686,439],[683,447]]]},"மி":{"o":"M722 453L682 452L681 185L675 153L668 131L658 116L641 100L625 93L612 91L592 91L579 93L559 104L548 116L542 131L539 142L539 163L544 188L546 192L566 202L582 219L597 244L603 262L611 309L611 347L606 381L593 412L570 435L555 442L540 448L502 453L277 453L276 191L317 191L317 418L423 419L423 267L429 237L442 212L457 198L475 189L502 185L498 165L500 131L505 112L515 94L528 80L545 68L580 57L626 57L650 63L666 71L679 80L693 94L702 107L714 135L720 166L723 195L722 453ZM497 418L517 416L534 411L553 396L564 375L569 343L568 296L563 270L557 255L548 240L536 227L525 222L512 219L503 219L488 223L475 236L467 254L464 272L464 418L497 418Z","s":[[[296,213],[298,233],[299,252],[298,267],[297,282],[297,298],[297,316],[297,334],[298,352],[300,368],[300,383],[301,397],[302,413],[304,430],[308,442],[319,447],[334,448],[348,449],[361,451],[375,452],[392,452],[408,451],[423,450],[438,448],[454,447],[468,446],[481,445],[495,443],[509,441],[523,440],[538,438],[553,435],[566,432],[576,425],[583,414],[587,401],[590,385],[592,371],[593,358],[593,345],[592,331],[590,314],[588,298],[587,284],[584,271],[580,258],[575,246],[569,233],[561,221],[550,213],[538,209],[525,207],[511,208],[497,210],[483,214],[470,221],[461,232],[454,244],[448,257],[444,271],[441,287],[439,303],[437,317],[436,332],[436,349],[436,365],[436,379],[437,394],[438,410],[439,427],[438,441],[435,452]],[[541,211],[527,206],[516,195],[510,179],[508,163],[509,150],[512,136],[517,119],[524,104],[534,93],[547,86],[562,80],[578,74],[594,71],[609,72],[625,76],[638,82],[651,87],[663,94],[672,104],[678,118],[683,131],[687,143],[691,155],[693,170],[695,186],[697,204],[698,226],[700,248],[701,264],[701,276],[701,290],[702,305],[703,319],[703,333],[703,351],[703,369],[704,385],[704,399],[704,414],[704,428],[704,443]]]},"யி":{"o":"M334 458L306 457L284 448L270 435L265 427L256 405L252 379L252 192L292 192L294 387L300 408L312 419L327 424L344 423L360 416L378 398L378 192L418 192L418 418L582 419L583 269L557 263L532 251L519 242L497 216L487 190L484 173L484 148L492 116L505 95L528 75L561 60L590 55L632 57L663 64L683 74L713 97L732 125L740 148L747 182L747 453L707 452L707 208L703 173L695 145L685 127L659 104L642 96L627 92L592 91L562 99L548 108L538 118L530 131L526 142L525 171L530 194L538 208L558 226L578 234L583 233L583 192L623 192L623 452L378 453L377 437L354 453L334 458Z","s":[[[268,216],[262,234],[260,250],[261,266],[264,282],[266,299],[267,316],[269,332],[271,347],[272,362],[274,377],[278,392],[284,407],[290,422],[296,435],[306,444],[319,448],[333,448],[345,443],[355,433],[365,422],[374,410],[381,399],[387,386],[391,371],[394,355],[395,340],[395,322],[395,302],[395,284],[394,266],[392,250],[392,234],[392,219],[389,242],[391,260],[393,278],[394,294],[396,310],[397,327],[398,345],[398,363],[399,377],[399,392],[399,408],[400,424],[405,437],[415,444],[429,446],[444,448],[461,449],[478,449],[494,449],[510,449],[528,448],[547,448],[565,447],[581,446],[596,445],[610,441],[618,430],[620,415],[618,398],[617,379],[615,359],[615,340],[615,324],[615,307],[615,289],[614,272],[614,254],[613,236],[610,221],[604,211]],[[620,283],[609,275],[597,271],[585,266],[572,257],[558,243],[545,228],[534,216],[524,203],[518,187],[516,168],[514,151],[514,136],[515,120],[520,105],[528,94],[541,87],[555,82],[569,78],[583,76],[598,74],[611,72],[625,72],[639,73],[654,77],[667,82],[680,88],[690,99],[697,112],[701,125],[706,139],[712,155],[715,173],[717,191],[719,209],[719,230],[720,249],[721,265],[721,280],[722,297],[722,315],[722,333],[722,350],[721,369],[721,386],[721,400],[720,414],[719,428],[718,438],[716,437]]]},"ரி":{"o":"M396 553L369 527L460 440L460 225L369 225L369 451L329 452L328 191L451 190L452 186L446 165L446 140L449 124L458 102L476 80L498 66L528 57L564 55L598 63L622 76L641 94L656 120L666 150L671 195L671 452L630 452L630 203L626 166L616 131L607 116L593 102L581 96L560 91L540 91L523 95L513 100L499 112L490 131L487 142L487 163L492 188L494 190L580 190L580 224L500 225L500 452L396 553Z","s":[[[350,216],[351,232],[351,251],[351,271],[351,289],[350,304],[349,317],[349,330],[349,347],[349,367],[348,384],[346,398],[344,412],[343,426],[343,439],[345,450],[346,456]],[[352,216],[369,215],[386,213],[404,212],[421,210],[436,209],[451,208],[464,206],[477,205],[490,205],[504,206],[518,207],[531,207],[545,207],[557,207],[565,208]],[[481,220],[481,235],[481,251],[480,267],[479,284],[477,302],[476,318],[476,335],[476,355],[476,376],[476,394],[476,412],[476,429],[475,443],[471,454],[461,463],[450,472],[440,484],[429,496],[419,506],[408,514],[398,522],[388,532],[382,539],[380,537]],[[490,208],[477,200],[466,189],[458,174],[457,160],[460,145],[467,126],[474,109],[483,95],[495,86],[508,80],[520,76],[533,73],[547,72],[561,74],[575,80],[590,85],[603,91],[614,98],[621,108],[626,119],[630,132],[634,147],[637,164],[639,180],[641,195],[642,209],[643,226],[644,243],[644,260],[644,279],[644,299],[644,318],[643,335],[642,354],[642,371],[642,385],[641,401],[640,418],[639,433],[637,442]]]},"லி":{"o":"M568 458L542 458L514 452L497 442L478 423L467 404L460 375L457 353L456 299L450 272L446 261L437 245L426 234L413 226L395 221L367 219L345 223L328 230L311 242L295 258L284 278L274 307L273 314L275 315L291 306L312 299L350 299L374 309L385 318L397 332L404 350L407 364L407 387L403 406L390 431L380 441L363 452L337 458L307 457L279 446L259 429L246 408L236 377L234 356L234 321L238 293L246 269L259 244L283 217L301 204L333 190L362 185L401 186L433 194L446 201L463 214L474 227L486 248L492 269L496 293L498 353L500 374L505 391L512 402L528 417L543 423L563 424L585 417L603 400L608 389L613 368L614 320L607 271L605 268L577 263L551 251L538 242L523 227L509 204L504 188L502 171L503 137L509 115L523 94L535 81L555 68L578 59L607 54L637 54L657 57L687 66L700 72L725 91L747 119L757 146L763 170L765 198L765 452L725 452L725 208L721 171L713 144L701 124L677 102L660 95L644 91L610 89L590 93L574 100L554 118L544 141L544 179L549 196L559 212L577 226L589 231L591 229L575 202L610 185L616 191L637 236L649 274L655 320L654 367L646 400L630 427L614 442L597 452L568 458ZM335 426L349 421L361 409L368 389L366 363L360 349L349 337L332 331L308 332L287 341L272 353L274 383L282 402L297 419L318 427L335 426Z","s":[[[262,341],[274,334],[285,327],[297,322],[310,317],[324,315],[339,315],[352,318],[365,324],[377,333],[385,346],[391,361],[394,377],[395,391],[392,404],[386,416],[379,428],[370,438],[358,446],[344,450],[329,451],[314,450],[298,446],[284,438],[273,425],[265,412],[258,397],[253,380],[249,364],[247,348],[247,333],[247,318],[250,304],[254,292],[260,280],[267,270],[274,259],[281,246],[289,233],[301,223],[314,217],[328,212],[344,208],[361,206],[375,204],[388,204],[401,205],[414,207],[427,212],[437,219],[444,229],[450,244],[455,258],[462,270],[468,284],[472,299],[475,313],[479,327],[483,342],[485,357],[487,371],[489,384],[492,398],[496,412],[500,424],[506,436],[515,446],[528,452],[542,453],[556,453],[570,452],[584,450],[597,443],[607,434],[615,422],[623,410],[629,397],[634,384],[636,371],[637,357],[636,341],[635,325],[632,308],[629,292],[626,276],[623,260],[621,244],[618,230],[615,218],[611,209]],[[627,255],[613,251],[598,249],[584,246],[572,241],[561,232],[550,223],[541,214],[533,201],[528,185],[525,169],[523,154],[521,139],[521,123],[525,106],[534,94],[545,86],[559,81],[574,77],[589,73],[603,70],[617,68],[632,69],[646,71],[659,76],[675,80],[689,86],[700,94],[709,105],[717,118],[724,132],[731,145],[736,160],[740,176],[742,190],[743,207],[745,227],[746,247],[746,269],[746,293],[744,315],[743,335],[742,353],[741,369],[740,384],[741,400],[742,416],[743,433],[740,443],[733,439]]]},"வி":{"o":"M329 458L306 458L288 454L262 440L244 419L235 401L228 377L226 355L226 322L231 288L239 266L248 249L258 234L276 217L293 205L315 194L333 189L357 185L388 185L413 189L434 196L453 206L476 227L487 241L499 266L505 293L506 338L504 359L499 380L484 418L609 419L610 269L583 263L558 251L545 242L524 216L513 190L510 173L510 148L518 116L531 95L554 75L587 60L616 55L658 57L690 64L709 74L739 97L758 125L766 148L773 182L774 453L734 452L734 208L730 173L722 145L711 127L686 104L669 96L653 92L619 91L588 99L574 108L564 118L556 131L552 142L551 171L556 194L564 208L585 226L609 235L610 191L651 191L651 452L443 453L441 422L457 388L464 343L464 311L458 279L443 253L423 234L394 222L360 219L330 226L305 240L289 257L278 272L271 287L265 311L265 314L267 315L285 305L312 298L333 298L347 301L363 307L377 318L386 328L394 342L399 364L399 387L395 406L387 423L382 431L363 448L343 456L329 458ZM327 426L342 420L355 404L359 388L359 371L355 355L347 343L329 332L306 331L288 336L264 353L265 376L270 393L278 408L292 420L310 427L327 426Z","s":[[[248,344],[259,334],[272,326],[286,319],[301,313],[315,310],[329,310],[342,312],[353,318],[363,327],[372,339],[376,352],[379,366],[380,379],[378,393],[375,407],[370,421],[362,433],[351,442],[338,448],[324,451],[309,451],[295,448],[282,442],[274,433],[267,422],[261,410],[255,396],[251,381],[247,365],[245,349],[245,335],[246,322],[247,309],[248,296],[251,283],[256,270],[263,257],[273,244],[284,231],[295,222],[309,216],[323,212],[338,210],[354,210],[370,210],[383,210],[396,210],[409,212],[422,215],[434,222],[443,234],[450,246],[457,258],[464,270],[469,283],[473,297],[476,311],[478,326],[480,341],[481,355],[481,369],[481,383],[480,396],[476,410],[471,423],[467,436],[470,446],[482,449],[497,449],[512,449],[528,449],[545,449],[561,447],[577,445],[592,444],[607,443],[622,439],[632,430],[636,417],[637,402],[638,387],[639,371],[638,355],[637,339],[636,324],[635,311],[635,296],[635,281],[635,265],[635,251],[635,238],[635,224],[635,214],[634,213]],[[635,269],[622,262],[610,255],[595,248],[580,242],[567,234],[554,222],[543,209],[536,193],[532,176],[531,161],[532,147],[533,131],[537,115],[543,102],[552,94],[564,89],[578,86],[593,83],[608,82],[625,81],[641,82],[656,84],[670,87],[683,90],[696,94],[707,100],[718,108],[726,118],[733,130],[740,141],[746,152],[750,165],[753,179],[755,193],[757,207],[758,223],[760,239],[760,255],[761,270],[762,285],[762,301],[763,317],[764,333],[763,348],[762,363],[762,379],[761,396],[761,412],[761,428],[761,444],[761,458]]]},"ழி":{"o":"M398 605L354 605L328 601L311 596L299 591L284 578L277 569L272 556L270 532L274 518L281 507L296 494L309 487L324 483L359 482L377 485L374 516L334 516L317 524L312 531L311 547L315 556L324 563L335 568L358 572L397 572L423 567L443 557L460 539L470 521L454 511L440 494L432 473L430 453L282 452L282 192L323 192L323 418L429 419L429 267L433 242L444 219L460 201L480 190L508 186L504 165L504 140L507 124L516 102L525 89L540 75L556 66L574 59L597 55L622 55L656 63L679 76L698 94L714 120L723 150L729 195L729 452L688 452L688 203L684 166L673 131L664 116L651 102L639 96L618 91L598 91L581 95L565 104L554 116L549 127L545 142L545 163L551 191L570 202L584 215L600 238L607 254L613 279L617 311L617 347L612 381L607 397L599 412L580 432L572 437L555 445L532 450L507 453L471 453L470 461L477 481L488 491L498 495L513 498L589 498L589 531L506 532L486 564L465 584L450 593L431 600L398 605ZM503 418L523 416L540 411L551 404L561 395L570 375L575 343L574 297L565 259L555 242L545 231L532 223L522 221L501 222L492 226L483 233L473 254L470 274L470 418L503 418Z","s":[[[300,214],[302,232],[303,249],[302,264],[301,278],[300,294],[299,309],[298,323],[297,338],[296,353],[296,368],[297,384],[298,398],[299,412],[300,426],[303,438],[314,445],[330,447],[346,446],[364,444],[380,441],[396,439],[412,439],[428,438],[443,437],[461,436],[478,436],[493,434],[506,433],[521,432],[535,430],[547,425],[560,420],[572,413],[581,403],[587,389],[592,372],[595,355],[597,339],[597,322],[595,305],[592,288],[588,272],[582,257],[577,242],[571,229],[564,218],[553,211],[541,207],[528,205],[514,205],[500,207],[486,211],[474,220],[464,233],[457,246],[452,259],[447,274],[443,290],[439,307],[437,325],[436,347],[435,368],[434,386],[434,404],[435,421],[436,436],[437,450],[439,463],[442,477],[446,490],[453,501],[465,508],[479,511],[494,513],[509,513],[523,514],[537,514],[524,518],[511,520],[497,523],[485,528],[474,537],[464,548],[455,560],[445,569],[435,576],[422,581],[405,585],[388,587],[372,587],[357,585],[342,583],[327,580],[312,574],[300,566],[293,554],[290,541],[292,527],[300,516],[311,508],[322,502],[334,497],[347,493],[360,490],[370,486]],[[547,209],[537,197],[531,182],[530,167],[529,152],[530,135],[532,118],[536,103],[544,93],[555,86],[567,80],[580,74],[593,68],[607,65],[619,66],[631,72],[644,79],[658,85],[670,92],[680,102],[686,115],[691,129],[694,144],[697,159],[700,174],[703,190],[705,204],[707,218],[708,236],[708,254],[708,271],[707,289],[708,307],[708,324],[709,340],[709,359],[709,377],[710,393],[710,406],[710,419],[706,416]]]},"ளி":{"o":"M323 458L292 457L275 452L261 444L241 423L226 393L220 355L220 321L224 293L231 269L241 250L264 222L289 204L302 197L320 190L349 185L376 185L405 190L434 202L450 214L452 213L453 190L560 190L561 186L556 165L556 140L562 112L573 94L585 80L602 68L626 59L648 55L673 55L695 59L723 71L736 80L750 94L759 107L768 127L775 150L779 178L779 453L739 452L739 203L737 174L730 144L720 121L698 100L677 92L650 91L636 93L622 100L608 112L600 127L596 142L596 163L602 188L604 190L689 190L690 224L609 225L609 452L569 452L568 225L487 225L487 452L447 453L447 261L432 244L405 227L382 221L353 219L327 225L300 239L283 257L272 272L266 287L259 311L259 314L261 315L279 305L306 298L327 298L341 301L357 307L371 318L380 328L388 342L393 364L393 387L389 406L381 423L376 431L357 448L337 456L323 458ZM321 426L338 419L350 404L354 389L354 371L350 355L341 343L323 332L300 331L279 337L258 353L259 376L264 393L272 408L286 420L304 427L321 426Z","s":[[[249,341],[259,333],[271,325],[285,318],[299,314],[313,311],[328,310],[344,312],[357,318],[368,328],[374,340],[378,354],[379,369],[381,384],[380,397],[377,409],[372,420],[365,432],[355,443],[343,449],[329,452],[314,453],[299,452],[285,450],[274,445],[265,437],[256,425],[250,413],[245,401],[240,387],[237,373],[235,359],[234,344],[234,329],[235,314],[237,300],[239,286],[243,272],[250,258],[258,243],[268,232],[281,222],[296,215],[311,211],[326,208],[341,205],[357,202],[371,199],[385,196],[401,195],[417,196],[431,200],[443,208],[451,218],[456,231],[459,244],[463,256],[465,270],[466,286],[466,301],[467,314],[468,329],[468,344],[468,360],[467,375],[467,391],[467,406],[467,420],[467,433],[465,414],[465,395],[464,374],[463,356],[461,337],[459,318],[457,301],[455,286],[454,272],[452,259],[452,245],[453,231],[460,221],[473,217],[489,216],[504,216],[518,215],[533,214],[551,214],[569,213],[585,211],[599,210],[613,209],[627,207],[642,205],[656,204],[669,203],[680,202],[686,202]],[[608,216],[601,231],[598,245],[598,259],[597,274],[597,293],[597,311],[597,327],[597,341],[596,356],[596,373],[597,388],[597,402],[597,417],[596,431],[594,442],[592,449]],[[601,209],[589,202],[580,192],[572,180],[567,165],[565,150],[565,135],[566,120],[570,106],[577,94],[588,85],[601,78],[615,72],[629,67],[645,64],[661,65],[677,68],[690,73],[701,79],[713,85],[725,94],[735,106],[742,121],[747,134],[749,147],[752,162],[755,179],[756,197],[757,219],[758,243],[758,267],[757,288],[756,309],[756,327],[757,343],[758,360],[758,378],[758,394],[758,408],[758,421],[758,434],[758,444],[757,449]]]},"றி":{"o":"M290 604L267 604L263 581L263 556L267 539L278 521L290 508L310 498L336 492L432 492L478 488L503 483L530 471L548 458L556 448L566 430L576 401L581 359L581 316L578 292L570 263L557 241L545 230L523 221L503 219L488 222L477 227L459 245L450 271L448 452L408 453L408 279L405 257L398 238L387 226L370 219L355 221L345 225L334 236L330 242L325 263L324 452L284 453L283 269L287 241L291 229L300 213L315 198L330 190L352 185L373 185L393 190L404 197L417 208L431 228L440 213L458 198L478 189L503 185L500 163L500 140L505 116L518 93L532 79L544 71L561 63L579 58L597 55L625 55L649 59L664 64L689 79L708 98L721 120L728 140L733 167L736 198L736 452L695 452L695 204L691 165L685 140L672 116L659 104L645 96L620 91L597 91L575 96L563 102L548 119L540 142L540 162L545 188L575 205L585 213L599 232L610 253L620 292L623 317L623 359L620 387L615 413L608 433L597 456L584 475L563 494L536 509L513 517L490 523L450 526L353 526L327 533L311 547L307 555L304 566L305 602L290 604Z","s":[[[303,449],[300,435],[298,420],[295,405],[295,390],[295,373],[295,355],[295,340],[295,327],[295,312],[295,297],[295,282],[296,265],[298,249],[300,235],[304,222],[312,214],[324,208],[338,205],[351,204],[364,206],[377,208],[391,212],[404,217],[414,226],[420,239],[424,252],[427,265],[431,279],[433,295],[434,311],[435,327],[435,341],[436,354],[436,368],[435,382],[434,397],[434,413],[434,427],[433,440],[432,452],[433,459]],[[433,276],[439,262],[445,246],[452,232],[460,221],[471,214],[484,211],[499,209],[514,209],[528,209],[544,211],[559,215],[572,224],[580,236],[585,250],[590,264],[596,278],[599,294],[600,310],[601,326],[601,343],[600,361],[597,378],[592,393],[586,409],[580,424],[574,437],[566,448],[556,458],[545,467],[536,476],[527,486],[517,494],[504,501],[489,507],[472,511],[456,513],[442,514],[428,514],[414,515],[399,517],[383,518],[368,519],[355,521],[341,523],[329,527],[316,534],[305,544],[296,556],[289,568],[284,581],[281,596],[280,610],[281,619],[282,620]],[[522,208],[516,190],[513,173],[513,158],[515,145],[518,130],[523,113],[531,99],[542,89],[556,81],[568,75],[580,68],[594,63],[609,64],[623,69],[634,75],[646,80],[658,86],[670,95],[679,106],[685,122],[691,138],[695,152],[698,165],[701,179],[704,193],[707,207],[710,221],[711,236],[712,252],[713,269],[714,289],[714,308],[713,325],[712,341],[710,357],[710,373],[710,389],[710,404],[710,418],[710,431],[711,443],[712,448]]]},"னி":{"o":"M478 458L448 457L432 452L421 445L404 426L397 413L391 389L389 349L397 307L413 271L435 241L423 234L400 226L353 219L319 221L301 225L289 228L265 242L244 262L233 278L224 299L220 314L244 303L259 299L288 298L310 303L332 318L341 328L349 342L354 364L353 396L349 410L342 423L337 431L318 448L298 456L284 458L261 458L243 454L217 440L202 423L190 401L183 377L181 355L181 324L186 292L194 270L211 242L234 219L256 205L281 194L316 186L365 185L402 190L432 200L463 217L494 202L517 196L561 190L599 190L599 186L594 165L594 140L597 124L601 112L611 94L624 80L634 72L646 66L670 58L687 55L712 55L746 63L775 80L792 99L804 120L809 135L816 166L819 195L819 452L778 452L778 203L775 174L769 144L758 121L736 100L715 92L688 91L675 93L660 100L647 112L639 127L635 142L635 163L640 188L642 190L727 190L728 224L648 225L648 452L607 452L607 225L562 225L520 230L505 234L492 241L521 276L536 309L543 337L544 379L536 414L524 434L507 449L491 456L478 458ZM473 426L483 423L493 413L498 402L503 379L503 353L500 328L493 307L479 280L462 261L451 275L442 293L434 317L429 349L429 379L433 400L439 413L452 424L460 427L473 426ZM282 426L295 421L308 409L314 389L313 363L307 349L295 337L278 331L255 332L234 341L219 353L221 383L229 402L244 419L265 427L282 426Z","s":[[[198,339],[210,331],[224,325],[238,319],[251,313],[265,307],[278,304],[291,305],[302,311],[312,319],[322,327],[331,336],[338,349],[343,364],[345,379],[343,393],[337,407],[330,421],[322,433],[312,443],[298,447],[283,447],[269,445],[257,440],[247,431],[238,418],[229,407],[220,397],[212,386],[207,371],[204,355],[201,339],[198,324],[196,310],[197,296],[200,284],[207,272],[216,262],[227,251],[238,239],[249,229],[261,220],[274,214],[287,209],[301,206],[316,204],[330,203],[344,202],[358,201],[371,202],[385,204],[401,207],[415,210],[428,215],[441,222],[452,231],[462,243],[471,254],[481,264],[490,273],[497,284],[502,297],[506,311],[510,324],[514,339],[516,354],[518,368],[518,382],[517,396],[515,410],[512,423],[508,435],[499,444],[487,451],[473,453],[458,451],[446,442],[435,428],[426,413],[419,398],[413,380],[411,362],[412,346],[415,332],[418,319],[422,306],[426,293],[433,281],[442,269],[451,256],[461,243],[473,232],[485,225],[497,219],[509,216],[522,214],[534,212],[548,210],[562,209],[575,209],[588,209],[602,208],[617,208],[631,208],[646,208],[659,208],[674,207],[690,206],[705,205],[719,205],[730,205]],[[634,214],[634,227],[633,241],[633,257],[632,272],[632,286],[632,301],[632,319],[633,334],[633,348],[634,364],[634,380],[634,394],[633,408],[633,421],[632,435],[631,446],[628,452]],[[630,201],[616,197],[606,185],[600,170],[597,155],[597,140],[600,122],[605,106],[613,95],[623,87],[634,80],[645,72],[655,64],[666,58],[679,54],[694,53],[708,55],[722,58],[734,66],[747,74],[758,82],[769,90],[778,102],[785,116],[790,130],[794,143],[798,158],[802,174],[803,189],[804,204],[804,221],[804,236],[804,250],[802,266],[801,285],[799,303],[798,319],[798,333],[798,349],[797,365],[796,380],[795,395],[795,411],[796,427],[796,442],[794,452],[789,456]]]},"கீ":{"o":"M431 458L390 457L356 446L341 437L328 423L320 410L316 398L314 371L317 358L325 341L341 323L367 309L367 191L483 190L479 169L479 146L481 131L493 103L515 79L540 64L574 55L616 54L633 57L652 63L663 70L675 82L681 91L685 106L685 123L681 139L674 150L658 164L641 171L613 172L592 167L583 162L570 149L563 128L563 112L568 88L547 96L531 110L521 127L515 148L517 174L524 190L614 191L613 225L526 225L526 297L572 299L600 305L626 316L644 333L653 349L658 370L657 400L648 423L633 440L620 448L604 453L588 456L561 456L530 450L528 448L538 419L561 423L582 423L601 416L611 406L615 398L618 388L618 371L615 360L607 349L589 337L567 332L526 331L523 387L518 404L506 425L492 438L474 449L457 454L431 458ZM631 142L642 138L651 127L652 110L649 102L643 95L631 88L616 84L604 84L595 100L595 125L599 133L608 141L617 143L631 142ZM410 300L485 297L484 225L404 225L404 300L410 300ZM426 423L448 420L460 415L472 404L477 396L481 387L485 366L484 331L424 331L402 333L373 344L360 356L355 372L355 387L360 401L372 412L385 419L399 423L426 423Z","s":[[[383,206],[385,220],[385,237],[385,254],[384,269],[383,283],[382,298],[382,312],[382,324],[382,331]],[[398,216],[411,211],[424,209],[438,210],[453,210],[469,209],[484,209],[498,208],[512,208],[527,208],[542,208],[556,208],[569,208],[583,207],[595,207],[602,206]],[[505,216],[505,232],[506,247],[505,262],[504,277],[505,292],[505,307],[505,323],[505,339],[505,354],[505,368],[504,382],[502,395],[500,410],[498,423],[493,435],[483,444],[471,449],[456,452],[439,454],[420,455],[402,454],[386,453],[372,450],[360,444],[352,435],[346,423],[343,411],[340,398],[339,384],[339,371],[341,358],[348,346],[359,336],[372,329],[386,323],[401,319],[414,314],[427,311],[441,307],[456,304],[472,302],[487,302],[501,302],[515,302],[531,304],[546,307],[560,311],[572,315],[585,320],[598,324],[613,329],[624,336],[632,347],[636,360],[639,375],[640,390],[637,405],[633,417],[626,428],[615,437],[601,445],[587,448],[572,449],[556,449]],[[517,205],[508,194],[501,181],[497,168],[495,153],[497,139],[501,125],[506,111],[513,99],[523,90],[535,85],[548,80],[562,74],[576,69],[590,65],[602,61],[615,58],[627,59],[638,66],[649,76],[659,86],[666,97],[669,110],[670,125],[667,140],[659,152],[648,161],[635,167],[621,167],[608,160],[596,152],[587,139],[581,125],[581,111],[584,97],[590,85],[600,74],[608,66],[613,63]]]},"ஙீ":{"o":"M682 453L395 453L395 419L511 419L516 414L528 387L530 372L530 353L526 337L514 323L497 316L472 318L444 330L435 337L434 385L395 385L393 226L314 227L314 452L274 453L273 192L503 192L503 226L435 227L435 299L463 286L480 282L510 282L530 288L540 293L561 313L568 332L571 346L571 368L568 384L562 404L554 418L641 419L642 270L606 263L587 256L563 242L546 227L534 209L526 191L523 171L524 137L532 112L542 95L560 78L580 66L602 58L628 54L668 55L685 59L699 66L717 82L722 91L726 106L726 123L722 139L714 152L703 162L681 171L653 172L636 168L622 160L610 149L603 128L603 112L608 89L593 95L574 111L563 131L559 148L561 177L570 199L586 217L605 227L641 236L642 192L683 192L682 453ZM671 142L679 141L691 129L693 121L692 106L686 96L673 88L656 84L643 84L634 106L635 125L639 133L652 142L671 142Z","s":[[[285,211],[289,232],[290,252],[289,270],[288,286],[288,305],[289,321],[289,337],[290,352],[291,366],[291,380],[292,394],[293,408],[294,423],[294,438],[292,448],[290,449]],[[276,214],[290,211],[307,209],[323,208],[337,208],[351,207],[367,206],[385,206],[400,205],[415,205],[430,204],[446,202],[462,202],[477,203],[490,202],[500,200]],[[412,211],[412,231],[412,249],[412,264],[412,282],[412,301],[412,320],[411,336],[408,351],[406,365],[406,379],[407,360],[411,347],[420,336],[431,326],[442,315],[454,306],[465,298],[477,293],[490,291],[501,296],[511,306],[521,317],[530,327],[537,339],[542,353],[544,369],[543,385],[537,398],[529,409],[520,419],[509,429],[496,437],[480,444],[464,447],[448,447],[433,448],[445,443],[460,443],[475,442],[490,441],[504,440],[517,439],[533,439],[551,438],[569,438],[586,437],[603,436],[619,435],[635,435],[649,436],[661,434],[668,423],[669,407],[666,388],[663,368],[662,352],[660,339],[658,325],[655,309],[653,294],[653,281],[652,267],[652,253],[651,239],[651,224],[650,210],[648,200]],[[655,262],[641,260],[628,256],[614,251],[600,245],[586,238],[574,231],[563,221],[552,209],[543,196],[537,182],[535,167],[534,152],[536,137],[540,123],[545,111],[553,99],[564,89],[575,81],[587,73],[601,65],[616,61],[630,62],[642,65],[654,69],[665,75],[677,81],[689,87],[699,96],[705,108],[706,123],[705,136],[699,147],[688,154],[674,157],[659,157],[645,153],[636,145],[630,133],[627,120],[627,107],[629,93],[634,80],[640,72],[642,71]]]},"சீ":{"o":"M442 458L401 457L367 446L353 437L339 423L331 410L327 398L326 371L328 358L336 341L353 323L378 309L378 191L471 190L467 170L467 146L470 131L477 112L487 95L503 79L528 64L548 58L574 54L615 55L641 63L652 70L664 82L670 91L673 106L673 123L670 139L663 150L651 162L628 171L601 172L584 168L569 160L558 149L550 128L550 112L556 88L534 97L519 111L509 127L504 146L504 167L511 190L626 191L626 225L537 225L537 297L626 298L626 330L538 331L534 387L529 404L517 425L503 438L485 449L468 454L442 458ZM618 142L631 138L639 127L641 110L638 102L633 96L620 88L603 84L591 84L583 100L583 125L587 133L599 142L618 142ZM421 300L496 297L496 225L415 225L415 300L421 300ZM437 423L463 419L475 412L486 400L495 375L496 331L435 331L413 333L384 344L372 356L366 372L366 387L372 401L383 412L396 419L410 423L437 423Z","s":[[[394,214],[396,228],[396,241],[396,253],[397,266],[398,280],[398,294],[398,309],[399,325]],[[394,218],[409,214],[422,212],[436,212],[451,212],[465,211],[478,210],[494,210],[511,209],[530,209],[548,208],[564,208],[579,208],[594,209],[606,210],[612,210]],[[527,220],[516,224],[512,235],[511,249],[512,263],[512,277],[511,292],[510,306],[510,320],[510,334],[509,348],[508,361],[506,376],[504,392],[500,407],[495,420],[488,431],[479,440],[466,447],[451,452],[435,454],[420,454],[405,453],[392,449],[380,440],[371,428],[363,417],[356,405],[351,390],[351,375],[354,360],[361,348],[371,339],[385,333],[400,329],[414,327],[429,325],[446,323],[463,320],[478,317],[495,314],[512,312],[527,309],[539,307],[553,308],[566,310],[579,313],[592,314],[606,314],[620,313],[630,312],[636,312]],[[500,205],[490,195],[483,182],[479,168],[478,154],[480,139],[485,124],[490,111],[497,99],[508,90],[519,82],[530,75],[543,66],[555,59],[568,54],[584,50],[600,48],[613,49],[624,53],[635,60],[645,70],[656,81],[666,92],[672,106],[674,122],[670,136],[661,146],[649,153],[635,157],[620,159],[604,157],[587,152],[573,144],[566,133],[563,121],[564,108],[568,94],[575,81],[582,70],[590,63],[595,60]]]},"ஞீ":{"o":"M526 605L447 604L388 593L349 579L322 565L301 549L276 522L259 496L247 469L238 438L232 401L232 356L235 334L242 304L255 265L278 216L295 192L328 212L297 270L282 309L274 347L273 398L281 443L297 480L314 503L337 525L356 538L384 551L419 562L454 567L540 567L586 559L618 549L641 537L660 524L677 506L693 482L702 459L706 440L706 389L701 370L696 359L679 343L664 337L647 337L630 343L610 355L610 454L570 454L569 226L489 227L448 236L427 248L412 262L400 278L393 293L387 311L388 315L406 305L418 301L433 298L454 298L468 301L484 307L492 312L511 334L517 350L520 364L520 388L517 402L513 414L502 434L488 446L476 453L450 460L419 458L392 448L373 431L356 402L349 379L347 358L347 325L349 305L357 279L372 253L396 227L413 215L431 206L451 200L477 194L502 192L565 192L561 170L561 146L567 120L580 97L606 74L636 60L668 55L698 55L732 63L754 78L764 95L767 106L767 123L764 136L757 149L748 159L735 167L715 172L686 171L665 162L652 149L646 135L645 114L651 90L649 89L637 93L622 102L607 120L597 148L597 167L600 181L606 192L691 192L690 226L610 227L610 317L643 305L677 303L693 307L706 314L726 332L740 356L747 379L750 398L748 444L739 482L727 507L713 528L691 550L668 567L639 582L605 593L574 600L526 605ZM713 142L723 139L730 132L734 123L733 106L729 99L717 91L698 85L685 85L676 107L676 120L679 129L690 141L699 143L713 142ZM448 427L461 423L473 412L478 401L481 389L481 371L478 359L473 349L463 339L454 333L444 331L429 331L417 333L405 339L385 354L387 384L398 408L409 419L421 425L431 428L448 427Z","s":[[[372,348],[381,337],[393,329],[406,323],[421,317],[435,312],[450,308],[464,309],[476,314],[485,323],[492,334],[497,346],[501,361],[502,375],[501,389],[497,402],[490,414],[482,427],[470,439],[457,447],[445,451],[432,453],[418,452],[404,448],[393,439],[385,428],[379,417],[373,406],[369,393],[366,378],[364,363],[364,348],[365,335],[368,322],[372,309],[376,295],[382,281],[391,269],[400,258],[409,246],[419,236],[430,228],[444,221],[457,217],[471,214],[487,213],[504,211],[520,210],[534,210],[548,210],[562,210],[578,210],[593,210],[608,209],[623,210],[637,210],[651,209],[665,207],[680,206],[691,206],[698,208]],[[593,213],[593,228],[592,248],[592,266],[592,284],[591,301],[590,316],[590,329],[589,346],[588,363],[589,378],[590,392],[591,407],[592,421],[592,436],[591,448],[589,456]],[[585,402],[587,388],[590,371],[595,356],[602,342],[612,331],[624,323],[636,317],[649,315],[664,318],[679,322],[692,327],[705,334],[715,342],[722,354],[726,369],[729,384],[732,399],[734,416],[733,433],[731,447],[727,461],[722,476],[716,492],[710,505],[702,516],[694,527],[685,536],[676,546],[665,555],[654,563],[642,568],[629,571],[615,574],[599,576],[583,578],[566,579],[549,581],[533,583],[517,584],[501,585],[485,585],[470,585],[455,584],[442,583],[428,582],[414,581],[397,579],[380,576],[365,572],[353,566],[343,557],[333,546],[324,536],[314,526],[302,515],[292,500],[282,484],[274,470],[267,457],[261,442],[256,427],[252,412],[249,399],[247,385],[246,370],[244,356],[244,342],[247,329],[249,315],[252,301],[256,286],[260,272],[265,258],[273,244],[282,230],[292,220],[301,215],[308,215]],[[604,214],[590,209],[579,199],[572,184],[570,167],[572,153],[575,139],[578,123],[582,107],[591,94],[605,86],[619,80],[632,74],[646,67],[660,61],[675,56],[689,56],[702,61],[713,67],[725,73],[736,81],[744,92],[748,106],[750,120],[750,133],[745,144],[736,152],[723,158],[711,161],[698,160],[685,154],[675,144],[669,127],[666,110],[667,96],[671,83],[677,71],[683,64],[687,64]]]},"டீ":{"o":"M663 453L337 453L336 192L377 192L378 419L462 419L461 414L453 404L443 381L436 351L438 318L448 287L468 260L482 249L501 239L530 231L568 230L589 234L605 240L613 246L628 262L634 282L634 299L628 321L618 333L594 347L583 349L563 349L546 345L531 337L522 328L516 318L512 304L512 288L518 270L516 268L497 280L489 290L478 313L476 328L476 350L482 379L497 405L509 419L663 419L663 453ZM581 318L592 314L599 305L602 297L600 280L592 269L583 264L566 260L552 260L544 283L545 301L549 309L558 316L567 319L581 318Z","s":[[[356,216],[355,236],[355,255],[355,271],[354,286],[354,303],[355,320],[355,335],[355,352],[355,368],[354,382],[353,395],[353,408],[353,422],[352,436],[351,446],[351,447]],[[354,448],[370,446],[386,445],[400,444],[415,442],[429,441],[444,438],[460,435],[476,435],[493,435],[510,435],[527,434],[544,433],[559,433],[574,434],[589,435],[604,436],[619,439],[632,441],[645,442],[658,441],[668,440],[670,442]],[[499,429],[488,417],[479,406],[471,395],[464,383],[459,369],[457,354],[458,338],[460,323],[462,309],[465,296],[471,283],[481,272],[491,264],[502,256],[514,247],[527,240],[541,236],[555,236],[569,238],[583,242],[595,247],[605,256],[615,265],[622,277],[625,290],[625,305],[622,319],[612,331],[598,338],[584,341],[570,340],[557,337],[544,333],[533,325],[526,313],[522,299],[523,286],[528,274],[536,264],[546,253],[554,246],[560,244]]]},"ணீ":{"o":"M602 458L572 457L556 452L545 445L528 426L517 401L513 379L513 349L520 311L537 271L562 238L544 228L514 221L482 219L439 227L418 238L445 270L463 305L471 337L473 379L465 414L453 434L435 449L419 456L406 458L376 457L360 452L350 445L332 426L320 396L318 379L318 349L324 309L332 287L343 266L362 239L338 228L309 222L282 219L240 222L217 228L194 242L172 262L162 278L152 299L149 315L166 306L187 299L225 299L249 309L261 318L269 328L277 342L282 364L282 387L277 410L265 431L255 441L238 452L221 457L190 458L171 454L145 440L127 419L116 393L109 355L109 324L117 283L126 262L135 248L146 234L162 219L185 205L206 196L245 186L292 185L324 189L356 198L389 215L427 196L450 189L476 185L507 185L540 190L563 198L590 215L618 202L640 196L664 192L687 192L688 186L684 170L684 146L688 127L701 99L720 79L745 64L779 55L821 54L851 60L868 70L881 82L886 91L890 106L890 123L886 139L880 150L863 164L846 171L819 172L798 167L788 162L776 149L769 135L768 111L773 88L753 96L735 111L726 127L722 140L721 167L728 190L853 191L853 225L772 225L772 452L731 452L731 225L685 225L648 228L630 234L618 240L643 270L659 304L667 337L668 379L660 414L649 434L631 449L615 456L602 458ZM836 142L847 138L856 127L857 110L855 102L849 95L837 88L821 84L808 84L799 107L801 125L805 133L813 141L822 143L836 142ZM597 426L607 423L617 413L622 402L628 379L628 353L624 326L614 299L600 272L587 260L572 279L561 307L553 349L553 379L557 400L563 413L578 425L597 426ZM402 426L412 423L421 413L427 402L432 379L432 353L429 333L421 307L410 284L397 267L389 261L377 278L364 311L357 349L357 379L361 400L368 413L380 424L388 427L402 426ZM210 426L224 421L236 409L243 389L242 363L235 349L224 337L207 331L183 332L162 341L147 353L150 383L158 402L173 419L194 427L210 426Z","s":[[[137,340],[149,333],[162,328],[176,324],[192,321],[209,321],[224,325],[237,331],[247,340],[253,352],[255,368],[256,384],[255,398],[252,411],[246,423],[238,434],[228,443],[215,449],[201,451],[187,450],[172,446],[159,440],[147,431],[136,420],[128,408],[124,395],[122,381],[122,367],[123,353],[125,337],[126,322],[126,308],[128,295],[133,283],[139,272],[145,260],[150,247],[157,235],[167,224],[177,217],[190,213],[203,209],[218,206],[231,203],[244,200],[258,197],[273,195],[289,194],[304,194],[317,197],[330,201],[343,205],[356,209],[368,214],[380,218],[393,224],[405,233],[414,244],[420,256],[427,268],[432,280],[436,292],[440,305],[444,320],[447,335],[447,351],[447,367],[447,382],[445,396],[442,412],[439,426],[434,438],[426,448],[414,455],[400,458],[387,457],[375,454],[364,446],[355,434],[348,421],[344,410],[340,398],[337,386],[336,372],[336,358],[337,342],[340,326],[344,309],[349,293],[356,280],[363,268],[370,256],[376,245],[384,234],[395,224],[407,216],[421,211],[435,207],[450,204],[463,202],[477,201],[492,201],[507,203],[521,206],[534,208],[548,209],[562,212],[577,215],[591,220],[602,226],[610,236],[616,249],[622,264],[627,279],[631,294],[634,308],[637,322],[640,335],[641,348],[641,362],[641,376],[640,389],[637,403],[634,417],[629,431],[623,442],[614,450],[601,454],[587,455],[571,453],[558,446],[549,435],[542,423],[537,410],[533,398],[531,385],[531,371],[532,357],[533,344],[536,330],[539,315],[544,300],[551,285],[560,273],[572,261],[584,249],[596,237],[608,228],[621,221],[633,216],[648,214],[663,212],[677,211],[691,210],[704,209],[717,208],[733,207],[747,205],[761,205],[774,205],[786,205],[799,205],[812,206],[826,206],[838,206]],[[752,210],[751,228],[752,246],[753,263],[753,280],[753,299],[752,317],[752,332],[753,347],[754,361],[755,377],[755,393],[756,408],[756,424],[756,438],[756,450],[756,456]],[[719,208],[708,198],[700,188],[697,176],[695,163],[696,147],[700,130],[706,115],[714,103],[723,94],[735,87],[748,80],[762,73],[776,66],[790,59],[804,56],[817,54],[831,56],[844,63],[855,72],[865,81],[875,91],[881,103],[884,116],[884,128],[880,140],[871,149],[860,156],[848,161],[836,164],[824,161],[811,155],[798,147],[789,136],[785,124],[785,111],[788,98],[795,87],[804,76],[813,66]]]},"தீ":{"o":"M341 604L318 604L316 602L314 581L314 556L318 539L328 521L341 508L354 500L376 494L509 491L540 487L569 479L586 470L603 455L613 437L618 414L618 392L613 372L607 362L595 351L568 337L551 333L527 332L525 379L520 401L513 416L503 430L484 445L464 453L446 457L397 458L368 452L343 438L328 423L320 410L315 391L315 371L319 354L333 330L351 316L368 309L368 191L484 190L479 169L479 146L482 131L494 103L515 79L540 64L574 55L616 54L633 57L653 63L664 70L676 82L681 91L685 106L685 123L681 139L675 150L658 164L641 171L614 172L593 167L584 162L571 149L563 128L563 112L569 88L548 96L532 110L521 127L516 148L517 174L524 190L614 191L614 225L526 225L526 297L566 301L593 307L623 323L642 342L652 362L659 393L658 430L647 460L635 477L614 498L590 511L572 517L539 524L505 526L404 526L377 533L361 547L357 555L355 566L356 602L341 604ZM631 142L643 138L651 127L652 110L650 102L644 95L632 88L616 84L603 84L595 106L596 125L600 133L608 141L618 143L631 142ZM408 300L425 298L485 298L486 225L405 225L404 300L408 300ZM432 423L456 417L463 414L478 396L482 387L486 366L485 331L425 331L402 333L376 343L361 356L356 372L356 387L361 401L368 410L381 417L398 423L432 423Z","s":[[[382,209],[381,224],[381,238],[382,252],[383,267],[383,281],[384,295],[385,310],[386,322],[387,327]],[[383,213],[399,210],[413,209],[429,209],[446,209],[463,208],[481,208],[498,208],[513,208],[527,208],[542,208],[558,208],[572,208],[585,208],[599,208],[611,208],[617,208]],[[514,213],[508,224],[506,238],[507,253],[507,267],[506,283],[505,298],[505,313],[506,327],[507,341],[507,354],[506,367],[505,379],[502,392],[496,404],[487,415],[478,425],[467,433],[455,440],[441,444],[427,446],[412,447],[397,445],[382,441],[368,434],[358,424],[349,413],[340,402],[335,391],[334,379],[338,366],[344,354],[354,343],[365,335],[377,329],[391,324],[406,320],[423,315],[437,310],[450,306],[465,303],[481,302],[496,303],[510,305],[524,306],[538,309],[552,312],[566,317],[578,323],[591,328],[604,333],[615,340],[624,350],[628,362],[632,375],[634,390],[635,406],[635,420],[633,433],[628,446],[620,457],[608,468],[597,480],[586,492],[574,501],[562,507],[546,510],[530,513],[513,514],[497,514],[483,514],[471,514],[458,513],[443,513],[427,514],[411,516],[396,519],[382,521],[369,524],[357,529],[346,537],[338,549],[331,561],[327,574],[325,588],[323,601]],[[508,208],[497,197],[490,185],[485,172],[483,160],[486,148],[493,135],[500,121],[506,108],[515,97],[526,90],[539,83],[552,76],[565,69],[577,64],[591,59],[606,56],[619,56],[631,59],[644,66],[656,74],[666,84],[674,95],[678,108],[679,121],[677,135],[669,146],[656,155],[642,159],[627,159],[614,157],[602,154],[590,148],[580,138],[574,124],[573,109],[575,95],[580,83],[586,70],[592,58],[598,51]]]},"நீ":{"o":"M356 604L333 604L330 581L330 556L333 539L344 521L356 508L370 500L392 494L488 492L527 490L559 483L578 474L599 456L610 435L617 405L617 377L610 349L600 332L591 324L576 318L552 316L523 327L512 335L512 452L472 453L471 225L391 225L390 452L350 453L349 191L467 190L463 170L463 146L466 131L473 112L483 95L505 75L539 59L570 54L611 55L637 63L648 70L660 82L670 104L668 131L662 146L652 158L633 168L616 172L589 171L565 160L554 149L547 135L546 112L553 89L551 88L526 100L509 119L500 146L500 167L507 190L595 191L594 225L512 225L512 297L548 284L584 282L602 288L615 294L635 313L651 342L658 375L656 419L652 439L643 461L631 479L611 498L585 512L569 517L536 524L502 526L419 526L393 533L377 547L373 555L370 566L372 602L356 604ZM614 142L627 138L635 127L637 110L634 102L630 96L616 88L599 84L587 84L579 100L579 125L583 133L595 142L614 142Z","s":[[[364,210],[364,224],[365,239],[365,255],[364,270],[364,285],[365,302],[364,319],[365,336],[366,351],[366,365],[366,378],[367,392],[370,407],[371,421],[372,434],[372,447]],[[364,219],[378,213],[394,209],[410,208],[423,209],[437,209],[453,209],[468,209],[482,209],[496,209],[510,209],[526,208],[543,208],[557,208],[570,208],[579,209]],[[494,216],[494,235],[493,252],[491,266],[491,281],[492,299],[493,316],[493,333],[492,348],[492,364],[492,378],[492,393],[493,409],[494,424],[494,439],[494,450],[494,456]],[[490,346],[499,333],[509,321],[520,310],[533,302],[547,297],[561,295],[576,295],[591,297],[604,303],[614,313],[621,326],[628,338],[634,353],[637,369],[639,385],[637,401],[635,416],[632,431],[626,444],[617,456],[605,467],[594,477],[583,486],[571,494],[558,500],[543,504],[527,507],[512,509],[497,510],[481,512],[465,513],[451,513],[437,513],[422,514],[406,515],[390,517],[375,520],[362,524],[352,533],[346,545],[343,558],[339,570],[336,584],[333,598],[330,610],[326,613]],[[490,202],[483,188],[479,173],[478,159],[480,145],[484,130],[488,114],[493,102],[503,92],[515,85],[528,78],[541,71],[553,66],[565,61],[577,57],[589,54],[602,53],[615,56],[626,64],[636,75],[646,85],[655,95],[658,109],[659,125],[657,139],[651,150],[639,156],[625,159],[609,158],[594,156],[581,151],[570,141],[563,126],[561,111],[564,96],[570,83],[578,73]]]},"பீ":{"o":"M620 453L336 452L337 190L377 191L377 419L580 418L580 269L551 264L530 257L515 251L496 238L474 213L466 198L460 170L460 146L463 127L469 112L479 95L497 78L509 70L530 60L545 57L565 54L594 54L612 57L628 62L640 68L654 82L659 91L663 106L662 131L652 150L636 164L619 171L591 172L578 169L561 162L549 149L541 128L541 112L547 89L528 96L512 110L503 124L496 148L498 175L504 194L523 215L545 227L580 235L580 191L621 191L620 453ZM609 142L620 138L629 127L630 110L628 102L622 95L610 88L594 84L581 84L572 106L574 125L578 133L586 141L595 143L609 142Z","s":[[[352,213],[356,232],[357,250],[356,266],[355,285],[355,306],[356,323],[357,338],[358,354],[358,372],[359,388],[361,402],[363,416],[363,430],[366,443],[375,449],[388,450],[403,449],[418,448],[434,448],[450,448],[467,447],[483,448],[498,448],[512,449],[527,449],[543,449],[559,448],[573,448],[587,448],[599,444],[606,431],[608,415],[609,398],[609,379],[609,361],[609,345],[610,327],[610,307],[611,289],[611,274],[613,259],[613,243],[613,227],[612,213],[608,204],[604,202]],[[602,270],[589,265],[575,259],[561,253],[545,248],[530,241],[516,232],[504,223],[493,214],[484,204],[477,191],[474,177],[472,163],[473,151],[476,139],[480,126],[486,112],[495,99],[505,89],[518,81],[531,76],[545,71],[560,68],[574,65],[587,64],[600,66],[613,71],[624,79],[634,89],[639,100],[641,112],[640,126],[636,139],[628,149],[617,154],[604,156],[589,155],[576,149],[567,139],[563,125],[563,109],[565,95],[570,82],[576,74],[580,73]]]},"மீ":{"o":"M542 453L316 452L316 191L357 191L357 418L463 419L463 267L466 248L471 230L479 216L488 206L482 190L478 170L478 146L484 119L499 94L519 75L539 64L559 58L585 54L615 54L632 57L652 63L662 70L675 82L683 99L683 131L676 146L665 159L652 167L632 172L605 171L582 162L570 149L562 128L562 112L568 88L552 93L538 102L523 121L516 140L515 167L521 188L535 185L560 185L581 189L606 202L622 219L638 246L643 262L651 309L651 347L646 381L639 400L629 417L615 431L595 442L574 449L542 453ZM630 142L641 138L650 127L651 110L649 102L643 95L631 88L614 84L602 84L593 106L595 125L599 133L607 141L616 143L630 142ZM537 418L557 416L574 411L593 396L604 375L609 343L608 296L603 270L597 255L588 240L576 227L565 222L552 219L543 219L528 223L515 236L507 254L504 272L504 418L537 418Z","s":[[[335,214],[330,228],[328,247],[328,266],[327,284],[325,302],[325,320],[327,338],[328,355],[329,372],[330,388],[331,403],[332,417],[331,431],[333,442],[343,449],[357,450],[371,450],[386,450],[401,450],[416,450],[430,450],[447,449],[464,448],[478,446],[492,445],[508,443],[523,443],[537,441],[551,439],[564,435],[575,429],[587,422],[600,416],[612,409],[621,397],[626,383],[629,368],[631,350],[631,333],[630,318],[628,302],[626,286],[622,271],[619,257],[615,243],[608,230],[598,220],[585,213],[571,209],[556,208],[542,209],[527,214],[514,222],[503,234],[497,247],[492,262],[489,280],[486,300],[485,317],[484,332],[483,348],[483,364],[483,379],[483,394],[483,408],[483,421],[483,434],[482,443],[478,442]],[[509,213],[498,203],[492,188],[490,173],[490,159],[493,146],[496,133],[500,120],[506,107],[515,96],[527,88],[542,82],[555,75],[566,69],[577,62],[589,57],[604,56],[618,59],[630,67],[643,75],[656,82],[666,91],[672,104],[673,120],[670,134],[664,146],[655,154],[642,158],[626,160],[609,158],[595,153],[583,146],[576,136],[572,123],[571,109],[573,96],[578,84],[584,73],[592,63],[598,56],[603,57]]]},"யீ":{"o":"M374 458L347 457L324 448L311 435L305 427L296 405L292 379L292 191L333 191L334 387L341 408L352 419L368 424L385 423L400 416L418 398L419 190L459 191L459 418L622 419L623 269L599 265L570 256L542 240L523 221L511 202L506 186L503 170L505 137L513 112L523 95L541 78L567 63L597 55L638 54L666 59L684 68L700 86L707 106L707 123L703 139L695 152L684 162L662 171L634 172L617 168L603 160L591 149L584 128L584 112L589 89L571 96L555 111L545 127L540 148L542 175L549 196L568 217L588 227L622 235L623 191L664 191L664 452L419 453L418 437L394 453L374 458ZM652 142L660 141L672 129L674 121L673 106L667 96L654 88L637 84L624 84L615 106L616 125L620 133L633 142L652 142Z","s":[[[305,209],[303,225],[302,243],[302,259],[302,276],[303,297],[304,317],[305,333],[306,346],[307,361],[309,376],[311,391],[315,404],[320,416],[326,427],[335,436],[347,443],[361,447],[375,448],[386,443],[395,433],[404,421],[414,409],[424,398],[432,386],[436,373],[439,358],[440,345],[441,330],[441,314],[442,297],[442,280],[441,264],[440,248],[439,231],[439,221],[439,244],[439,261],[439,278],[438,295],[438,313],[438,328],[438,343],[438,359],[438,376],[439,391],[439,405],[438,419],[441,432],[451,440],[465,442],[478,442],[491,444],[504,445],[519,445],[536,444],[552,444],[568,445],[584,445],[598,446],[611,445],[624,442],[636,437],[644,427],[645,411],[644,392],[643,373],[643,354],[642,336],[642,317],[641,300],[641,284],[641,267],[641,250],[642,234],[642,220],[642,207],[641,197],[640,196]],[[649,260],[637,261],[625,258],[610,252],[596,247],[582,242],[571,236],[561,228],[551,221],[541,213],[533,203],[528,192],[526,179],[525,164],[526,149],[528,134],[531,119],[536,105],[544,94],[556,87],[568,82],[581,76],[595,71],[609,67],[623,68],[637,71],[652,76],[666,81],[677,90],[684,102],[685,115],[682,128],[674,140],[664,149],[652,155],[638,156],[625,151],[615,143],[608,131],[603,117],[600,104],[603,91],[611,80],[620,72],[626,71]]]},"ரீ":{"o":"M422 553L395 527L486 440L486 225L395 225L395 451L355 452L355 191L442 190L439 169L439 145L445 119L458 95L484 72L514 59L545 54L576 54L606 60L623 70L635 82L645 104L645 123L641 139L634 150L622 162L608 168L591 172L564 171L542 162L529 149L521 128L521 112L527 88L501 100L490 111L481 127L475 146L475 167L482 190L607 190L608 224L526 225L526 452L422 553ZM589 142L602 138L610 127L612 110L609 102L605 96L591 88L574 84L563 84L554 100L554 125L558 133L570 142L589 142Z","s":[[[369,214],[369,231],[368,249],[367,265],[366,283],[366,303],[366,323],[367,343],[368,365],[368,384],[368,401],[370,417],[371,433],[371,447],[370,457]],[[363,220],[375,215],[389,212],[403,211],[418,211],[433,211],[448,211],[466,210],[483,210],[498,210],[512,209],[527,209],[542,209],[557,209],[571,209],[585,209],[597,209],[606,211]],[[503,222],[504,239],[505,257],[505,275],[505,292],[505,308],[507,325],[508,343],[509,360],[509,375],[510,389],[510,403],[509,418],[509,432],[508,444]],[[505,456],[491,468],[477,482],[465,497],[454,510],[442,520],[431,528],[422,536],[416,542]],[[492,211],[478,205],[466,196],[458,185],[455,172],[455,159],[460,146],[465,131],[470,117],[476,105],[485,96],[496,89],[509,84],[522,78],[536,73],[552,69],[568,66],[582,67],[595,70],[607,76],[618,83],[627,95],[631,108],[631,122],[627,134],[618,144],[606,149],[591,153],[576,154],[562,153],[550,149],[540,139],[536,126],[536,111],[539,97],[545,84],[553,76],[557,75]]]},"லீ":{"o":"M607 458L581 458L553 452L536 442L517 423L507 404L499 375L496 353L495 299L490 272L486 261L477 245L465 234L452 226L434 221L406 219L384 223L367 230L350 242L335 258L323 278L314 307L312 314L314 315L330 306L351 299L389 299L413 309L425 318L436 332L444 350L446 364L446 387L442 406L429 431L419 441L402 452L376 458L346 457L318 446L298 429L285 408L276 377L273 356L273 321L276 300L285 269L298 244L322 217L341 204L372 190L401 185L440 186L472 194L485 201L502 214L513 227L525 248L532 269L536 293L537 353L540 374L545 391L551 402L568 417L582 423L602 424L624 417L642 400L647 389L652 368L654 320L646 271L644 268L615 264L587 255L560 239L542 221L534 209L526 191L523 170L523 146L526 127L534 107L542 95L565 74L589 62L615 55L668 55L685 59L699 66L717 82L722 91L726 106L725 131L718 146L707 159L694 167L674 172L647 171L624 162L612 149L605 135L604 112L610 89L602 91L589 97L575 110L566 124L559 148L561 175L567 194L580 210L603 226L631 234L624 216L614 202L649 185L652 187L670 220L680 246L692 295L694 318L694 355L688 392L680 412L670 427L649 445L628 454L607 458ZM672 142L683 138L692 127L693 110L691 102L683 93L677 89L657 84L644 84L635 106L637 125L641 133L649 141L658 143L672 142ZM374 426L388 421L400 409L407 389L406 363L399 349L388 337L371 331L347 332L326 341L311 353L314 383L322 402L337 419L358 427L374 426Z","s":[[[298,339],[309,331],[320,325],[333,319],[347,315],[361,312],[375,312],[388,316],[400,323],[412,332],[422,343],[427,356],[430,369],[431,383],[427,397],[421,410],[414,422],[406,433],[396,442],[384,447],[370,449],[355,449],[340,446],[328,439],[317,430],[309,419],[302,408],[295,396],[290,384],[287,370],[285,355],[283,340],[284,324],[287,307],[290,293],[295,280],[301,269],[309,257],[318,244],[328,233],[339,223],[352,216],[367,212],[383,209],[399,206],[414,205],[427,205],[441,207],[456,209],[471,212],[483,219],[492,231],[497,244],[500,258],[503,274],[505,291],[505,306],[507,323],[508,339],[509,353],[510,366],[513,379],[518,392],[526,404],[533,415],[539,426],[547,436],[558,445],[569,450],[582,453],[595,454],[608,453],[621,448],[632,441],[641,431],[649,418],[656,406],[663,395],[668,382],[671,366],[674,351],[676,335],[676,319],[676,305],[674,292],[673,279],[671,266],[669,253],[668,240],[665,227],[659,215],[652,207],[646,204]],[[653,256],[640,257],[626,254],[612,248],[599,243],[588,238],[577,232],[566,224],[557,213],[550,200],[547,186],[546,171],[545,156],[545,141],[547,127],[550,112],[556,100],[565,90],[575,80],[586,70],[597,63],[609,58],[622,57],[637,58],[652,60],[666,63],[679,69],[691,78],[700,88],[705,99],[708,112],[709,126],[707,139],[699,149],[687,155],[673,158],[660,158],[647,155],[636,149],[627,138],[621,125],[618,110],[620,95],[626,82],[633,73],[637,66]]]},"வீ":{"o":"M369 458L339 457L322 452L307 444L287 423L272 393L266 355L266 322L269 300L279 266L299 234L316 217L333 205L356 194L386 186L439 186L458 190L487 202L504 214L522 233L536 259L544 286L547 305L547 338L544 359L538 384L524 418L650 419L651 269L626 265L593 255L566 238L551 223L539 204L532 186L530 170L531 137L539 112L549 95L567 78L593 63L624 55L664 54L692 59L710 68L727 86L733 106L733 123L729 139L723 150L710 162L697 168L681 172L654 171L631 162L619 149L612 135L611 112L617 89L609 91L596 97L582 110L573 124L566 148L568 175L577 198L592 214L620 228L650 235L651 191L691 191L691 452L483 453L481 422L497 388L505 343L505 311L498 279L484 253L463 234L435 222L400 219L370 226L345 240L329 257L318 272L312 287L305 311L305 314L307 315L326 305L352 298L373 298L387 301L403 307L418 318L426 328L434 342L439 364L439 387L435 406L427 423L422 431L403 448L383 456L369 458ZM679 142L691 138L699 127L700 110L698 102L692 95L680 88L664 84L651 84L643 106L644 125L648 133L656 141L666 143L679 142ZM367 426L382 420L396 404L400 388L400 371L396 355L387 343L369 332L347 331L328 336L304 353L305 376L311 393L318 408L332 420L351 427L367 426Z","s":[[[294,337],[306,331],[318,323],[330,316],[343,312],[355,312],[368,315],[380,321],[392,327],[403,333],[413,341],[417,354],[417,368],[415,382],[412,393],[406,403],[400,414],[394,426],[386,437],[374,445],[359,449],[346,449],[332,447],[320,442],[310,432],[302,420],[293,409],[285,398],[279,385],[276,370],[276,356],[276,342],[278,328],[280,314],[281,299],[284,286],[289,273],[296,262],[303,250],[309,239],[317,229],[328,219],[343,212],[358,208],[372,205],[385,204],[399,202],[412,202],[425,202],[438,204],[452,206],[467,209],[480,215],[490,223],[497,233],[503,244],[507,256],[511,268],[515,280],[518,293],[520,306],[523,319],[525,331],[526,344],[525,358],[524,374],[521,388],[516,403],[511,417],[506,429],[505,439],[513,445],[526,445],[542,445],[559,445],[576,444],[592,443],[606,440],[621,438],[636,437],[651,436],[664,434],[674,428],[678,416],[679,401],[680,385],[681,369],[681,355],[681,340],[682,325],[682,308],[682,291],[682,275],[683,260],[683,246],[682,233],[680,219],[681,209],[682,204]],[[679,265],[664,264],[650,262],[638,258],[625,252],[612,245],[599,237],[587,229],[576,221],[567,212],[562,201],[559,188],[555,176],[552,163],[551,150],[554,135],[558,121],[563,108],[571,97],[584,88],[598,81],[611,76],[623,71],[635,68],[650,65],[666,64],[681,67],[692,74],[702,82],[712,91],[717,102],[719,116],[717,130],[712,143],[702,152],[689,156],[675,156],[662,155],[649,152],[639,145],[633,133],[630,119],[630,105],[632,92],[638,82],[646,72],[654,66],[658,66]]]},"ழீ":{"o":"M438 605L393 605L374 603L350 596L338 591L323 578L316 569L311 556L310 532L314 518L320 507L335 494L349 487L363 483L398 482L416 485L413 516L374 516L356 524L352 531L351 547L355 556L363 563L375 568L397 572L437 572L463 567L482 557L499 539L509 521L493 511L479 494L471 473L469 453L322 452L322 192L362 192L362 418L468 419L469 267L475 234L482 221L494 207L486 186L483 171L484 139L494 111L504 95L519 80L528 74L559 60L590 55L620 55L654 63L676 78L687 95L689 106L689 123L684 142L680 149L662 164L645 171L618 172L597 167L582 158L572 145L567 128L567 114L573 89L552 97L536 111L525 128L520 149L521 175L527 189L538 186L569 186L582 189L594 193L610 202L629 221L641 241L652 279L656 311L656 347L652 376L646 397L634 417L619 432L601 442L580 449L547 453L510 453L509 461L512 473L516 481L523 488L538 495L553 498L628 498L629 531L545 532L528 561L503 586L476 599L438 605ZM635 142L645 139L652 132L656 123L655 106L647 95L636 89L619 85L607 85L599 107L599 120L601 129L612 141L622 143L635 142ZM542 418L563 416L580 411L590 404L600 395L609 375L614 343L613 297L604 259L595 242L585 231L572 223L561 221L540 222L531 226L523 233L512 254L509 274L509 418L542 418Z","s":[[[344,208],[342,227],[341,247],[341,264],[341,278],[340,292],[339,305],[338,320],[339,334],[339,348],[339,362],[340,376],[341,389],[342,403],[341,417],[342,409]],[[333,444],[350,445],[365,445],[381,447],[398,447],[417,447],[434,446],[450,446],[465,446],[481,446],[495,447],[510,447],[525,446],[540,445],[553,444],[566,442],[578,438],[589,432],[599,424],[608,415],[617,403],[623,389],[627,375],[630,361],[632,347],[634,332],[635,318],[635,304],[635,291],[632,277],[627,263],[621,250],[614,237],[605,228],[594,221],[582,216],[570,212],[557,210],[542,211],[528,215],[518,223],[512,234],[506,246],[500,259],[495,271],[492,284],[490,297],[490,312],[490,326],[490,341],[490,355],[490,369],[489,385],[489,401],[490,417],[492,433],[493,449],[496,464],[499,479],[503,492],[510,504],[519,513],[531,518],[545,522],[559,525],[573,525],[588,524],[602,522],[589,522],[575,521],[561,521],[548,521],[535,522],[524,526],[516,535],[510,546],[505,557],[497,568],[485,576],[470,584],[456,590],[442,594],[427,596],[412,597],[398,596],[384,594],[371,590],[358,585],[345,581],[334,572],[328,558],[328,543],[332,530],[339,519],[350,511],[362,504],[373,499],[384,497],[394,498]],[[518,209],[511,197],[505,184],[501,169],[499,154],[500,139],[504,125],[508,111],[515,99],[525,91],[536,84],[547,78],[559,71],[569,63],[580,55],[594,50],[608,50],[622,55],[635,60],[648,66],[661,73],[672,81],[681,90],[685,103],[685,116],[681,127],[673,137],[661,145],[648,150],[634,152],[619,151],[604,149],[591,144],[582,134],[578,121],[578,106],[581,91],[587,79],[593,67],[600,56],[609,48],[620,46]]]},"ளீ":{"o":"M349 458L318 457L301 452L287 444L267 423L252 393L246 355L246 321L249 293L257 269L267 250L290 222L314 204L328 197L346 190L375 185L402 185L431 190L460 202L476 214L478 213L479 190L551 190L547 170L547 146L550 131L558 110L567 95L584 79L593 72L623 59L654 54L695 55L721 63L732 70L744 82L750 91L754 106L752 131L743 150L731 162L717 168L700 172L681 172L664 168L649 160L638 149L630 128L630 112L636 88L610 100L593 119L587 135L584 146L584 167L591 190L715 191L715 225L635 225L635 453L595 452L594 225L513 225L513 452L473 453L473 261L458 244L431 227L408 221L379 219L353 225L326 239L309 257L298 272L291 287L285 311L285 314L287 315L305 305L332 298L353 298L367 301L383 307L397 318L406 328L414 342L419 364L419 387L415 406L407 423L402 431L383 448L363 456L349 458ZM698 142L707 141L718 129L721 121L719 106L714 96L700 88L683 84L670 84L662 107L663 125L667 133L679 142L698 142ZM347 426L364 419L376 404L379 389L379 371L376 355L367 343L349 332L326 331L305 337L284 353L285 376L290 393L298 408L312 420L330 427L347 426Z","s":[[[267,345],[277,336],[288,329],[301,322],[313,315],[325,306],[337,300],[350,299],[362,301],[372,309],[383,319],[393,329],[402,340],[406,355],[407,371],[405,385],[401,397],[395,410],[390,422],[383,433],[373,444],[360,450],[346,453],[333,454],[320,453],[307,448],[295,439],[284,426],[276,414],[269,401],[264,388],[260,374],[259,358],[259,342],[260,326],[262,311],[266,297],[271,282],[279,270],[288,260],[295,249],[302,237],[311,227],[322,219],[337,214],[352,210],[368,208],[382,206],[395,205],[409,205],[424,206],[440,208],[455,210],[468,215],[477,222],[484,233],[489,246],[492,261],[493,276],[494,292],[494,309],[494,324],[494,338],[494,352],[493,366],[492,382],[492,398],[492,413],[491,428],[490,413],[489,399],[487,383],[486,365],[485,347],[485,330],[486,313],[486,297],[487,282],[488,268],[488,255],[489,241],[489,227],[493,217],[503,215],[518,215],[533,215],[547,215],[563,214],[579,214],[594,213],[609,213],[624,212],[638,211],[653,209],[668,207],[683,206],[698,205],[710,206],[715,208]],[[617,220],[618,240],[617,260],[617,283],[617,304],[616,320],[616,333],[616,350],[616,369],[615,385],[615,398],[615,411],[616,425],[616,438],[613,449]],[[587,206],[576,197],[570,186],[568,173],[568,159],[569,145],[571,131],[574,116],[580,104],[590,95],[602,88],[614,82],[627,77],[640,72],[655,69],[670,69],[684,71],[699,73],[714,77],[726,83],[736,93],[740,106],[741,120],[738,133],[730,143],[717,150],[704,154],[690,156],[675,155],[661,151],[650,142],[645,129],[643,113],[646,98],[654,87],[664,80],[673,76]]]},"றீ":{"o":"M330 604L307 604L303 581L303 556L307 539L318 521L330 508L350 498L376 492L472 492L518 488L543 483L570 471L588 458L596 448L607 430L616 401L621 359L621 316L618 292L610 263L597 241L585 230L563 221L543 219L528 222L517 227L499 245L490 271L488 452L448 453L448 279L445 257L439 238L427 226L410 219L395 221L385 225L374 236L370 242L365 263L364 452L324 453L323 269L326 246L335 221L355 198L370 190L392 185L413 185L433 190L444 197L457 208L471 228L482 212L499 199L491 170L492 137L498 119L505 103L528 78L555 63L577 57L597 54L637 55L666 64L687 82L692 91L696 106L696 123L692 139L685 150L669 164L652 171L624 172L603 167L594 162L582 149L574 128L574 112L580 88L557 97L542 111L533 127L528 148L528 167L534 186L573 186L593 192L606 198L620 209L634 224L650 253L658 279L662 303L663 359L655 413L649 433L637 456L624 475L603 494L576 509L553 517L530 523L490 526L393 526L367 533L351 547L347 555L344 566L345 602L330 604ZM642 142L653 138L662 127L663 110L660 102L653 93L640 87L615 84L607 100L607 125L610 133L619 141L628 143L642 142Z","s":[[[340,447],[339,431],[339,417],[339,404],[340,389],[340,373],[341,357],[341,343],[341,329],[340,315],[340,301],[341,287],[342,274],[342,260],[343,245],[347,230],[353,220],[363,214],[375,210],[387,207],[402,205],[418,204],[432,205],[445,209],[455,218],[461,232],[465,247],[468,261],[470,274],[471,288],[472,303],[472,320],[472,337],[472,354],[472,368],[471,383],[470,398],[468,411],[467,425],[463,413],[464,398],[463,383],[463,368],[462,353],[462,337],[461,323],[461,308],[463,292],[465,278],[468,265],[473,251],[479,238],[487,227],[496,219],[507,212],[520,208],[534,205],[550,204],[566,204],[580,206],[593,210],[606,215],[616,224],[622,234],[626,246],[630,257],[635,269],[639,282],[641,297],[641,312],[641,327],[639,341],[637,357],[635,374],[633,391],[630,408],[627,422],[622,435],[615,447],[606,455],[595,463],[585,471],[574,481],[563,491],[550,498],[536,503],[522,506],[509,508],[495,509],[479,509],[463,509],[448,508],[434,508],[419,509],[406,510],[391,511],[376,513],[363,515],[350,519],[339,525],[330,535],[325,547],[321,560],[319,574],[317,589],[316,602],[316,608]],[[523,219],[512,208],[505,197],[501,183],[500,168],[502,154],[505,139],[509,124],[514,108],[522,96],[533,88],[545,83],[557,77],[569,71],[581,65],[594,60],[608,56],[622,56],[637,59],[651,66],[663,76],[673,87],[681,100],[684,114],[684,129],[679,142],[671,153],[659,161],[647,168],[633,172],[620,171],[608,167],[596,161],[587,152],[583,139],[582,123],[584,108],[589,94],[596,81],[605,68],[616,61],[626,61]]]},"னீ":{"o":"M504 458L474 457L458 452L448 445L430 426L423 413L417 389L416 349L423 307L439 271L461 241L449 234L427 226L379 219L345 221L327 225L315 228L291 242L270 262L259 278L250 299L246 314L270 303L285 299L314 298L336 303L358 318L367 328L375 342L380 364L379 396L375 410L368 423L363 431L344 448L324 456L310 458L288 458L269 454L243 440L228 423L216 401L209 377L207 355L207 324L209 303L220 270L233 248L252 226L282 205L307 194L343 186L391 185L428 190L458 200L490 217L509 206L532 198L566 192L589 192L590 186L586 170L586 146L590 127L603 99L628 75L662 59L693 54L723 54L740 57L760 63L771 70L783 82L788 91L792 104L792 123L788 139L782 150L769 162L756 168L739 172L719 172L702 168L688 160L677 149L669 128L669 112L675 88L649 100L632 119L626 135L623 146L623 167L630 190L756 191L755 225L674 225L674 452L633 452L633 225L588 225L546 230L532 234L518 241L547 276L563 309L569 337L570 379L563 414L551 434L533 449L517 456L504 458ZM737 142L750 138L758 127L759 110L757 102L752 96L739 88L722 84L710 84L702 100L702 125L706 133L718 142L737 142ZM500 426L509 423L519 413L524 402L530 379L530 353L526 328L519 307L505 280L488 261L477 275L468 293L460 317L455 349L455 379L459 400L465 413L478 424L486 427L500 426ZM308 426L322 421L334 409L341 389L339 363L333 349L322 337L305 331L281 332L260 341L245 353L248 383L255 402L270 419L291 427L308 426Z","s":[[[247,337],[256,328],[268,323],[281,320],[295,318],[309,320],[322,324],[334,328],[346,335],[354,345],[358,359],[358,373],[355,386],[349,398],[343,412],[338,425],[332,436],[324,445],[313,450],[300,452],[288,453],[274,451],[260,446],[248,437],[240,425],[234,413],[226,401],[220,388],[217,373],[217,357],[218,342],[221,329],[225,316],[229,301],[233,288],[238,277],[245,265],[252,251],[259,238],[267,227],[278,219],[289,214],[301,210],[314,208],[329,206],[345,204],[361,203],[375,202],[389,202],[404,202],[418,204],[433,207],[446,210],[460,214],[473,218],[484,224],[493,233],[500,244],[506,256],[514,268],[524,278],[531,289],[536,302],[539,318],[543,334],[545,350],[547,365],[547,381],[545,396],[543,411],[538,426],[532,438],[522,447],[509,453],[495,456],[481,456],[467,453],[455,445],[446,431],[440,416],[437,401],[435,387],[435,373],[436,360],[438,347],[440,331],[443,316],[446,302],[451,289],[459,277],[469,265],[477,255],[487,244],[497,233],[509,223],[521,217],[534,213],[549,210],[563,209],[578,208],[593,208],[607,207],[622,206],[637,206],[652,206],[666,206],[681,206],[698,207],[715,207],[732,207],[742,207],[744,209]],[[655,219],[650,236],[649,254],[648,272],[647,289],[646,306],[646,324],[645,339],[644,354],[644,370],[644,385],[646,399],[646,415],[647,431],[649,443],[653,453]],[[623,200],[614,189],[607,176],[603,161],[603,145],[608,128],[614,114],[620,102],[629,92],[641,85],[655,78],[669,71],[681,65],[692,60],[703,54],[714,49],[727,48],[740,52],[751,61],[761,71],[771,81],[781,92],[786,104],[788,117],[787,130],[781,142],[768,151],[751,154],[734,154],[718,151],[703,144],[692,134],[686,122],[683,108],[684,94],[689,81],[695,70],[703,60],[712,49],[721,43],[725,43]]]}}};
+var WMETA = WDATA.meta, WLETTERS = WDATA.letters;
+var WVB = {w:WMETA.w, h:WMETA.h};
+var WCONS = ["க","ங","ச","ஞ","ட","ண","த","ந","ப","ம","ய","ர","ல","வ","ழ","ள","ற","ன"];
+
+/* total time for a whole letter, shared between strokes by length */
+var SPEEDS=[{n:"Very slow",total:11000},{n:"Slow",total:7000},
+            {n:"Steady",total:4500},{n:"Normal",total:2800}];
+var PENS=[{n:"Fine",w:5},{n:"Thin",w:8},{n:"Medium",w:12},{n:"Thick",w:17}];
+
+var W={sign:"ி", letter:"கி", speed:2, pen:0, demoAt:-1, custom:{}, done:{}};
+if(window.STROKES) W.custom=Object.assign({},window.STROKES);
+try{
+  var wc=localStorage.getItem("ta_strokes"); if(wc) W.custom=Object.assign(W.custom,JSON.parse(wc));
+  var wd=localStorage.getItem("ta_done");    if(wd) W.done=JSON.parse(wd);
+  var wp=JSON.parse(localStorage.getItem("ta_prefs")||"{}");
+  if(typeof wp.speed==="number") W.speed=wp.speed;
+  if(typeof wp.pen==="number")   W.pen=wp.pen;
+}catch(e){}
+function wPrefs(){ try{localStorage.setItem("ta_prefs",JSON.stringify({speed:W.speed,pen:W.pen}));}catch(e){} }
+function penW(){ return PENS[W.pen].w; }
+function wStrokes(ch){ var L=WLETTERS[ch]; if(!L) return []; return W.custom[ch]||L.s||[]; }
+
+function svgNode(t,a){
+  var e=document.createElementNS("http://www.w3.org/2000/svg",t);
+  for(var k in a) e.setAttribute(k,a[k]);
+  return e;
+}
+function wLength(st){
+  var L=0;
+  for(var i=0;i<st.length-1;i++){
+    var dx=st[i+1][0]-st[i][0],dy=st[i+1][1]-st[i][1];
+    L+=Math.sqrt(dx*dx+dy*dy);
+  }
+  return L;
+}
+function wPath(st){
+  if(!st.length) return "";
+  return "M"+st[0][0]+" "+st[0][1]+st.slice(1).map(function(p){return "L"+p[0]+" "+p[1];}).join("");
+}
+function wPointAt(st,dist){
+  if(st.length<2) return (st[0]||[0,0]).slice();
+  if(dist<=0) return st[0].slice();
+  var run=0;
+  for(var i=0;i<st.length-1;i++){
+    var dx=st[i+1][0]-st[i][0],dy=st[i+1][1]-st[i][1];
+    var L=Math.sqrt(dx*dx+dy*dy);
+    if(run+L>=dist){ var k=L?(dist-run)/L:0; return [st[i][0]+dx*k, st[i][1]+dy*k]; }
+    run+=L;
+  }
+  return st[st.length-1].slice();
+}
+function wGuides(svg){
+  svg.appendChild(svgNode("rect",{x:0,y:0,width:WVB.w,height:WVB.h,fill:"#fbf8ef"}));
+  [{y:WMETA.top,d:"6 12"},{y:WMETA.baseline,d:""},{y:WMETA.bottom,d:"6 12"}].forEach(function(l){
+    var e=svgNode("line",{x1:40,y1:l.y,x2:WVB.w-40,y2:l.y,stroke:"#c9c2ab","stroke-width":l.d?2:3});
+    if(l.d) e.setAttribute("stroke-dasharray",l.d);
+    svg.appendChild(e);
+  });
+}
+
+/* ---------- animation ---------- */
+var wTimer=null, wRun=0;
+function stopDemo(){ wRun++; if(wTimer){clearTimeout(wTimer); wTimer=null;} }
+function wPlay(from,mode){
+  var svg=$("w-demo"), L=WLETTERS[W.letter];
+  if(!svg||!L) return;
+  stopDemo();
+  mode=mode||"loop";
+  var sts=wStrokes(W.letter);
+  if(!sts.length) return;
+  from=(from==null?0:Math.max(0,Math.min(sts.length-1,from)));
+  W.demoAt=from;
+  $("w-stroke-label").textContent="Stroke "+(from+1)+" of "+sts.length;
+
+  svg.innerHTML="";
+  wGuides(svg);
+  svg.appendChild(svgNode("path",{d:L.o,fill:"#e6e0cd"}));
+  var g=svgNode("g",{}); svg.appendChild(g);
+  for(var k=0;k<from;k++){
+    g.appendChild(svgNode("path",{d:wPath(sts[k]),fill:"none",stroke:"#9aa7ab",
+      "stroke-width":penW()+4,"stroke-linecap":"round","stroke-linejoin":"round"}));
+  }
+  var pen=svgNode("circle",{r:Math.max(9,penW()),fill:"#cf4136",opacity:"0"});
+  svg.appendChild(pen);
+
+  var totalLen=0; sts.forEach(function(x){ totalLen+=wLength(x); }); totalLen=totalLen||1;
+  var budget=SPEEDS[W.speed].total, gapMs=Math.round(budget*0.09);
+  var i=from;
+  function one(){
+    if(i>=sts.length){
+      pen.setAttribute("opacity","0");
+      if(mode==="loop") wTimer=setTimeout(function(){wPlay(0,"loop");},1800);
+      return;
+    }
+    var st=sts[i], len=wLength(st);
+    var dur=Math.max(420, budget*(len/totalLen));
+    var p=svgNode("path",{d:wPath(st),fill:"none",stroke:"#12303a",
+      "stroke-width":penW()+4,"stroke-linecap":"round","stroke-linejoin":"round"});
+    p.style.strokeDasharray=len+" "+len;
+    p.style.strokeDashoffset=len;
+    g.appendChild(p);
+    pen.setAttribute("opacity","1");
+    /* advanced by hand: a transition set in the same frame as the insert is not
+       guaranteed to fire, and when it misses the stroke appears all at once */
+    var t0=performance.now(), token=++wRun;
+    (function move(){
+      if(token!==wRun) return;
+      var t=Math.min(1,(performance.now()-t0)/dur);
+      p.style.strokeDashoffset=len*(1-t);
+      var pt=wPointAt(st,len*t);
+      pen.setAttribute("cx",pt[0]); pen.setAttribute("cy",pt[1]);
+      if(t<1) requestAnimationFrame(move);
+      else if(mode==="step") pen.setAttribute("opacity","0");
+    })();
+    i++;
+    W.demoAt=i-1;
+    $("w-stroke-label").textContent="Stroke "+i+" of "+sts.length;
+    if(mode==="step"){ wTimer=setTimeout(function(){wTimer=null;},dur); return; }
+    wTimer=setTimeout(one,dur+gapMs);
+  }
+  one();
+}
+function wStep(d){
+  var n=wStrokes(W.letter).length;
+  if(!n) return;
+  var i=W.demoAt+d;
+  if(i<0) i=n-1;
+  if(i>=n) i=0;
+  wPlay(i,"step");
+}
+
+/* ---------- drawing surface ---------- */
+function WSurface(cv,opts){
+  var ctx=cv.getContext("2d"), drawing=false, cur=null;
+  var self={strokes:[], colour:opts.colour||"#12303a", onchange:opts.onchange||function(){}};
+  function size(){
+    var r=cv.getBoundingClientRect();
+    if(!r.width) return;
+    var dpr=Math.min(window.devicePixelRatio||1,2.5);
+    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr);
+    ctx.setTransform(cv.width/WVB.w,0,0,cv.height/WVB.h,0,0);
+    paint();
+  }
+  function paint(){
+    ctx.clearRect(0,0,WVB.w,WVB.h);
+    ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.strokeStyle=self.colour; ctx.fillStyle=self.colour; ctx.lineWidth=penW();
+    self.strokes.forEach(function(st){
+      if(st.length<2){ ctx.beginPath(); ctx.arc(st[0][0],st[0][1],penW()/2,0,7); ctx.fill(); return; }
+      ctx.beginPath(); ctx.moveTo(st[0][0],st[0][1]);
+      for(var i=1;i<st.length;i++) ctx.lineTo(st[i][0],st[i][1]);
+      ctx.stroke();
+    });
+  }
+  function pos(e){
+    var r=cv.getBoundingClientRect();
+    return [(e.clientX-r.left)/r.width*WVB.w, (e.clientY-r.top)/r.height*WVB.h];
+  }
+  cv.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    try{cv.setPointerCapture(e.pointerId);}catch(x){}
+    drawing=true; cur=[pos(e)]; self.strokes.push(cur); paint();
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!drawing) return;
+    e.preventDefault();
+    var pt=pos(e), l=cur[cur.length-1];
+    if(Math.abs(pt[0]-l[0])+Math.abs(pt[1]-l[1])<3) return;
+    cur.push(pt); paint();
+  });
+  function end(){ if(!drawing) return; drawing=false; cur=null; self.onchange(); }
+  cv.addEventListener("pointerup",end);
+  cv.addEventListener("pointercancel",end);
+  cv.addEventListener("pointerleave",end);
+  self.clear=function(){ self.strokes.length=0; paint(); self.onchange(); };
+  self.resize=size; self.repaint=paint;
+  size();
+  window.addEventListener("resize",size);
+  return self;
+}
+
+var wFree=null, wRec=null;
+
+/* ---------- screen ---------- */
+function openWriting(sec){
+  stopAudio(); stopDemo();
+  S.sec=null; S.quiz=null;
+  W.sign=sec.sign;
+  W.letter=WCONS[0]+W.sign;
+  $("w-title").innerHTML=sec.title;
+  $("w-sub").textContent=sec.sub;
+  showScreen("scr-write");
+  $("deck").classList.remove("on");
+  $("btn-menu").style.display="";
+  wBuildStrip();
+  wFillSelects();
+  $("w-lines").innerHTML=""; wGuides($("w-lines"));
+  $("w-free-sheet").style.aspectRatio=WVB.w+" / "+WVB.h;
+  if(!wFree) wFree=WSurface($("w-free-cv"),{colour:"#12303a"});
+  wFree.clear(); wFree.resize();
+  wPick(W.letter);
+  window.scrollTo(0,0);
+}
+function wBuildStrip(){
+  var strip=$("w-strip"); strip.innerHTML="";
+  WCONS.forEach(function(c){
+    var ch=c+W.sign;
+    var b=document.createElement("button");
+    b.className="lt ta"+(ch===W.letter?" on":"")+(W.done[ch]?" done":"");
+    b.textContent=ch;
+    b.onclick=function(){ wPick(ch); };
+    strip.appendChild(b);
+  });
+}
+function wPick(ch){
+  if(!WLETTERS[ch]) return;
+  W.letter=ch; W.demoAt=-1;
+  wBuildStrip();
+  if(wFree) wFree.clear();
+  var i=WCONS.indexOf(ch.replace(/[\u0BBF\u0BC0]/g,""))+1;
+  $("w-count").textContent=i+" / "+WCONS.length;
+  $("w-teach-status").textContent = W.custom[ch]
+    ? "Showing your stroke order for "+ch+"."
+    : "Showing the built-in stroke order for "+ch+".";
+  wPlay(0,"loop");
+}
+function wFillSelects(){
+  var sp=$("w-speed");
+  if(sp && !sp.options.length){
+    SPEEDS.forEach(function(x,i){
+      var o=document.createElement("option"); o.value=i; o.textContent=x.n;
+      if(i===W.speed) o.selected=true; sp.appendChild(o);
+    });
+  }
+  var pn=$("w-pen");
+  if(pn && !pn.options.length){
+    PENS.forEach(function(x,i){
+      var o=document.createElement("option"); o.value=i; o.textContent=x.n;
+      if(i===W.pen) o.selected=true; pn.appendChild(o);
+    });
+  }
+}
+
+/* ---------- show my parent ---------- */
+function wProof(){
+  var SC=0.46, PW=1000, PH=Math.round(WVB.h*SC)+96;
+  var cv=$("proof"); cv.width=PW*2; cv.height=PH*2;
+  var x=cv.getContext("2d"); x.setTransform(2,0,0,2,0,0);
+  x.fillStyle="#fbf8ef"; x.fillRect(0,0,PW,PH);
+  x.strokeStyle="#c9c2ab"; x.lineWidth=2;
+  x.beginPath(); x.moveTo(PW/2,26); x.lineTo(PW/2,PH-58); x.stroke();
+
+  x.save(); x.translate(PW/4-WVB.w*SC/2,22); x.scale(SC,SC);
+  x.fillStyle="#12303a"; x.fill(new Path2D(WLETTERS[W.letter].o));
+  x.restore();
+
+  x.save(); x.translate(PW*3/4-WVB.w*SC/2,22); x.scale(SC,SC);
+  x.strokeStyle="#cf4136"; x.lineCap="round"; x.lineJoin="round"; x.lineWidth=penW();
+  wFree.strokes.forEach(function(st){
+    if(st.length<2) return;
+    x.beginPath(); x.moveTo(st[0][0],st[0][1]);
+    for(var i=1;i<st.length;i++) x.lineTo(st[i][0],st[i][1]);
+    x.stroke();
+  });
+  x.restore();
+
+  x.fillStyle="#5a5344"; x.textAlign="center";
+  x.font="600 22px "+getComputedStyle(document.body).fontFamily;
+  x.fillText("the letter",PW/4,PH-24);
+  x.fillText("how I wrote it",PW*3/4,PH-24);
+
+  $("w-proof-head").textContent="I wrote "+W.letter;
+  $("w-proof-note").textContent = wFree.strokes.length
+    ? "Written in "+wFree.strokes.length+" stroke"+(wFree.strokes.length===1?"":"s")+"."
+    : "Nothing written yet — have a go in box 2 first.";
+  $("w-proof-save").href=cv.toDataURL("image/png");
+  $("w-proof-save").download="i-wrote-"+W.letter+".png";
+  if(wFree.strokes.length && !W.done[W.letter]){
+    W.done[W.letter]=true;
+    try{localStorage.setItem("ta_done",JSON.stringify(W.done));}catch(e){}
+    wBuildStrip();
+  }
+  $("w-proofdlg").showModal();
+}
+
+/* ---------- teacher ---------- */
+function wTidy(pts){
+  if(pts.length<3) return pts.map(function(p){return [Math.round(p[0]),Math.round(p[1])];});
+  var out=[pts[0]], STEP=12;
+  for(var i=1;i<pts.length;i++){
+    var l=out[out.length-1], dx=pts[i][0]-l[0], dy=pts[i][1]-l[1];
+    if(Math.sqrt(dx*dx+dy*dy)>=STEP) out.push(pts[i]);
+  }
+  var last=pts[pts.length-1], l2=out[out.length-1];
+  if(Math.abs(last[0]-l2[0])+Math.abs(last[1]-l2[1])>2) out.push(last);
+  return out.map(function(p,i){
+    if(i===0||i===out.length-1) return [Math.round(p[0]),Math.round(p[1])];
+    return [Math.round((out[i-1][0]+p[0]*2+out[i+1][0])/4),
+            Math.round((out[i-1][1]+p[1]*2+out[i+1][1])/4)];
+  });
+}
+function wOpenRec(){
+  $("w-rec-letter").textContent=W.letter;
+  var svg=$("w-rec-ghost"); svg.innerHTML=""; wGuides(svg);
+  svg.appendChild(svgNode("path",{d:WLETTERS[W.letter].o,fill:"#ded8c4"}));
+  $("w-rec-sheet").style.aspectRatio=WVB.w+" / "+WVB.h;
+  $("w-rec").showModal();
+  setTimeout(function(){
+    if(!wRec) wRec=WSurface($("w-rec-cv"),{colour:"#cf4136",onchange:function(){
+      $("w-rec-count").textContent=wRec.strokes.length
+        ? wRec.strokes.length+" stroke"+(wRec.strokes.length===1?"":"s")+" recorded"
+        : "No strokes yet";
+    }});
+    wRec.clear(); wRec.resize();
+    $("w-rec-count").textContent="No strokes yet";
+  },30);
+}
+function wSaveRec(){
+  var kept=wRec.strokes.filter(function(s){return s.length>2 && wLength(s)>25;}).map(wTidy);
+  if(!kept.length){ $("w-teach-status").textContent="Nothing was drawn, so nothing was saved."; return; }
+  W.custom[W.letter]=kept;
+  try{localStorage.setItem("ta_strokes",JSON.stringify(W.custom));}catch(e){}
+  $("w-rec").close();
+  $("w-teach-status").textContent="Saved your stroke order for "+W.letter+" ("+kept.length+" stroke"+(kept.length===1?"":"s")+").";
+  wPlay(0,"loop");
+}
+function wExport(){
+  var blob=new Blob(["window.STROKES = "+JSON.stringify(W.custom)+";\n"],{type:"text/javascript"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="strokes.js"; a.click();
+  var n=Object.keys(W.custom).length;
+  $("w-teach-status").textContent="Saved strokes.js with "+n+" letter"+(n===1?"":"s")+". Put it beside this file.";
+}
+
+/* ---------- wiring ---------- */
+$("w-replay").onclick=function(){ wPlay(0,"loop"); };
+$("w-next-stroke").onclick=function(){ wStep(1); };
+$("w-prev-stroke").onclick=function(){ wStep(-1); };
+$("w-speed").onchange=function(){ W.speed=+this.value; wPrefs(); wPlay(0,"loop"); };
+$("w-pen").onchange=function(){
+  W.pen=+this.value; wPrefs();
+  if(wFree) wFree.repaint();
+  if(wRec) wRec.repaint();
+  wPlay(W.demoAt<0?0:W.demoAt,"step");
+};
+$("w-clear").onclick=function(){ wFree.clear(); };
+$("w-proof").onclick=wProof;
+$("w-proof-close").onclick=function(){ $("w-proofdlg").close(); };
+$("w-teach-open").onclick=function(){
+  var t=$("w-teach"); t.classList.toggle("open");
+  this.textContent=t.classList.contains("open")?"Close":"Open";
+};
+$("w-record").onclick=wOpenRec;
+$("w-rec-clear").onclick=function(){ wRec.clear(); };
+$("w-rec-cancel").onclick=function(){ $("w-rec").close(); };
+$("w-rec-save").onclick=wSaveRec;
+$("w-reset").onclick=function(){
+  delete W.custom[W.letter];
+  try{localStorage.setItem("ta_strokes",JSON.stringify(W.custom));}catch(e){}
+  $("w-teach-status").textContent="Back to the built-in stroke order for "+W.letter+".";
+  wPlay(0,"loop");
+};
+$("w-export").onclick=wExport;
+
+document.addEventListener("keydown",function(e){
+  if(e.target.tagName==="INPUT") return;
+  var k=e.key;
+  if(k==="Escape"){ goHome(); return; }
+  if($("scr-home").classList.contains("on")) return;
+  if($("scr-write").classList.contains("on")){
+    if(document.querySelector("dialog[open]")) return;
+    var idx=WCONS.indexOf(W.letter.replace(/[\u0BBF\u0BC0]/g,""));
+    if(k==="ArrowRight"){ e.preventDefault(); wPick(WCONS[(idx+1)%WCONS.length]+W.sign); }
+    else if(k==="ArrowLeft"){ e.preventDefault(); wPick(WCONS[(idx+WCONS.length-1)%WCONS.length]+W.sign); }
+    else if(k==="r"||k==="R"){ wPlay(0,"loop"); }
+    else if(k==="s"||k==="S"){ wStep(1); }
+    return;
+  }
+  if(k==="ArrowRight"||k===" "||k==="Enter"){ e.preventDefault(); step(1); }
+  else if(k==="ArrowLeft"){ e.preventDefault(); step(-1); }
+  else if(k==="p"||k==="P"){ toggleAudio(); }
+  else if(S.quiz && !S.answered && /^[1-4]$/.test(k)){
+    var btns=$("quiz-stage").querySelectorAll(".opt");
+    if(btns[+k-1]) answer(+k-1);
+  }
+});
+
+$("folder").addEventListener("change",function(){
+  S.folder=$("folder").value.trim()||"images";
+});
+
+buildHome();
+</script>
+</body>
+</html>
